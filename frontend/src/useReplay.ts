@@ -4,7 +4,7 @@ import { getState, messageOf } from "./api.ts";
 import type { StateView } from "./types.ts";
 
 /** Moves through one scenario. The server calculates the state of every position. */
-export function useReplay(scenarioId: string, speed: number) {
+export function useReplay(scenarioId: string, speed: number, start = 0) {
   const [view, setView] = useState<StateView | null>(null);
   const [requested, setRequested] = useState<number | null>(null); // not answered yet
   const [playing, setPlaying] = useState(false);
@@ -29,11 +29,11 @@ export function useReplay(scenarioId: string, speed: number) {
     if (running.current === controller) setRequested(null);
   }, [scenarioId]);
 
-  // Load the first position. The component is created again for each scenario.
+  // Load the start position. The component is created again for each scenario.
   useEffect(() => {
-    void goTo(0);
+    void goTo(start);
     return () => running.current?.abort();
-  }, [goTo]);
+  }, [goTo, start]);
 
   // While playing, each new state schedules the next one.
   useEffect(() => {

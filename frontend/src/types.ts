@@ -117,6 +117,23 @@ export interface AskResponse {
   inference: InferenceInfo;
 }
 
+export interface ChatContext {
+  observations: string | null;
+  passages: string[];
+}
+
+export interface ChatRequest {
+  question: string;
+  context: ChatContext | null;
+}
+
+export interface ChatResponse {
+  answer: string;
+  model: string;
+  finish_reason: string;
+  inference: InferenceInfo;
+}
+
 export interface ModelOption {
   id: ModelId;
   label: string;

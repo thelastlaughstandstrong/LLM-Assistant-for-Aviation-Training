@@ -10,6 +10,6 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     // The browser talks to one address only, so the backend needs no cross-origin rules.
-    proxy: { "/health": backend, "/scenarios": backend, "/ask": backend },
+    proxy: { "/health": backend, "/scenarios": backend, "/ask": backend, "/chat": backend },
   },
 });
