@@ -153,7 +153,7 @@ No notice does not mean that an answer is right.
 
 ![An old heading: the note from code states what the models handle differently](images/old-heading.png)
 
-*The heading has not been refreshed for 60 observations. E3 mentions this, but still calls the value current. E8 recognises the problem, but its citation does not support it. The yellow note comes from code.*
+*The heading has not been refreshed for 60 observations. E3 mentions this, but still calls the value current. E8 recognises the problem, but its citation does not support it. The amber note comes from code.*
 
 ## API
 
@@ -163,7 +163,7 @@ No notice does not mean that an answer is right.
 | `GET /scenarios` | Scenarios and variables |
 | `GET /scenarios/{id}/state?position=70` | Readings, history, changes and events at one observation |
 | `POST /ask` | Answer a question about one observation: `scenario_id`, `position`, `question`, optional `model` (`"E3"` or `"E8"`) |
-| `POST /chat` | Answer a question with supplied readings and passages, always with the default model and without answer checks |
+| `POST /chat` | Answer a question with supplied readings and passages, always with the default model and without answer checks. The page uses it with the question only, as vanilla Qwen |
 
 Swagger UI is at `/docs`. Every error has the form `{"error": {"code", "message", "details"}}`:
 
@@ -182,7 +182,7 @@ Clients cannot send paths, adapter names or inference settings.
 
 ## Frontend
 
-A small React application that asks the server for each state and calculates nothing itself. [`useReplay.ts`](../frontend/src/useReplay.ts) controls the replay, [`ChatPanel.tsx`](../frontend/src/components/ChatPanel.tsx) the questions and model choice, and [`AnswerCard.tsx`](../frontend/src/components/AnswerCard.tsx) the answers, notices, sources and the button for the other model. Answers disappear on reload.
+A small React application that asks the server for each state and calculates nothing itself. [`useReplay.ts`](../frontend/src/useReplay.ts) controls the replay, [`ChatPanel.tsx`](../frontend/src/components/ChatPanel.tsx) the questions and model choice, and [`AnswerCard.tsx`](../frontend/src/components/AnswerCard.tsx) the answers, notices and sources. [`trend.ts`](../frontend/src/trend.ts) only places the server's readings on a trend line. Live answers disappear on reload; [`recorded.json`](../frontend/src/recorded.json) holds three recorded comparisons. The reasons for the design are in [Interface design](DESIGN.md).
 
 ## Local inference
 

@@ -13,7 +13,7 @@ from backend.app.llm.client import GenerationResult, LLMUnavailableError, Prompt
 from backend.app.main import CORPUS_FILE, SCENARIO_DIR, create_app
 from backend.app.rag.bm25 import BM25Retriever, stem, tokenise
 from backend.app.rag.corpus import CorpusError, Passage, load_corpus
-from backend.app.services.copilot import CONFIGURATIONS, Configuration, TelemetryContext, ask
+from backend.app.services.copilot import CONFIGURATIONS, Configuration, ask
 from backend.app.services.validation import check_answer, cited_labels, quantities
 from backend.app.simulation.scenario import load_scenarios, parse_scenario
 from tests.test_api import ApiTestCase, FakeClient, make_settings

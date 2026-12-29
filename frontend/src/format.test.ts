@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { describeChange, describeReading, formatNumber, moment, signed, spanLabel } from "./format.ts";
+import {
+  describeChange, describeReading, formatNumber, moment, signed, spanLabel, splitCitations,
+} from "./format.ts";
 import type { StateView, VariableInfo } from "./types.ts";
 
 const variable = (key: string, unit: string, decimals: number): VariableInfo =>
@@ -44,4 +46,10 @@ test("seconds appear only where time was recorded", () => {
   const span = { start_index: 10, end_index: 40, average_altitude_rate_fpm: null, changes: [] };
   assert.equal(spanLabel({ ...span, elapsed_s: null }), "30 obs.");
   assert.equal(spanLabel({ ...span, elapsed_s: 29.96 }), "30 s");
+});
+
+test("citations are separated from the text, which stays unchanged", () => {
+  assert.deepEqual(splitCitations("It climbs [P1, p2]. Not [V1]."),
+    [{ text: "It climbs " }, { label: "P1" }, { label: "P2" }, { text: ". Not [V1]." }]);
+  assert.deepEqual(splitCitations("No source."), [{ text: "No source." }]);
 });

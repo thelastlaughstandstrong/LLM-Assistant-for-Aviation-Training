@@ -23,6 +23,31 @@ A telemetry dashboard presents instrument readings, numerical changes and predef
 
 The model is not used to display statistics, calculate or detect events. It is intended to support a wider range of questions than a fixed set of prepared explanations.
 
+### Why not a standalone LLM?
+
+A standalone model can explain aviation in general, but it cannot see the flight. Both sides below use the same base model, Qwen3-4B, without fine-tuning.
+
+**"Can I rely on the heading reading at this moment?"** In this replay, a recording changed for training, the heading stopped refreshing 32 seconds earlier.
+
+| Vanilla Qwen: question only | AeroTutor: with flight context and handbook passages |
+| --- | --- |
+| "**Yes, you can rely on the heading reading** at this moment. The heading indicator is functioning properly and shows a stable reading. […]" | "**No, you cannot rely on the heading reading** at this moment. The heading was last updated at time 66 s, and the current value was not refreshed […]" |
+| Invents a working instrument | Uses the recorded update time |
+
+![The heading question in comparison mode: vanilla Qwen calls the reading reliable, AeroTutor says it is not and names the last update](docs/images/compare-vanilla.png)
+
+*Unedited answers; the table shows excerpts with emphasis added. The instructions of the two sides [differ slightly](docs/DESIGN.md#comparisons).*
+
+**Second example: "Why is the aircraft gaining altitude while its vertical speed is decreasing?"** Vanilla Qwen explains the principle correctly, but in general terms: "If the vertical speed is decreasing but still positive, the aircraft is still climbing". AeroTutor applies it to the replay: an average of +400 ft/min over the last 10 seconds, and +362 ft/min now ([full answers](docs/images/compare-climb.png)).
+
+| What these examples show | What remains limited |
+| --- | --- |
+| With context, the same model avoids a confident wrong answer | Code supplies the update time, and the dashboard marks it too. The model explains the problem, it does not detect it |
+| General theory is tied to readings that the trainee can check | The second answer opens with the wrong cause: the aircraft climbs "because the vertical speed is decreasing". It climbs because vertical speed is still positive |
+| Answers name a handbook passage to check | The passage cited for the heading describes a compass, and does not support the point about refreshing |
+
+These are two selected examples, not an evaluation.
+
 ## Objectives
 
 - **Application:** help a trainee interpret a replayed flight, with explanations that connect its readings to theory, can be verified against their sources, and explicitly point out what the evidence does not show.
@@ -30,13 +55,14 @@ The model is not used to display statistics, calculate or detect events. It is i
 
 ## What it does
 
-- **Replays seven flight scenarios** on a dashboard and marks moments to discuss, such as a level-off.
+- **Replays seven flight scenarios** on a simple dashboard, with trends on request, and marks moments to discuss, such as a level-off.
 - **Explains the moment on the screen** in answer to a free question, with handbook passages and page numbers.
+- **Compares vanilla Qwen with AeroTutor** side by side: the same base model with the question only, and with flight context. Comparison mode is off by default. Its three recorded examples, marked as such, need no running model.
 - **Offers a choice between the base model (E3) and the aviation fine-tuned model (E8)** for each question, without a restart.
 - **Checks answers with code** for invented citations and unsupported numbers, and points out missing, old or opposing readings.
 - **Stops explicit requests for real-flight or emergency instructions** before they reach a model. This is a [limited safeguard](docs/ARCHITECTURE.md#scope-safeguard), not a guarantee of operational safety.
 
-**Switching models.** One click repeats a question with the other model, using the same evidence:
+**Switching models.** One click adds the other model's answer beside the first, using the same evidence:
 
 ![The same question answered by the fine-tuned and the base model](docs/images/compare-models.png)
 
@@ -80,7 +106,7 @@ The checks **do not guarantee that an answer is correct**: a real passage can be
 | Retrieval | BM25 written in Python; handbook text extracted once with PyMuPDF |
 | Fine-tuning | Hugging Face Transformers, PEFT, bitsandbytes on Google Colab and Kaggle |
 
-More in [Architecture](docs/ARCHITECTURE.md).
+More in [Architecture](docs/ARCHITECTURE.md) and [Interface design](docs/DESIGN.md).
 
 ## Fine-tuning and deployment
 
@@ -130,7 +156,7 @@ python -m scripts.run_inference_server                         # terminal 1, wai
 python -m backend.app                                          # terminal 2
 ```
 
-Open **http://127.0.0.1:8000**, choose a scenario and ask a question. The button below an answer asks the other model.
+Open **http://127.0.0.1:8000**, choose a scenario and ask a question. Tick **Compare with vanilla Qwen** to see what the context adds, and the buttons below an answer ask the other models.
 
 **Optional E8 adapter:** download the trained adapter and its run record from [Hugging Face](https://huggingface.co/lastlaugh/AeroTutor-Qwen3-4B-E8-GGUF). Follow the [installation instructions](docs/SETUP.md#optional-install-e8) to enable E8 without retraining. E3 works without the adapter.
 
@@ -147,9 +173,9 @@ frontend/                      React and TypeScript web page
 data/scenarios/                Seven flight scenarios with sources and licences
 data/indexes/                  98 handbook passages for retrieval
 experiments/local_inference/   Pinned model and llama.cpp files, shared folder settings
-scripts/                       Model setup, inference server
+scripts/                       Model setup, inference server, recorded examples
 tests/                         Automated tests of the application
-docs/                          Architecture, setup, data, fine-tuning and evaluation summaries
+docs/                          Architecture, interface design, setup, data, fine-tuning and evaluation summaries
 USAGE_NOTICE.md                What you may do with this repository
 THIRD_PARTY_NOTICES.md         Licences and credits of others
 ```

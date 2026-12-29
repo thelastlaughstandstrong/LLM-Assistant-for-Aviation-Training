@@ -61,3 +61,16 @@ export function describeChange(variable: VariableInfo, change: ChangeView): stri
   }
   return signed(difference, variable.decimals);
 }
+
+/** Splits an answer at its citations, so that "[P1, P2]" becomes two labels. */
+export function splitCitations(answer: string): { text?: string; label?: string }[] {
+  const parts: { text?: string; label?: string }[] = [];
+  let end = 0;
+  for (const match of answer.matchAll(/\[(P\d+(?:\s*[,;]\s*P\d+)*)\]/gi)) {
+    if (match.index > end) parts.push({ text: answer.slice(end, match.index) });
+    for (const label of match[1]!.split(/[,;]/)) parts.push({ label: label.trim().toUpperCase() });
+    end = match.index + match[0].length;
+  }
+  if (end < answer.length) parts.push({ text: answer.slice(end) });
+  return parts;
+}
