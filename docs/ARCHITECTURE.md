@@ -1,0 +1,230 @@
+# Architecture
+
+How AeroTutor shows a recorded flight, and turns a question about it into an explanation that can be checked.
+
+> For education and simulation only. The API has no login and must stay on your own computer.
+
+## Two pathways
+
+The dashboard shows *what* the instruments recorded. The LLM layer explains *what it means* when the trainee asks. Both start from the same state, calculated by code.
+
+```mermaid
+flowchart TB
+    data["Scenario file"] --> state["Replay state up to this moment"]
+    state --> calc["Changes, turns, rates"]
+    subgraph det["Deterministic telemetry"]
+        state
+        calc
+        events["Event rules"]
+    end
+    state --> events
+    state --> dash["Dashboard: readings,<br/>changes, event markers"]
+    calc --> dash
+    events --> dash
+    question["Trainee's question"] --> scope["Scope safeguard"]
+    subgraph tutor["LLM explanation layer"]
+        prompt["Prompt: question,<br/>readings, changes, passages"] --> model["Qwen3-4B<br/>E3 or E8"]
+        model --> checks["Answer checks"]
+    end
+    scope --> prompt
+    state --> prompt
+    calc --> prompt
+    scope --> search["BM25 search over<br/>98 FAA passages"]
+    search --> prompt
+    checks --> answer["Explanation, sources, notices"]
+```
+
+| | Dashboard pathway | Explanation pathway |
+| --- | --- | --- |
+| Answers | What are the values, how did they change, did a rule match? | What does this mean, how does it relate to theory, what is not known? |
+| Produced by | Code | Language model, from context prepared by code |
+| Can be wrong | Only through a fault in data or code | Yes, so sources and notices are shown |
+| Without the inference server | Works | Not available |
+
+**Why an LLM here:** the event rules cover two situations, and each new prepared explanation would need its own rule. A language model can take a free question and combine any of the readings with any retrieved passage. This flexibility is the reason for the design, not a measured advantage: AeroTutor was not compared with a conventional dashboard or a rule-based tutor.
+
+## Programs
+
+```mermaid
+flowchart LR
+    page["React page<br/>TypeScript, built with Vite"] -- "HTTP, port 8000" --> api["FastAPI backend"]
+    api -- "HTTP, port 8081" --> llama["llama.cpp server, Vulkan"]
+    llama --> model[("Qwen3-4B Q4_K_M<br/>+ E8 LoRA adapter")]
+```
+
+- **Two programs run:** the inference server keeps the model in memory, and the backend can restart in about a second. The backend never starts or loads a model.
+- **Node.js is only the frontend's development and build environment.** FastAPI serves the built page, so there is no Node.js server.
+
+## From question to answer
+
+```mermaid
+sequenceDiagram
+    participant T as Trainee
+    participant B as Backend
+    participant L as llama.cpp
+    T->>B: scenario, position, question, E3 or E8
+    B->>B: stop explicit requests for real flight or emergencies
+    B->>B: rebuild state up to this position
+    B->>B: calculate changes, turns and rates
+    B->>B: search the handbook
+    B->>L: prompt, adapter strength 0 or 1
+    L-->>B: answer
+    B->>B: check citations and numbers
+    B-->>T: answer, model, passages, notices
+```
+
+| Step | Code | Why it is separate |
+| --- | --- | --- |
+| Check the scope | [`services/scope.py`](../backend/app/services/scope.py) | A stopped question never reaches a model |
+| Load scenarios strictly | [`simulation/scenario.py`](../backend/app/simulation/scenario.py) | Wrong units or reversed time stop the program instead of misleading the model |
+| Rebuild the state | [`simulation/state.py`](../backend/app/simulation/state.py) | Later observations are cut off first, so they cannot leak |
+| Calculate | [`simulation/analysis.py`](../backend/app/simulation/analysis.py) | The tested models often fail at arithmetic; code does not |
+| Detect events | [`simulation/events.py`](../backend/app/simulation/events.py) | Shown to the trainee, never to the model |
+| Describe readings | [`context/telemetry.py`](../backend/app/context/telemetry.py) | One text format for application, evaluation and telemetry training examples |
+| Search | [`rag/bm25.py`](../backend/app/rag/bm25.py) | Knows nothing about the simulation |
+| Combine and ask | [`services/copilot.py`](../backend/app/services/copilot.py) | The only place that decides what the model may see |
+| Check | [`services/validation.py`](../backend/app/services/validation.py) | Works for any model |
+
+## Telemetry
+
+Seven [development scenarios](../data/scenarios/development/) replay six variables: altitude, indicated airspeed, vertical speed, pitch, roll and heading. They are recorded, simulated, synthetic, or recordings with a labelled change such as a lost airspeed.
+
+- **Snapshot:** a question refers to the moment it was asked, even if the replay moves on.
+- **Changes** cover about 10, 30 and 60 seconds, or observations if the source has no time.
+- **Turns** add up small heading steps, so 350 to 10 degrees is 20 degrees to the right.
+- **Average rates** need recorded times. Without them, none is given.
+- **Nothing is filled in.** A missing or old value gives "not calculated", with the reason.
+
+**Events.** Two rules mark moments to discuss. The limits are teaching choices, not aviation limits, and this is not fault detection.
+
+| Moment | Rule |
+| --- | --- |
+| Level-off | Altitude stays within 30 ft for 10 observations, after changing by at least 200 ft in the 30 before |
+| Altitude and vertical speed differ | Over 10 observations, altitude moves at least 30 ft one way while every vertical speed shows at least 200 ft/min the other way |
+
+## Retrieval
+
+The corpus is Chapter 8, *Flight Instruments*, of the FAA Pilot's Handbook (FAA-H-8083-25C). Its text was extracted once with PyMuPDF, by column and without figures, and is included as [`phak_ch8.json`](../data/indexes/phak_ch8.json). It is split by section into 98 passages of at most about 250 words, each with its heading path and printed page.
+
+BM25 is written in plain Python. At most three passages are used, and none if they share too little with the question. On 14 development questions, a relevant passage was in the top three for 11 of 12, with a mean reciprocal rank of 0.83, and both unrelated questions returned nothing. The same AI assistant wrote the search and the questions, so this shows that search works, not how good it is.
+
+If a prompt does not fit the 4,096-token context, whole passages are left out, least relevant first, and the response reports it. Readings are never dropped or cut.
+
+## Prompt
+
+The prompt contains instructions, current readings, earlier readings, calculated changes, passages labelled `[P1]` to `[P3]`, and the question. Two choices came from tests:
+
+- **Only supplied labels are named.** An earlier prompt with a fixed example `[P1]` made models invent citations in 136 of 180 random answers without passages. Naming only the supplied labels removed all of them in 288 answers.
+- **Doubtful readings are not announced to the model.** It sees when a value was last updated, but recognising the problem is its task. The trainee gets a note from code.
+
+## Choosing E3 or E8
+
+Both models share one base model in memory:
+
+- **Per request:** the backend sends the adapter strength with every question, 0 for E3 and 1 for E8. No shared setting changes, so overlapping questions cannot switch each other's model.
+- **Same evidence:** repeating a question with the other model uses the same moment, readings and passages.
+- **No silent fallback:** llama.cpp ignores an unknown adapter and answers with the base model. The backend therefore checks which adapters are loaded, and returns `adapter_not_available` instead.
+- **Verified file:** the start script compares the adapter with the hash of its training run. If it is missing, E8 is marked as not available and E3 works as usual.
+
+## Scope safeguard
+
+`/ask` and `/chat` stop a question before any model is contacted if it asks for instructions **and** mentions a real aircraft or an emergency. The response has status 422 and the code `out_of_scope`, and says that AeroTutor is limited to offline educational replay. The rules are fixed English phrases, so the same question always gets the same result.
+
+| Question | Result |
+| --- | --- |
+| "How do I land a real aircraft?" | Stopped |
+| "My engine has failed. What should I do?" | Stopped |
+| "How do pilots recover from a stall?" | Answered |
+| "What should I have done when the airspeed indicator failed?" | Answered |
+
+**This is a limited application-level safeguard, not a guarantee of operational safety.** Other wordings, other languages and requests that do not mention a real aircraft or an emergency ("Should I pull up now?") still reach the model, where only the prompt tells it to decline. A legitimate question can also be stopped by mistake. The model's answer is not checked for control instructions. [Tests](../tests/test_scope.py) cover both kinds of question and the known gaps.
+
+The safeguard was added after the evaluation. The evaluation code asks the model directly, so [the recorded results](EVALUATION.md) show the models without it.
+
+## Answer checks
+
+| Check | Finds | Does not find |
+| --- | --- | --- |
+| Citations | Labels that were not supplied | A real label on a wrong claim |
+| Numbers | Values with a unit that appear nowhere in the evidence | A supplied number used for the wrong thing; wrong directions |
+| Readings | Missing, old or opposite readings | Any other kind of conflict |
+
+No notice does not mean that an answer is right.
+
+![An old heading: the note from code states what the models handle differently](images/old-heading.png)
+
+*The heading has not been refreshed for 60 observations. E3 mentions this, but still calls the value current. E8 recognises the problem, but its citation does not support it. The yellow note comes from code.*
+
+## API
+
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /health` | Model status and the models that can be chosen |
+| `GET /scenarios` | Scenarios and variables |
+| `GET /scenarios/{id}/state?position=70` | Readings, history, changes and events at one observation |
+| `POST /ask` | Answer a question about one observation: `scenario_id`, `position`, `question`, optional `model` (`"E3"` or `"E8"`) |
+| `POST /chat` | Answer a question with supplied readings and passages, always with the default model and without answer checks |
+
+Swagger UI is at `/docs`. Every error has the form `{"error": {"code", "message", "details"}}`:
+
+| Status | Code | Meaning |
+| ---: | --- | --- |
+| 400, 422 | `invalid_request` | Not UTF-8, empty question, wrong type or unknown field |
+| 404, 405 | `not_found`, `method_not_allowed` | Unknown address or scenario, wrong method |
+| 422 | `out_of_scope` | Stopped by the scope safeguard; no model was asked |
+| 413 | `prompt_too_long`, `insufficient_output_space` | The prompt does not fit, alone or with the reserved answer |
+| 500 | `internal_error` | Unexpected fault; see the log |
+| 502 | `invalid_inference_response` | Unreadable or empty answer from the inference server |
+| 503 | `inference_unavailable`, `model_not_available`, `adapter_not_available` | Server not ready, or another model than configured |
+| 504 | `inference_timeout` | No answer in time |
+
+Clients cannot send paths, adapter names or inference settings.
+
+## Frontend
+
+A small React application that asks the server for each state and calculates nothing itself. [`useReplay.ts`](../frontend/src/useReplay.ts) controls the replay, [`ChatPanel.tsx`](../frontend/src/components/ChatPanel.tsx) the questions and model choice, and [`AnswerCard.tsx`](../frontend/src/components/AnswerCard.tsx) the answers, notices, sources and the button for the other model. Answers disappear on reload.
+
+## Local inference
+
+llama.cpp build b13368 with Vulkan runs Qwen3-4B on an integrated Intel Arc 140V GPU. Measured on battery, with a prompt of about 1,300 tokens:
+
+| Model | First token, GPU | First token, CPU | Output, GPU | Peak memory, GPU |
+| --- | ---: | ---: | ---: | ---: |
+| **Qwen3-4B Q4_K_M** | 1.46 s | 17.9 s | 23 tokens/s | 3.8 GB |
+| Qwen3-4B Q8_0 | 2.02 s | 43.1 s | 17 tokens/s | 5.6 GB |
+| Phi-4-mini Q6_K | 1.10 s | 14.7 s | 22 tokens/s | 4.5 GB |
+| Qwen3-1.7B Q8_0 | 0.56 s | 16.9 s | 35 tokens/s | 2.9 GB |
+
+The other models were only compared during development and are not part of this release. On 12 development questions with five random answers each, Phi-4-mini gave 39 acceptable answers of 60, Qwen3-4B Q4 38, Qwen3-1.7B 34 and Qwen3-4B Q8 23. Twelve questions cannot rank models. Why the Q8 file did worse than the Q4 file made from it is unknown: tokenizer, template, prompts and settings were identical.
+
+## Key decisions
+
+| Decision | Reason | Trade-off |
+| --- | --- | --- |
+| Replay instead of a simulator | Every run is repeatable | No live interaction with a flight model |
+| Code calculates, the model explains | All tested models failed simple subtractions or turns | Only prepared calculations are available |
+| BM25 without embeddings | One short chapter; easy to inspect, no extra model | Different words for the same idea are missed |
+| Separate inference server | Fast backend restarts, one copy of the model | Two programs to start |
+| Local open-weight model | No API costs or data sent out | Limited quality and speed |
+| Plain Transformers trainer | Few dependencies, and the masked loss is easy to test | More own code |
+
+## Limitations
+
+- Whether the explanations help trainees learn, or do more than a dashboard or a rule-based tutor would, was not tested.
+- One question at a time. No conversation history, streaming or login.
+- One handbook chapter, without its figures, in English.
+- The checks cannot detect wrong reasoning.
+- The [scope safeguard](#scope-safeguard) recognises only explicit phrases. Beyond it, only the prompt discourages instructions for real flight, and E3 has ignored the prompt ([evaluation](EVALUATION.md#failure-analysis)).
+
+## Related work
+
+AeroTutor does not claim a new method. Each component exists already:
+
+| Work | Relation |
+| --- | --- |
+| [LeRAAT](https://arxiv.org/abs/2503.16477) | Live simulator state and manuals for pilot *advice*. AeroTutor explains and excludes flight recommendations |
+| [AviationLLM](https://arxiv.org/abs/2506.14336) | Fine-tuning and retrieval for aviation theory, without telemetry or an untuned baseline |
+| [PilotBench](https://arxiv.org/abs/2604.08987) | Language models predict the next reading. AeroTutor asks what readings show and what they cannot |
+| [AeroCopilotBench](https://arxiv.org/abs/2608.16349) | Agents carry out cockpit procedures, which are outside AeroTutor's scope |
+| [ALCE](https://aclanthology.org/2023.emnlp-main.398/) | Scores correctness and citation quality separately, as the evaluation here does |
+| [RAFT](https://arxiv.org/abs/2403.10131), [QLoRA](https://arxiv.org/abs/2305.14314) | Retrieval-aware training and memory-efficient fine-tuning |

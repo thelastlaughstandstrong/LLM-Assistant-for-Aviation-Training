@@ -1,0 +1,47 @@
+{
+  "runtime": {
+    "name": "llama.cpp",
+    "version": "v1.2.0",
+    "build": "b13368",
+    "commit": "7b923e60af99239b876f33c192b736623ab573cf",
+    "base_url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/",
+    "variants": {
+      "cpu": {
+        "archive": "llama-b13368-bin-win-cpu-x64.zip",
+        "sha256": "6ddc1b22f4d41c191097cb1474e6ccc64d76f006c2b178cb04c61e64cddc103f",
+        "directory": "llama-b13368-cpu"
+      },
+      "vulkan": {
+        "archive": "llama-b13368-bin-win-vulkan-x64.zip",
+        "sha256": "77549767d85ad0fa04d8c5823394baad7b24ee032e2f444b065c65d51e125a07",
+        "directory": "llama-b13368-vulkan"
+      }
+    }
+  },
+  "models": {
+    "qwen3-4b-q8": {
+      "file": "Qwen3-4B-Q8_0.gguf",
+      "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q8_0.gguf",
+      "sha256": "8c2f07f26af9747e41988551106f149b03eb9b5cb6df636027b6bf6278473300",
+      "bytes": 4280404704,
+      "quantisation": "Q8_0",
+      "source": "Official Qwen conversion",
+      "original_model": "Qwen/Qwen3-4B",
+      "licence": "Apache-2.0",
+      "template_options": {"enable_thinking": false}
+    },
+    "qwen3-4b-q4": {
+      "file": "Qwen3-4B-Q4_K_M-local.gguf",
+      "quantised_from": "qwen3-4b-q8",
+      "sha256": "e6a1abfbf775ee26afb824068a219e70016478665a2125db7452b2f46d2a9d74",
+      "bytes": 2497287776,
+      "quantisation": "Q4_K_M",
+      "source": "Made locally from the official Q8_0 file with llama-quantize; not the official Q4_K_M file",
+      "original_model": "Qwen/Qwen3-4B",
+      "original_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "licence": "Apache-2.0",
+      "template_options": {"enable_thinking": false}
+    }
+  },
+  "server": {"threads": 6}
+}

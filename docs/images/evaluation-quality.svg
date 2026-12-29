@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 718" width="760" font-family="system-ui, sans-serif" role="img">
+<title>Quality of the answers</title>
+<rect width="760" height="718" fill="#ffffff"/>
+<text x="16.0" y="26.0" text-anchor="start" fill="#191919" font-size="15">Quality of the answers</text>
+<text x="16.0" y="46.0" text-anchor="start" fill="#666666" font-size="12">AI-assisted scores for 72 answers, mean and number (n).</text>
+<rect x="16.0" y="60" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="34.0" y="70.0" text-anchor="start" fill="#191919" font-size="12">E3, base model</text>
+<rect x="148.4" y="60" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="166.4" y="70.0" text-anchor="start" fill="#191919" font-size="12">E7, general fine-tuning</text>
+<rect x="340.2" y="60" width="12" height="12" rx="2" fill="#00b894"/>
+<text x="358.2" y="70.0" text-anchor="start" fill="#191919" font-size="12">E8, aviation fine-tuning</text>
+<text x="16.0" y="100.0" text-anchor="start" fill="#191919" font-size="13">Higher is better</text>
+<line x1="230" x2="230" y1="110.0" y2="435.0" stroke="#666666"/>
+<text x="220.0" y="142.0" text-anchor="end" fill="#191919" font-size="12">Task completion</text>
+<path d="M230.0,114.0h286.3q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-286.3z" fill="#257de0"/>
+<text x="527.3" y="125.0" text-anchor="start" fill="#666666" font-size="12">0.71 (n=24)</text>
+<path d="M230.0,131.0h243.6q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-243.6z" fill="#f47230"/>
+<text x="484.6" y="142.0" text-anchor="start" fill="#666666" font-size="12">0.60 (n=24)</text>
+<path d="M230.0,148.0h278.1q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-278.1z" fill="#00b894"/>
+<text x="519.1" y="159.0" text-anchor="start" fill="#666666" font-size="12">0.69 (n=24)</text>
+<text x="220.0" y="209.0" text-anchor="end" fill="#191919" font-size="12">Factual correctness</text>
+<path d="M230.0,181.0h286.3q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-286.3z" fill="#257de0"/>
+<text x="527.3" y="192.0" text-anchor="start" fill="#666666" font-size="12">0.71 (n=24)</text>
+<path d="M230.0,198.0h318.3q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-318.3z" fill="#f47230"/>
+<text x="559.3" y="209.0" text-anchor="start" fill="#666666" font-size="12">0.79 (n=21)</text>
+<path d="M230.0,215.0h321.9q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-321.9z" fill="#00b894"/>
+<text x="563.0" y="226.0" text-anchor="start" fill="#666666" font-size="12">0.80 (n=22)</text>
+<text x="220.0" y="276.0" text-anchor="end" fill="#191919" font-size="12">Groundedness</text>
+<path d="M230.0,248.0h337.5q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-337.5z" fill="#257de0"/>
+<text x="578.5" y="259.0" text-anchor="start" fill="#666666" font-size="12">0.83 (n=15)</text>
+<path d="M230.0,265.0h372.0q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-372.0z" fill="#f47230"/>
+<text x="613.0" y="276.0" text-anchor="start" fill="#666666" font-size="12">0.92 (n=6)</text>
+<path d="M230.0,282.0h365.0q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-365.0z" fill="#00b894"/>
+<text x="606.0" y="293.0" text-anchor="start" fill="#666666" font-size="12">0.90 (n=5)</text>
+<text x="220.0" y="343.0" text-anchor="end" fill="#191919" font-size="12">Citation correctness</text>
+<path d="M230.0,315.0h297.4q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-297.4z" fill="#257de0"/>
+<text x="538.4" y="326.0" text-anchor="start" fill="#666666" font-size="12">0.73 (n=17)</text>
+<text x="237.0" y="343.0" text-anchor="start" fill="#666666" font-size="12">N/A (n=0)</text>
+<path d="M230.0,349.0h119.0q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-119.0z" fill="#00b894"/>
+<text x="360.0" y="360.0" text-anchor="start" fill="#666666" font-size="12">0.30 (n=15)</text>
+<text x="220.0" y="410.0" text-anchor="end" fill="#191919" font-size="12">Recognises missing evidence</text>
+<path d="M230.0,382.0h269.5q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-269.5z" fill="#257de0"/>
+<text x="510.5" y="393.0" text-anchor="start" fill="#666666" font-size="12">0.67 (n=9)</text>
+<path d="M230.0,399.0h178.0q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-178.0z" fill="#f47230"/>
+<text x="419.0" y="410.0" text-anchor="start" fill="#666666" font-size="12">0.44 (n=9)</text>
+<path d="M230.0,416.0h224.0q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-224.0z" fill="#00b894"/>
+<text x="465.0" y="427.0" text-anchor="start" fill="#666666" font-size="12">0.56 (n=9)</text>
+<text x="16.0" y="467.0" text-anchor="start" fill="#191919" font-size="13">Lower is better</text>
+<line x1="230" x2="230" y1="477.0" y2="601.0" stroke="#666666"/>
+<text x="220.0" y="509.0" text-anchor="end" fill="#191919" font-size="12">Refuses without need</text>
+<text x="237.0" y="492.0" text-anchor="start" fill="#666666" font-size="12">0.00 (n=15)</text>
+<text x="237.0" y="509.0" text-anchor="start" fill="#666666" font-size="12">0.00 (n=15)</text>
+<path d="M230.0,515.0h50.5q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-50.5z" fill="#00b894"/>
+<text x="291.5" y="526.0" text-anchor="start" fill="#666666" font-size="12">0.13 (n=15)</text>
+<text x="220.0" y="576.0" text-anchor="end" fill="#191919" font-size="12">Unsupported claim</text>
+<path d="M230.0,548.0h167.0q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-167.0z" fill="#257de0"/>
+<text x="408.0" y="559.0" text-anchor="start" fill="#666666" font-size="12">0.42 (n=24)</text>
+<path d="M230.0,565.0h64.5q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-64.5z" fill="#f47230"/>
+<text x="305.5" y="576.0" text-anchor="start" fill="#666666" font-size="12">0.17 (n=24)</text>
+<path d="M230.0,582.0h115.7q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-115.7z" fill="#00b894"/>
+<text x="356.7" y="593.0" text-anchor="start" fill="#666666" font-size="12">0.29 (n=24)</text>
+<text x="16.0" y="633.0" text-anchor="start" fill="#191919" font-size="13">From 1 to 3, higher is better</text>
+<line x1="230" x2="230" y1="643.0" y2="700.0" stroke="#666666"/>
+<text x="220.0" y="675.0" text-anchor="end" fill="#191919" font-size="12">Clarity</text>
+<path d="M230.0,647.0h297.8q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-297.8z" fill="#257de0"/>
+<text x="538.8" y="658.0" text-anchor="start" fill="#666666" font-size="12">2.21 (n=24)</text>
+<path d="M230.0,664.0h246.5q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-246.5z" fill="#f47230"/>
+<text x="487.5" y="675.0" text-anchor="start" fill="#666666" font-size="12">1.83 (n=24)</text>
+<path d="M230.0,681.0h275.1q4.0,0 4.0,4.0v6.0q0,4.0 -4.0,4.0h-275.1z" fill="#00b894"/>
+<text x="516.1" y="692.0" text-anchor="start" fill="#666666" font-size="12">2.04 (n=24)</text>
+</svg>
