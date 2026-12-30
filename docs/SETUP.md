@@ -1,12 +1,30 @@
 # Setup
 
-Commands are for PowerShell on Windows x64, from the repository root, with the virtual environment active.
+`Setup.bat` and `Start.bat` install and launch AeroTutor; only the optional E8 adapter is added by hand. The commands below are the alternative, for PowerShell on Windows x64, from the repository root, with the virtual environment active.
 
 ## Requirements
 
 - Python 3.12 and Node.js 22.18 or later
 - About 8 GB of free disk space
 - A graphics driver with Vulkan support, or the slower CPU mode
+
+## Setup.bat and Start.bat
+
+**`Setup.bat`** checks Python and Node.js, then runs the commands under [Install](#install). Run it again after an update or an error: valid downloads and installed packages are kept, and only the web page is always rebuilt.
+
+**`Start.bat`** starts the inference server and the backend, waits until both are ready and opens the browser. After setup, no internet is needed. It uses the [settings](#settings) below.
+
+- **To stop:** close the window, or press Ctrl+C and then Y.
+- **If a program already runs,** it is used, not started again. If another program has the port, nothing starts and the message says how to find it.
+- **Logs** are in `logs/`: `start-inference.log` and `start-backend.log`.
+
+**What was tested:** both files were tested on one Windows 11 laptop that already had Python, Node.js and the finished model file. Setup installed everything else from scratch. Two cases have not been tested with these files: the full 4.3 GB model download with its conversion, and installation on a PC that never had AeroTutor.
+
+| Option | Effect |
+| --- | --- |
+| `Start.bat --backend cpu` | Runs without a GPU, more slowly |
+| `Start.bat --base-only` | Does not load the E8 adapter |
+| `Start.bat --no-browser` | Does not open the browser |
 
 ## Install
 
@@ -95,10 +113,12 @@ No model or GPU is needed.
 | `inference_unavailable` | Start the inference server, or wait for "Ready" |
 | `model_not_available` | Use the same `AEROTUTOR_MODEL` in both terminals |
 | `adapter_not_available`, or E8 cannot be chosen | Check `adapters/e8-main-20261228-1236/`; terminal 1 states the reason |
-| "Only 0 of N layers are on the GPU" | Update the graphics driver, or use `--backend cpu` |
+| "Only 0 of N layers are on the GPU" | Update the graphics driver, or use `--backend cpu`, also with `Start.bat` |
+| `Setup.bat` does not find Python 3.12 | `winget install -e --id Python.Python.3.12`. Other versions can stay installed |
+| Windows warns about the `.bat` files | They come from the internet and are not signed. Read them first, or use the manual commands |
 | "The web page has not been built" | Run `npm --prefix frontend ci` and `npm --prefix frontend run build` |
 | "Handbook search is off" in the log | Restore [`phak_ch8.json`](../data/indexes/phak_ch8.json) from the repository and restart the backend |
 | Activation script is blocked | `Set-ExecutionPolicy -Scope Process RemoteSigned` |
-| Port 8000 or 8081 is in use | Close the other program, or change the port in the settings |
+| Port 8000 or 8081 is in use | Close the other program, or change the port in the settings. `Get-Process -Id (Get-NetTCPConnection -LocalPort 8000 -State Listen).OwningProcess` finds it |
 
 **GPU stalls with an adapter.** The integrated GPU hung in 5 of about 85 requests with an untrained test adapter, and in 1 of 44 with the E8 pilot adapter. The two main adapters had none in the development, validation and held-out runs. The cause is unknown. If it happens, use `--base-only` or `--backend cpu`.
