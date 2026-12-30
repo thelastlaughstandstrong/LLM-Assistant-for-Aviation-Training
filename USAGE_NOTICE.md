@@ -6,7 +6,7 @@ This is **not an open-source licence**. The source is published so that the prot
 
 ## What this covers
 
-Only the original work of Jiang Xinyue in this repository, as far as it is protected by copyright. This can include source code, configuration, documentation, screenshots, charts and the synthetic scenario. AI assistants helped to write parts of the project. No right is claimed in anything that copyright does not protect.
+Only the original work in this repository, as far as it is protected by copyright. This can include source code, configuration, documentation, screenshots, charts and the synthetic scenario. AI assistants helped to write parts of the project. No right is claimed in anything that copyright does not protect.
 
 It does **not** cover material of others. Software, models and flight recordings stay under their own licences, and no right is claimed in the FAA handbook text, including where screenshots show them. Details are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Nothing here limits rights that those licences give you. The E8 adapter is distributed separately, under the licence on its [Hugging Face page](https://huggingface.co/lastlaugh/AeroTutor-Qwen3-4B-E8-GGUF).
 
@@ -36,6 +36,6 @@ Rights that the law gives you, and rights that a hosting platform's terms give i
 
 ## No warranty
 
-AeroTutor is a prototype, provided "as is", without warranty of any kind. Its answers can be wrong. As far as the law allows, Jiang Xinyue is not liable for damage that results from its use.
+AeroTutor is a prototype, provided "as is", without warranty of any kind. Its answers can be wrong. As far as the law allows, the author is not liable for damage that results from its use.
 
 To ask for other permissions, open an issue in this repository.
