@@ -7,6 +7,7 @@ set "PIP_DISABLE_PIP_VERSION_CHECK=1"
 set "VENV_PYTHON=.venv\Scripts\python.exe"
 set "NPM_STAMP=frontend\node_modules\.aerotutor-lock.json"
 set "CHECK_PYTHON=import struct, sys; sys.exit(sys.version_info[:2] != (3, 12) or struct.calcsize('P') != 8)"
+set "E8_MISSING="
 set "STEP=Opening the AeroTutor folder"
 pushd "%~dp0" || goto failed
 
@@ -14,7 +15,7 @@ echo AeroTutor setup
 echo The first run downloads about 4.4 GB and needs about 8 GB of disk space.
 echo.
 
-echo [1/5] Checking Python and Node.js ...
+echo [1/6] Checking Python and Node.js ...
 set "PYTHON="
 py -3.12 -c "%CHECK_PYTHON%" >nul 2>&1
 if not errorlevel 1 set "PYTHON=py -3.12"
@@ -28,7 +29,7 @@ if errorlevel 1 goto no_node
 where npm >nul 2>&1
 if errorlevel 1 goto no_npm
 
-echo [2/5] Python environment and packages ...
+echo [2/6] Python environment and packages ...
 set "STEP=Creating the Python environment"
 if not exist "%VENV_PYTHON%" goto create_venv
 "%VENV_PYTHON%" -m pip --version >nul 2>&1
@@ -44,12 +45,19 @@ set "STEP=Installing the Python packages"
 "%VENV_PYTHON%" -m pip install --quiet -r requirements-dev.txt
 if errorlevel 1 goto failed
 
-echo [3/5] Model and inference program. The first download can take a long time ...
+echo [3/6] Base model (E3) and inference program. The first download can take a long time ...
 set "STEP=Preparing the model"
 "%VENV_PYTHON%" -m scripts.setup_local_inference --models qwen3-4b-q4
 if errorlevel 1 goto failed
 
-echo [4/5] Web page packages ...
+echo [4/6] Fine-tuned adapter (E8) ...
+"%VENV_PYTHON%" -m scripts.setup_local_inference --e8-only
+if not errorlevel 1 goto web_page
+set "E8_MISSING=1"
+echo WARNING: E8 was not installed. Setup continues, because E3 works without it.
+
+:web_page
+echo [5/6] Web page packages ...
 set "STEP=Installing the web page packages"
 fc /b "frontend\package-lock.json" "%NPM_STAMP%" >nul 2>&1
 if not errorlevel 1 goto build
@@ -57,14 +65,19 @@ call npm --prefix frontend ci --no-audit --no-fund
 if errorlevel 1 goto failed
 copy /y "frontend\package-lock.json" "%NPM_STAMP%" >nul
 :build
-echo [5/5] Building the web page ...
+echo [6/6] Building the web page ...
 set "STEP=Building the web page"
 call npm --prefix frontend run build
 if errorlevel 1 goto failed
 
 echo.
 echo Setup is complete. Run Start.bat to open AeroTutor.
-echo Optional: docs\SETUP.md explains how to add the fine-tuned E8 model.
+if not defined E8_MISSING echo Both models are installed: E3, base model, and E8, aviation fine-tuned.
+if not defined E8_MISSING goto done
+echo.
+echo WARNING: only E3, the base model, is installed. E8 could not be installed, see step 4 above.
+echo Run Setup.bat again to retry, or add E8 by hand as described in docs\SETUP.md.
+:done
 popd
 echo.
 pause

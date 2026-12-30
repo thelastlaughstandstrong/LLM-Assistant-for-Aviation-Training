@@ -1,5 +1,6 @@
 """Tests of the launcher and of repeated setup. They need no model and start no real program."""
 
+import hashlib
 import io
 import json
 import threading
@@ -126,6 +127,23 @@ class SetupTests(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, "internet connection"):
                 setup.fetch(f"http://127.0.0.1:{free_port()}/x", Path(folder) / "x", "0" * 64)
             self.assertEqual(list(Path(folder).iterdir()), [])
+
+    def test_e8_is_kept_if_correct_and_never_replaced_if_not(self):
+        content = b"adapter"
+        name = setup.CHOICES["E8"].adapter
+        config = {"adapters": {name: {"base_url": f"http://127.0.0.1:{free_port()}/", "files": {
+            "adapter.gguf": hashlib.sha256(content).hexdigest()}}}}
+        with TemporaryDirectory() as folder, redirect_stdout(io.StringIO()), \
+                patch.dict("os.environ", {"AEROTUTOR_ADAPTERS_DIR": folder}):
+            with self.assertRaisesRegex(SystemExit, "download failed"):
+                setup.fetch_e8(config)
+            file = Path(folder) / name / "adapter.gguf"
+            file.write_bytes(content)
+            setup.fetch_e8(config)  # nothing answers on that port, so this did not download
+            file.write_bytes(b"other")
+            with self.assertRaisesRegex(SystemExit, "hash is wrong"):
+                setup.fetch_e8(config)
+            self.assertEqual(file.read_bytes(), b"other")
 
     def test_interrupted_extraction_is_repeated(self):
         with TemporaryDirectory() as folder:

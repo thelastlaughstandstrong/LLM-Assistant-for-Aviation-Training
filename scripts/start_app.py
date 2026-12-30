@@ -142,7 +142,7 @@ def start_inference(settings: Settings, options: list[str], programs: list[Progr
     while "Ready after" not in program.output():
         program.check()
         time.sleep(0.3)
-    e8 = "E3 and E8" if "with E8" in program.output() else "E3 (the optional E8 is not loaded)"
+    e8 = "E3 and E8" if "with E8" in program.output() else "E3 only (E8 is not loaded)"
     print(f"      Ready on port {settings.inference_port}. Models: {e8}", flush=True)
 
 

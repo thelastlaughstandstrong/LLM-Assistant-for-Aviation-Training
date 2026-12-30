@@ -3,6 +3,7 @@
 Run from the repository root:
     python -m scripts.setup_local_inference
     python -m scripts.setup_local_inference --models qwen3-4b-q4
+    python -m scripts.setup_local_inference --e8-only
 
 Files that are already present and valid are not downloaded again.
 """
@@ -19,8 +20,9 @@ import zipfile
 from pathlib import Path
 from typing import IO
 
+from backend.app.services.models import CHOICES
 from experiments.local_inference.common import (
-    executable, load_config, models_dir, runtime_dir,
+    adapters_dir, executable, load_config, models_dir, runtime_dir,
 )
 
 
@@ -103,12 +105,24 @@ def quantise(config: dict, name: str) -> None:
     check_quantised(target, model["sha256"])
 
 
+def fetch_e8(config: dict) -> None:
+    name = CHOICES["E8"].adapter
+    adapter = config["adapters"][name]
+    for file, expected in adapter["files"].items():
+        fetch(adapter["base_url"] + file, adapters_dir() / name / file, expected)
+
+
 def main() -> None:
     config = load_config()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--models", nargs="*", choices=list(config["models"]),
                         default=list(config["models"]), help="models to set up (default: all)")
+    parser.add_argument("--e8-only", action="store_true",
+                        help="download only the E8 adapter (66 MB), which E3 does not need")
     arguments = parser.parse_args()
+    if arguments.e8_only:
+        fetch_e8(config)
+        return
     if sys.platform != "win32":
         raise SystemExit("The pinned builds are for Windows x64.")
 

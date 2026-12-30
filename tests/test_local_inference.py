@@ -15,6 +15,7 @@ from backend.app.llm.client import (
     GenerationSettings, LlamaCppClient, LLMError, Message, PromptTooLongError,
 )
 from backend.app.llm.server import LlamaServer, ServerError, parse_offloaded_layers
+from backend.app.services.models import CHOICES
 from experiments.local_inference.common import load_config
 
 GOOD_STREAM = [
@@ -161,6 +162,11 @@ class ConfigTests(unittest.TestCase):
                 self.assertRegex(model["url"], r"/resolve/[0-9a-f]{40}/")
             else:
                 self.assertIn(model["quantised_from"], config["models"])
+        adapter = config["adapters"][CHOICES["E8"].adapter]
+        self.assertRegex(adapter["base_url"], r"^https://.+/resolve/[0-9a-f]{40}/$")
+        self.assertEqual(set(adapter["files"]), {"adapter.gguf", "run.json"})
+        for expected in adapter["files"].values():
+            self.assertRegex(expected, r"^[0-9a-f]{64}$")
 
 
 if __name__ == "__main__":

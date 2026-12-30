@@ -1,6 +1,6 @@
 # Setup
 
-`Setup.bat` and `Start.bat` install and launch AeroTutor; only the optional E8 adapter is added by hand. The commands below are the alternative, for PowerShell on Windows x64, from the repository root, with the virtual environment active.
+`Setup.bat` and `Start.bat` install and launch AeroTutor with both models, E3 and E8. The commands below are the alternative, for PowerShell on Windows x64, from the repository root, with the virtual environment active.
 
 ## Requirements
 
@@ -10,7 +10,7 @@
 
 ## Setup.bat and Start.bat
 
-**`Setup.bat`** checks Python and Node.js, then runs the commands under [Install](#install). Run it again after an update or an error: valid downloads and installed packages are kept, and only the web page is always rebuilt.
+**`Setup.bat`** checks Python and Node.js, then runs the commands under [Install](#install). Run it again after an update or an error: valid downloads and installed packages are kept, and only the web page is always rebuilt. If the E8 download fails, setup warns and continues, and AeroTutor works with E3 alone.
 
 **`Start.bat`** starts the inference server and the backend, waits until both are ready and opens the browser. After setup, no internet is needed. It uses the [settings](#settings) below.
 
@@ -33,15 +33,16 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements-dev.txt
 python -m scripts.setup_local_inference --models qwen3-4b-q4   # 4.3 GB, then a local conversion to Q4_K_M
+python -m scripts.setup_local_inference --e8-only              # E8 adapter, 66 MB
 npm --prefix frontend ci
 npm --prefix frontend run build
 ```
 
-Downloads are pinned and checked by SHA-256. They go to `runtime/` and `models/`, which are not in Git. The flight scenarios and the handbook index are included.
+Downloads are pinned and checked by SHA-256. They go to `runtime/`, `models/` and `adapters/`, which are not in Git. The flight scenarios and the handbook index are included.
 
-## Optional: install E8
+## Install E8 by hand
 
-E8 is available as a downloadable GGUF LoRA adapter and training record on [Hugging Face](https://huggingface.co/lastlaugh/AeroTutor-Qwen3-4B-E8-GGUF). No retraining or separate base-model download is necessary beyond the normal setup above.
+This is only needed if the automatic download fails. E8 is a GGUF LoRA adapter with its training record on [Hugging Face](https://huggingface.co/lastlaugh/AeroTutor-Qwen3-4B-E8-GGUF). No retraining or separate base-model download is necessary beyond the normal setup above.
 
 From the AeroTutor repository root, with the virtual environment active:
 
@@ -77,7 +78,7 @@ Open http://127.0.0.1:8000. API documentation is at http://127.0.0.1:8000/docs. 
 | `--backend cpu` | Runs without a GPU; expect 15 seconds or more before a long prompt is answered |
 | `--adapter NAME` | Always applies one adapter from `adapters/`. Set `AEROTUTOR_MODEL` to `qwen3-4b-q4+NAME` for the backend |
 
-If you installed E8, the inference server should report `with E8 to choose from` and the model selector will offer E3 and E8. Without a valid adapter, E3 works as usual. The name of the selectable adapter is set in [`services/models.py`](../backend/app/services/models.py).
+With E8 installed, the inference server reports `with E8 to choose from` and the model selector offers E3 and E8. Without a valid adapter, E3 works as usual. The name of the selectable adapter is set in [`services/models.py`](../backend/app/services/models.py).
 
 ### Frontend development
 
@@ -112,7 +113,7 @@ No model or GPU is needed.
 | --- | --- |
 | `inference_unavailable` | Start the inference server, or wait for "Ready" |
 | `model_not_available` | Use the same `AEROTUTOR_MODEL` in both terminals |
-| `adapter_not_available`, or E8 cannot be chosen | Check `adapters/e8-main-20261228-1236/`; terminal 1 states the reason |
+| `adapter_not_available`, or E8 cannot be chosen | Run `Setup.bat` again, or `python -m scripts.setup_local_inference --e8-only`. If a file has the wrong hash, delete it from `adapters/e8-main-20261228-1236/` first. Then restart AeroTutor |
 | "Only 0 of N layers are on the GPU" | Update the graphics driver, or use `--backend cpu`, also with `Start.bat` |
 | `Setup.bat` does not find Python 3.12 | `winget install -e --id Python.Python.3.12`. Other versions can stay installed |
 | Windows warns about the `.bat` files | They come from the internet and are not signed. Read them first, or use the manual commands |
