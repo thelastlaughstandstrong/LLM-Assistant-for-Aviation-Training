@@ -3,6 +3,7 @@
 Run from the repository root:
     python -m scripts.setup_local_inference
     python -m scripts.setup_local_inference --models qwen3-4b-q4
+    python -m scripts.setup_local_inference --e8-only
 
 Files that are already present and valid are not downloaded again.
 """
@@ -17,15 +18,26 @@ import sys
 import urllib.request
 import zipfile
 from pathlib import Path
+from typing import IO
 
+from backend.app.services.models import CHOICES
 from experiments.local_inference.common import (
-    executable, load_config, models_dir, runtime_dir,
+    adapters_dir, executable, load_config, models_dir, runtime_dir,
 )
 
 
 def sha256(path: Path) -> str:
     with path.open("rb") as file:
         return hashlib.file_digest(file, "sha256").hexdigest()
+
+
+def copy_with_progress(source: IO[bytes], target: IO[bytes], total: int) -> None:
+    done, step = 0, 200 * 1024 * 1024  # one line for every 200 MB
+    while block := source.read(1024 * 1024):
+        target.write(block)
+        done += len(block)
+        if done % step < len(block):
+            print(f"          {done / 1e6:,.0f} of {total / 1e6:,.0f} MB", flush=True)
 
 
 def fetch(url: str, target: Path, expected: str) -> None:
@@ -38,8 +50,13 @@ def fetch(url: str, target: Path, expected: str) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     partial = target.with_name(target.name + ".part")
     print(f"download  {target.name}")
-    with urllib.request.urlopen(url) as response, partial.open("wb") as file:
-        shutil.copyfileobj(response, file, 1024 * 1024)
+    try:
+        with urllib.request.urlopen(url, timeout=60) as response, partial.open("wb") as file:
+            copy_with_progress(response, file, int(response.headers.get("Content-Length") or 0))
+    except OSError as error:
+        partial.unlink(missing_ok=True)
+        raise SystemExit(f"{target.name}: the download failed ({error}). Check the internet "
+                         "connection and the disk space, then retry.") from None
     if sha256(partial) != expected:
         partial.unlink()
         raise SystemExit(f"{target.name}: downloaded file has the wrong hash.")
@@ -49,11 +66,14 @@ def fetch(url: str, target: Path, expected: str) -> None:
 def extract(archive: Path, target: Path) -> None:
     if target.exists():
         return
+    partial = target.with_name(target.name + ".part")  # an interrupted run must not look complete
+    shutil.rmtree(partial, ignore_errors=True)
     with zipfile.ZipFile(archive) as bundle:
         for name in bundle.namelist():
-            if not (target / name).resolve().is_relative_to(target.resolve()):
+            if not (partial / name).resolve().is_relative_to(partial.resolve()):
                 raise SystemExit(f"Unsafe path in {archive.name}: {name}")
-        bundle.extractall(target)
+        bundle.extractall(partial)
+    partial.replace(target)
 
 
 def check_quantised(path: Path, expected: str) -> None:
@@ -85,12 +105,24 @@ def quantise(config: dict, name: str) -> None:
     check_quantised(target, model["sha256"])
 
 
+def fetch_e8(config: dict) -> None:
+    name = CHOICES["E8"].adapter
+    adapter = config["adapters"][name]
+    for file, expected in adapter["files"].items():
+        fetch(adapter["base_url"] + file, adapters_dir() / name / file, expected)
+
+
 def main() -> None:
     config = load_config()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--models", nargs="*", choices=list(config["models"]),
                         default=list(config["models"]), help="models to set up (default: all)")
+    parser.add_argument("--e8-only", action="store_true",
+                        help="download only the E8 adapter (66 MB), which E3 does not need")
     arguments = parser.parse_args()
+    if arguments.e8_only:
+        fetch_e8(config)
+        return
     if sys.platform != "win32":
         raise SystemExit("The pinned builds are for Windows x64.")
 
@@ -99,8 +131,9 @@ def main() -> None:
         archive = runtime_dir() / "downloads" / variant["archive"]
         fetch(runtime["base_url"] + variant["archive"], archive, variant["sha256"])
         extract(archive, runtime_dir() / variant["directory"])
-    # Downloads first: local quantisation needs its source file.
-    sources = {config["models"][n].get("quantised_from") for n in arguments.models} - {None}
+    # Downloads first: local quantisation needs its source file, but only until it is done.
+    sources = {config["models"][n].get("quantised_from") for n in arguments.models
+               if not (models_dir() / config["models"][n]["file"]).exists()} - {None}
     for name in sorted({*arguments.models, *sources}, key=lambda n: "quantised_from" in config["models"][n]):
         model = config["models"][name]
         if "quantised_from" in model:

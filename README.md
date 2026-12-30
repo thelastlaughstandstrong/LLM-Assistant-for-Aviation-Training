@@ -142,13 +142,24 @@ More in [Evaluation](docs/EVALUATION.md), including human scores and failure ana
 
 ## Quick start
 
-Windows x64, Python 3.12, Node.js 22.18 or later and about 8 GB of disk space. In PowerShell:
+You need Windows x64, [Python 3.12](https://www.python.org/downloads/windows/), [Node.js](https://nodejs.org/) 22.18 or later and about 8 GB of disk space.
+
+1. **First time only:** double-click **`Setup.bat`**. It installs everything in this folder, including both models: the base model E3 (4.3 GB download) and the fine-tuned adapter E8 (66 MB). It is safe to run again: finished steps are kept.
+2. **Every time:** double-click **`Start.bat`** to launch AeroTutor. It opens in the browser when it is ready, and works offline. Closing the window stops it.
+
+Choose a scenario and ask a question. Tick **Compare with vanilla Qwen** to see what the context adds, and the buttons below an answer ask the other models.
+
+<details>
+<summary><b>Manual commands</b>, for technical users and troubleshooting</summary>
+
+In PowerShell:
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements-dev.txt
-python -m scripts.setup_local_inference --models qwen3-4b-q4   # 4.3 GB download, local conversion
+python -m scripts.setup_local_inference --models qwen3-4b-q4   # E3: 4.3 GB download, local conversion
+python -m scripts.setup_local_inference --e8-only              # E8: 66 MB download
 npm --prefix frontend ci
 npm --prefix frontend run build
 
@@ -156,24 +167,27 @@ python -m scripts.run_inference_server                         # terminal 1, wai
 python -m backend.app                                          # terminal 2
 ```
 
-Open **http://127.0.0.1:8000**, choose a scenario and ask a question. Tick **Compare with vanilla Qwen** to see what the context adds, and the buttons below an answer ask the other models.
-
-**Optional E8 adapter:** download the trained adapter and its run record from [Hugging Face](https://huggingface.co/lastlaugh/AeroTutor-Qwen3-4B-E8-GGUF). Follow the [installation instructions](docs/SETUP.md#optional-install-e8) to enable E8 without retraining. E3 works without the adapter.
+Then open **http://127.0.0.1:8000**. To run the tests:
 
 ```powershell
 python -m unittest discover -s tests -t .    # no model needed
 npm --prefix frontend test
 ```
 
+</details>
+
+**If the E8 download fails,** setup continues and E3 works alone. Run `Setup.bat` again, or [install E8 by hand](docs/SETUP.md#install-e8-by-hand) from [Hugging Face](https://huggingface.co/lastlaugh/AeroTutor-Qwen3-4B-E8-GGUF). More options and solutions for common problems are in [Setup](docs/SETUP.md).
+
 ## Repository
 
 ```text
+Setup.bat, Start.bat           Installation and launch on Windows
 backend/app/                   FastAPI application: simulation, retrieval, prompts, model client, checks
 frontend/                      React and TypeScript web page
 data/scenarios/                Seven flight scenarios with sources and licences
 data/indexes/                  98 handbook passages for retrieval
 experiments/local_inference/   Pinned model and llama.cpp files, shared folder settings
-scripts/                       Model setup, inference server, recorded examples
+scripts/                       Model setup, launcher, inference server, recorded examples
 tests/                         Automated tests of the application
 docs/                          Architecture, interface design, setup, data, fine-tuning and evaluation summaries
 USAGE_NOTICE.md                What you may do with this repository

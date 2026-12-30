@@ -21,7 +21,7 @@ The [usage notice](USAGE_NOTICE.md) covers only original AeroTutor work. The mat
 | --- | --- | --- |
 | [Qwen3-4B GGUF](https://huggingface.co/Qwen/Qwen3-4B-GGUF), Alibaba Cloud | Base model | Apache 2.0 |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp), build b13368 | Inference server and quantisation | MIT |
-| [AeroTutor E8 adapter](https://huggingface.co/lastlaugh/AeroTutor-Qwen3-4B-E8-GGUF) (optional) | Aviation model | Stated on its page, with the credits for its training data |
+| [AeroTutor E8 adapter](https://huggingface.co/lastlaugh/AeroTutor-Qwen3-4B-E8-GGUF) | Aviation model | Stated on its page, with the credits for its training data |
 | [FastAPI](https://github.com/fastapi/fastapi), [Pydantic](https://github.com/pydantic/pydantic), [pydantic-settings](https://github.com/pydantic/pydantic-settings) | Backend | MIT |
 | [Uvicorn](https://github.com/Kludex/uvicorn), [HTTPX2](https://github.com/pydantic/httpx2) (tests) | Backend | BSD 3-Clause |
 | [React](https://github.com/facebook/react), [Vite](https://github.com/vitejs/vite) | Frontend | MIT |

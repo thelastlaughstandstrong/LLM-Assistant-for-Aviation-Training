@@ -43,5 +43,14 @@
       "template_options": {"enable_thinking": false}
     }
   },
+  "adapters": {
+    "e8-main-20261228-1236": {
+      "base_url": "https://huggingface.co/lastlaugh/AeroTutor-Qwen3-4B-E8-GGUF/resolve/33755ec5efbf4190c31ba0365ae0cb540e16abd2/",
+      "files": {
+        "adapter.gguf": "293a3660504c56b674ca5b4aef5af97a579cf3ededeb0d0ca54b0ea743006fd8",
+        "run.json": "3f1ed653e409c7b04026ee0b97c1d46aea13d7f96aad73f1b9f66fa358a95cc0"
+      }
+    }
+  },
   "server": {"threads": 6}
 }
