@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { getHealth, getScenarios, healthText, messageOf } from "./api.ts";
+import { AppearanceSettings } from "./components/AppearanceSettings.tsx";
 import { Workspace } from "./components/Workspace.tsx";
 import type { ModelOption, ScenarioList } from "./types.ts";
 
@@ -55,6 +56,7 @@ export function App() {
           be wrong.
         </p>
         <p id="health" className={`health ${health.status}`} role="status">{health.text}</p>
+        <AppearanceSettings />
       </header>
       <main>
         {list && (

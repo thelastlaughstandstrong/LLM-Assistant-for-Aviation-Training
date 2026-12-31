@@ -31,6 +31,10 @@ node_modules/
 /frontend/coverage/
 *.tsbuildinfo
 
+# Optional local background photograph. Its licence is not verified, so it is never published.
+# Without it, the page shows an illustrated sky.
+/frontend/src/assets/cockpit.jpg
+
 # Environment variables and credentials
 .env
 .env.*

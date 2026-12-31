@@ -1,179 +1,1330 @@
-/* Neutral greys and one navy accent. Amber and red appear only for cautions and errors.
-   Three text sizes, two weights, and spacing in steps of 4 px. */
+/* =========================================
+   AEROTUTOR — AVIATION DASHBOARD
+   ========================================= */
+
+/* ---------- Night Flight ---------- */
+
 :root {
-  color-scheme: light;
-  --ink: #1a2129;
-  --muted: #5b6671;
-  --line: #e2e6ea;
-  --control: #7f8a95;
-  --soft: #f5f7f8;
-  --accent: #1c4270;
-  --caution: #7a4a00;
-  --error: #a11d1d;
-  --small: 14px;
+  color-scheme: dark;
+
+  --background: #060D18;
+  --surface: #0B1524;
+  --surface-raised: #101F33;
+  --soft: rgba(25, 48, 73, 0.65);
+
+  --ink: #EDF5FF;
+  --muted: #B0BFD2;
+  --small: 0.875rem;
+
+  --line: rgba(160, 190, 220, 0.16);
+  --control: #64748B;
+
+  --accent: #5DD9F5;
+  --accent-hover: #38BDF8;
+  --secondary: #559FFF;
+
+  --caution: #F5C553;
+  --error: #FF8080;
+
+  --button-text: #060D18;
+  --button-text-muted: #1B3346; /* small text on --accent */
+
+  --chart-line: var(--accent);
+  --chart-old: var(--caution);
+
+  --motion-distance: 1; /* 0 when motion is reduced or off */
+
+  --overlay: rgba(3, 10, 22, 0.45);
+  --panel: rgba(8, 18, 33, 0.75);
+  --chat-panel: rgba(8, 18, 33, 0.68);
+  --header-panel: rgba(5, 13, 26, 0.88);
+
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+
+  --radius: 18px;
+  --radius-small: 12px;
 }
 
-* { box-sizing: border-box; }
 
+/* ---------- Day Flight ---------- */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --background: #F4F6FD;
+  --surface: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --soft: rgba(230, 239, 252, 0.85);
+
+  --ink: #20232D;
+  --muted: #505D72;
+
+  --line: rgba(50, 80, 120, 0.16);
+  --control: #778399;
+
+  --accent: #0062E6;
+  --accent-hover: #004FC4;
+  --secondary: #A855D9;
+
+  --caution: #92400E;
+  --error: #B91C1C;
+
+  --button-text: #FFFFFF;
+  --button-text-muted: #E6F0FF;
+
+  --overlay: rgba(222, 237, 255, 0.50);
+  --panel: rgba(245, 249, 255, 0.88);
+  --chat-panel: rgba(255, 255, 255, 0.85);
+  --header-panel: rgba(255, 255, 255, 0.92);
+
+  --glass-border: rgba(50, 80, 120, 0.10);
+  --shadow: 0 8px 32px rgba(30, 65, 120, 0.10);
+}
+
+
+/* =========================================
+   GLOBAL STYLING
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
 body {
   margin: 0;
-  background: #fff;
+  padding: 0;
+}
+
+body {
+  background-color: var(--background);
+
   color: var(--ink);
-  /* Inter if it is installed. No font is downloaded. */
-  font: 16px/1.6 Inter, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+
+  font: 1rem/1.6 Inter, "Segoe UI Variable Text",
+        "Segoe UI", system-ui, sans-serif;
 }
 
-h1, h2, h3, h4, p, ul, dl, dd { margin: 0; }
-h1, h2, h3, h4, strong, th, .primary { font-weight: 600; }
-h1 { font-size: 18px; }
-h2 { font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; }
-h3, h4 { font-size: 16px; }
-ul { padding: 0; list-style: none; }
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
 
-.small { color: var(--muted); font-size: var(--small); font-weight: 400; }
-.caution { color: var(--caution); font-size: var(--small); }
-.error { color: var(--error); font-size: var(--small); }
+h1,
+h2,
+h3,
+h4,
+strong,
+th,
+.primary {
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  letter-spacing: -0.8px;
+}
+
+h3,
+h4 {
+  font-size: 1rem;
+  letter-spacing: -0.3px;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.small {
+  color: var(--muted);
+  font-size: var(--small);
+  font-weight: 400;
+}
+
+.caution {
+  color: var(--caution);
+  font-size: var(--small);
+}
+
+.error {
+  color: var(--error);
+  font-size: var(--small);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--button-text);
+}
+
+
+/* =========================================
+   ACCESSIBILITY HELPERS
+   ========================================= */
+
 .sr-only {
-  position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip-path: inset(50%); white-space: nowrap;
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.skip { position: absolute; left: 12px; top: -60px; z-index: 1; padding: 8px 16px; background: #fff; color: var(--accent); }
-.skip:focus { top: 8px; }
 
-/* Controls */
-select, textarea, button { font: inherit; font-size: var(--small); color: inherit; }
-button, select { min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
-button:hover:not(:disabled), select:hover { background: var(--line); }
-button.primary { padding: 0 20px; background: var(--accent); color: #fff; }
-button.primary:hover:not(:disabled) { background: #12305a; }
-button:disabled, input:disabled { opacity: 0.45; cursor: default; }
-button.link { min-height: 32px; padding: 4px 0; border-radius: 4px; color: var(--accent); text-align: left; }
-button.link:hover:not(:disabled) { background: none; text-decoration: underline; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-input { accent-color: var(--accent); }
+.skip {
+  position: absolute;
 
-/* Page: 40% replay, 60% conversation */
-#root { display: flex; flex-direction: column; min-height: 100dvh; }
+  left: 12px;
+  top: -60px;
+
+  z-index: 10;
+
+  padding: 8px 16px;
+
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+
+/* =========================================
+   ORIGINAL PAGE LAYOUT
+   ========================================= */
+
+#root {
+  display: flex;
+  flex-direction: column;
+
+  height: 100dvh;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+
+/* ---------- Header ---------- */
+
 header {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px;
-  padding: 12px 32px; border-bottom: 1px solid var(--line);
-}
-.disclaimer, .health { font-size: var(--small); }
-.health { margin-left: auto; color: var(--muted); }
-.health.unavailable { color: var(--caution); }
-main { flex: 1; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 2fr) minmax(0, 3fr); }
-main > p, main > .error { grid-column: 1 / -1; padding: 32px; }
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
 
-/* Replay */
-.replay { display: flex; flex-direction: column; gap: 32px; padding: 32px; background: var(--soft); }
-.replay > * { flex: none; }
-#scenario { width: calc(100% + 16px); margin-left: -16px; font-size: 18px; font-weight: 600; text-overflow: ellipsis; }
-.clock { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
-.clock strong { font-size: 18px; font-variant-numeric: tabular-nums; }
-.state { margin-left: auto; }
-.timeline { position: relative; }
-#position { display: block; width: 100%; height: 40px; margin: 0; cursor: pointer; }
+  flex-shrink: 0;
+
+  gap: 0 24px;
+  padding: 12px 32px;
+
+  background: var(--header-panel);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border-bottom: 1px solid var(--glass-border);
+}
+
+h1::before {
+  content: "✈︎";
+
+  display: inline-block;
+
+  margin-right: 8px;
+
+  color: var(--accent);
+
+  transform: rotate(-25deg);
+
+  animation: aircraftFloat 4s ease-in-out infinite;
+}
+
+@keyframes aircraftFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-25deg);
+  }
+
+  50% {
+    transform: translateY(-4px) rotate(-18deg);
+  }
+}
+
+.disclaimer {
+  font-size: var(--small);
+  color: var(--muted);
+}
+
+.health {
+  margin-left: auto;
+
+  font-size: var(--small);
+  color: var(--muted);
+}
+
+.health.unavailable {
+  color: var(--caution);
+}
+
+
+/* ---------- Left-right dashboard ---------- */
+
+main {
+  flex: 1;
+
+  display: grid;
+
+  /* Left panel 40%, right panel 60% */
+
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(0, 3fr);
+
+  grid-template-rows: minmax(0, 1fr);
+
+  min-height: 0;
+  min-width: 0;
+
+  padding: 0;
+  gap: 0;
+
+  overflow: hidden;
+}
+
+main > p,
+main > .error {
+  grid-column: 1 / -1;
+  padding: 32px;
+}
+
+
+/* =========================================
+   BUTTONS AND CONTROLS
+   ========================================= */
+
+select,
+textarea,
+button {
+  font: inherit;
+  font-size: var(--small);
+
+  color: inherit;
+}
+
+button,
+select {
+  min-height: 40px;
+
+  padding: 0 12px;
+
+  border: 0;
+  border-radius: var(--radius-small);
+
+  background: transparent;
+  cursor: pointer;
+}
+
+button {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+button:hover:not(:disabled),
+select:hover {
+  background: var(--soft);
+}
+
+button.primary {
+  padding: 0 20px;
+
+  background: var(--accent);
+  color: var(--button-text);
+
+  border-radius: var(--radius-small);
+
+  box-shadow: 0 4px 16px
+    color-mix(
+      in srgb,
+      var(--accent) 20%,
+      transparent
+    );
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+
+  transform: translateY(calc(-2px * var(--motion-distance)));
+
+  box-shadow: 0 4px 22px
+    color-mix(
+      in srgb,
+      var(--accent) 35%,
+      transparent
+    );
+}
+
+button.primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled,
+input:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.link {
+  min-height: 32px;
+
+  padding: 4px 0;
+
+  border-radius: 4px;
+
+  color: var(--accent);
+  text-align: left;
+}
+
+button.link:hover:not(:disabled) {
+  background: transparent;
+  text-decoration: underline;
+}
+
+select {
+  color: var(--ink);
+}
+
+select option {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+input {
+  accent-color: var(--accent);
+}
+
+
+/* =========================================
+   LEFT PANEL — FLIGHT REPLAY
+   ========================================= */
+
+.replay {
+  display: flex;
+  flex-direction: column;
+
+  grid-column: 1;
+  grid-row: 1;
+
+  gap: 32px;
+
+  padding: 32px;
+
+  min-height: 0;
+  min-width: 0;
+
+  overflow-y: auto;
+
+  background: var(--panel);
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  border-right: 1px solid var(--glass-border);
+}
+
+.replay > * {
+  flex: none;
+}
+
+
+/* ---------- Scenario selector ---------- */
+
+#scenario {
+  width: calc(100% + 16px);
+
+  margin-left: -16px;
+
+  font-size: 1.125rem;
+  font-weight: 600;
+
+  text-overflow: ellipsis;
+}
+
+
+/* ---------- Playback clock ---------- */
+
+.clock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+
+  gap: 0 12px;
+}
+
+.clock strong {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+
+  color: var(--accent);
+}
+
+.state {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+
+/* ---------- Playback timeline ---------- */
+
+.timeline {
+  position: relative;
+}
+
+#position {
+  display: block;
+
+  width: 100%;
+  height: 40px;
+
+  margin: 0;
+
+  cursor: pointer;
+
+  accent-color: var(--accent);
+}
+
 .mark {
-  position: absolute; top: 30px; left: calc(8px + var(--at) * (100% - 16px)); width: 6px; height: 6px;
-  border-radius: 50%; background: var(--accent); transform: translateX(-50%); pointer-events: none;
-}
-.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-#play { min-width: 88px; margin-right: 8px; }
-#speed { margin-left: auto; }
+  position: absolute;
 
-.readings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 16px; }
-.reading dt { color: var(--muted); font-size: var(--small); }
-.reading .value { font-size: 24px; line-height: 1.3; font-weight: 600; font-variant-numeric: tabular-nums; }
-.reading .caution { display: block; line-height: 1.4; }
-.to-question { display: none; }
+  top: 30px;
+  left: calc(8px + var(--at) * (100% - 16px));
 
-details > p, details > .scroll { margin: 4px 0 12px; font-size: var(--small); }
-details p { white-space: pre-line; }
-summary { padding: 8px 0; font-size: var(--small); cursor: pointer; }
-.disclosures details + details { border-top: 1px solid var(--line); }
-.scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: var(--small); font-variant-numeric: tabular-nums; }
-th, td { padding: 6px 12px 6px 0; text-align: right; }
-th { font-weight: 400; color: var(--muted); }
-th:first-child { text-align: left; }
-tbody th { white-space: nowrap; color: var(--ink); }
-.trend { display: block; width: 96px; margin-left: auto; }
-.trend line { stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; }
-.trend line.old { stroke: var(--caution); stroke-dasharray: 1.5 3.5; }
-.trend circle { fill: var(--accent); }
+  width: 6px;
+  height: 6px;
 
-/* Conversation */
-.chat { display: flex; flex-direction: column; min-width: 0; }
-.thread { flex: 1; display: flex; flex-direction: column; gap: 48px; padding: 32px 40px; }
-.thread > :not(.sr-only) { flex: none; width: 100%; max-width: 920px; margin: 0 auto; }
-.welcome { display: grid; gap: 12px; }
-.welcome p { max-width: 60ch; color: var(--muted); }
-.welcome ul { margin-top: 12px; }
-.welcome li button { font-size: 16px; }
+  border-radius: 50%;
 
-/* Room for the answer, so that a new question can move to the top before it arrives. */
-.newest { min-height: 60dvh; scroll-margin-top: 32px; }
-.exchange { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
-.asked { justify-self: end; max-width: 85%; padding: 12px 16px; border-radius: 12px; background: var(--soft); }
-.asked h3 { font-weight: 400; white-space: pre-wrap; overflow-wrap: anywhere; }
-.runs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px; }
-.run { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.run h4 .small { margin-left: 4px; }
-.text { max-width: 68ch; white-space: pre-wrap; overflow-wrap: anywhere; }
-.cite { display: inline; min-height: 0; padding: 0 5px; border-radius: 4px; background: #e6ecf3; color: var(--accent); font-size: 13px; line-height: 1.5; }
-.tag { color: var(--accent); font-weight: 600; }
-.caution li { margin-top: 2px; }
-.run details details { margin-left: 16px; }
-.technical { overflow-wrap: anywhere; }
-.pending.running { animation: breathe 1.6s ease-in-out infinite alternate; }
-@keyframes breathe { from { opacity: 1; } to { opacity: 0.55; } }
-.more { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
-.examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.examples > select { justify-self: start; max-width: 100%; margin-left: -16px; font-weight: 600; }
+  background: var(--accent);
 
-#ask { display: grid; gap: 8px; width: 100%; max-width: 1000px; margin: 0 auto; padding: 12px 40px 20px; background: #fff; }
-.composer { display: flex; align-items: flex-end; gap: 8px; padding: 8px; border: 1px solid var(--control); border-radius: 12px; }
-.composer:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-textarea { flex: 1; min-width: 0; padding: 4px 8px; border: 0; outline: 0; background: none; font-size: 16px; resize: none; field-sizing: content; max-height: 160px; }
-.options { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; min-height: 40px; font-size: var(--small); }
-.options label { display: flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
-.options input { width: 16px; height: 16px; margin: 0; }
-.options select { min-width: 0; margin-left: auto; text-overflow: ellipsis; }
+  transform: translateX(-50%);
+  pointer-events: none; /* the slider below stays clickable */
+}
 
-/* On a large screen each side scrolls by itself, so the readings and the question box stay. */
-@media (min-width: 961px) and (min-height: 600px) {
-  #root { height: 100dvh; }
-  main { min-height: 0; }
-  .replay, .thread { overflow-y: auto; min-height: 0; }
-  .chat { min-height: 0; }
-  .newest { min-height: 100%; }
+
+/* ---------- Playback buttons ---------- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 4px;
 }
-@media (min-width: 961px) and (max-width: 1200px) {
-  .readings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+#play {
+  min-width: 88px;
+  margin-right: 8px;
 }
-@media (max-width: 960px) {
-  header { padding: 12px 20px; }
-  .health { margin-left: 0; }
-  main { display: block; }
-  .replay, .thread { padding: 24px 20px; }
-  .replay { gap: 24px; }
-  #ask { gap: 4px; padding: 8px 20px; border-top: 1px solid var(--line); }
-  .to-question { color: var(--accent); font-size: var(--small); }
+
+#speed {
+  margin-left: auto;
 }
-@media (max-width: 960px) and (min-height: 700px) {
-  #ask { position: sticky; bottom: 0; }
+
+
+/* =========================================
+   TELEMETRY READINGS
+   ========================================= */
+
+.readings {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 24px 16px;
 }
-@media (max-width: 480px) {
-  .options { flex-wrap: nowrap; gap: 0 8px; }
-  .options label { flex: none; }
-  .readings { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .controls button:not(.primary), #speed { padding: 0 8px; }
+
+.reading dt {
+  color: var(--muted);
+
+  font-size: var(--small);
+  font-weight: 500;
 }
+
+.reading .value {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+
+  letter-spacing: -0.6px;
+
+  color: var(--ink);
+
+  transition:
+    color 0.25s ease,
+    text-shadow 0.25s ease;
+}
+
+.reading:hover .value {
+  color: var(--accent);
+
+  text-shadow: 0 0 16px
+    color-mix(
+      in srgb,
+      var(--accent) 30%,
+      transparent
+    );
+}
+
+.reading .small {
+  color: var(--muted);
+}
+
+.reading .caution {
+  display: block;
+  line-height: 1.4;
+}
+
+.to-question {
+  display: none;
+}
+
+
+/* =========================================
+   TRENDS AND COLLAPSIBLE SECTIONS
+   ========================================= */
+
+details > p,
+details > .scroll {
+  margin: 4px 0 12px;
+
+  font-size: var(--small);
+}
+
+summary {
+  padding: 8px 0;
+
+  font-size: var(--small);
+
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+summary:hover {
+  color: var(--accent);
+}
+
+summary::marker {
+  color: var(--accent);
+}
+
+.disclosures details + details {
+  border-top: 1px solid var(--line);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  font-size: var(--small);
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 6px 12px 6px 0;
+
+  text-align: right;
+  vertical-align: middle;
+
+  border-bottom: 1px solid var(--line);
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+.trend {
+  display: block;
+
+  width: 100%;
+  min-width: 80px;
+}
+
+.trend line {
+  stroke: var(--chart-line);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* Dashed: the instrument had not refreshed this value */
+.trend line.old {
+  stroke: var(--chart-old);
+  stroke-dasharray: 1.5 3.5;
+}
+
+.trend circle {
+  fill: var(--chart-line);
+}
+
+.events {
+  display: grid;
+  gap: 8px;
+}
+
+.events li {
+  font-size: var(--small);
+}
+
+
+/* =========================================
+   RIGHT PANEL — AI CHATBOT
+   ========================================= */
+
+.chat {
+  display: flex;
+  flex-direction: column;
+
+  grid-column: 2;
+  grid-row: 1;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+
+  background: var(--chat-panel);
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+
+/* ---------- Scrollable conversation ---------- */
+
+.thread {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 48px;
+
+  padding: 32px 40px;
+
+  min-height: 0;
+  min-width: 0;
+
+  overflow-y: auto;
+}
+
+.thread > :not(.sr-only) {
+  flex: none;
+
+  width: 100%;
+  max-width: 920px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   CHAT WELCOME SECTION
+   ========================================= */
+
+.welcome {
+  display: grid;
+  gap: 12px;
+}
+
+.welcome h2 {
+  color: var(--ink);
+}
+
+.welcome p {
+  max-width: 60ch;
+
+  color: var(--muted);
+}
+
+.welcome ul {
+  margin-top: 12px;
+}
+
+.welcome li button {
+  font-size: 1rem;
+}
+
+.welcome li button.link {
+  color: var(--accent);
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.welcome li button.link:hover:not(:disabled) {
+  background: transparent;
+
+  color: var(--accent-hover);
+
+  text-decoration: none;
+
+  transform: translateX(calc(5px * var(--motion-distance)));
+}
+
+
+/* =========================================
+   CHAT MESSAGES
+   ========================================= */
+
+.newest {
+  min-height: 100%;
+  scroll-margin-top: 32px;
+}
+
+.exchange {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: 24px;
+
+  animation: messageEntry 0.3s ease;
+}
+
+@keyframes messageEntry {
+  from {
+    opacity: 0;
+    transform: translateY(calc(8px * var(--motion-distance)));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ---------- User messages ---------- */
+
+.asked {
+  justify-self: end;
+
+  max-width: 85%;
+
+  padding: 12px 16px;
+
+  background: var(--accent);
+  color: var(--button-text);
+
+  border-radius: 18px 18px 4px 18px;
+}
+
+.asked .small {
+  color: var(--button-text-muted);
+}
+
+.asked h3 {
+  font-weight: 400;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+/* ---------- Model responses ---------- */
+
+.runs {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+
+  gap: 32px;
+}
+
+.run {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  min-width: 0;
+
+  color: var(--ink);
+}
+
+.run h4 .small {
+  margin-left: 4px;
+}
+
+.text {
+  max-width: 68ch;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cite {
+  display: inline;
+
+  min-height: 0;
+
+  padding: 0 5px;
+
+  background: var(--soft);
+  color: var(--accent);
+
+  border-radius: 6px;
+
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.tag {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.caution li {
+  margin-top: 2px;
+}
+
+.run details details {
+  margin-left: 16px;
+}
+
+.technical {
+  overflow-wrap: anywhere;
+}
+
+
+/* ---------- Loading animation ---------- */
+
+.pending.running {
+  animation: breathe 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.55;
+  }
+}
+
+
+/* ---------- Additional controls ---------- */
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 0 20px;
+}
+
+.examples {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: 16px;
+}
+
+.examples > select {
+  justify-self: start;
+
+  max-width: 100%;
+
+  margin-left: -16px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================
+   CHAT INPUT — FIXED AT PANEL BOTTOM
+   ========================================= */
+
+#ask {
+  display: grid;
+
+  flex-shrink: 0;
+
+  gap: 8px;
+
+  width: 100%;
+  max-width: 1000px;
+
+  margin: 0 auto;
+
+  padding: 12px 40px 20px;
+
+  background: transparent;
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+
+  gap: 8px;
+
+  padding: 8px;
+
+  background: var(--soft);
+
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow);
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.composer:focus-within {
+  border-color: var(--accent);
+
+  box-shadow: 0 0 0 3px
+    color-mix(
+      in srgb,
+      var(--accent) 15%,
+      transparent
+    );
+}
+
+textarea {
+  flex: 1;
+
+  min-width: 0;
+
+  padding: 4px 8px;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+  color: var(--ink);
+
+  font-size: 1rem;
+
+  resize: none;
+
+  field-sizing: content;
+
+  max-height: 160px;
+}
+
+.composer textarea:focus-visible {
+  outline: none;
+}
+
+textarea::placeholder {
+  color: var(--muted);
+}
+
+
+/* =========================================
+   MODEL SELECTION AND COMPARISON
+   ========================================= */
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 0 24px;
+
+  min-height: 40px;
+
+  font-size: var(--small);
+
+  color: var(--muted);
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  min-height: 40px;
+
+  cursor: pointer;
+}
+
+.options input {
+  width: 16px;
+  height: 16px;
+
+  margin: 0;
+
+  accent-color: var(--accent);
+}
+
+.options select {
+  min-width: 0;
+  max-width: 100%;
+
+  margin-left: auto;
+}
+
+
+/* =========================================
+   SCROLLBARS
+   ========================================= */
+
+.replay,
+.thread {
+  scrollbar-width: thin;
+  scrollbar-color: var(--control) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--control);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+/* Smaller laptops and tablets */
+
+@media (max-width: 1200px) {
+
+  .readings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .replay {
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .thread {
+    padding: 24px;
+  }
+
+  #ask {
+    padding: 12px 24px 16px;
+  }
+
+}
+
+
+/* Maintain side-by-side panels on tablets */
+
+@media (min-width: 701px) and (max-width: 960px) {
+
+  header {
+    padding: 10px 18px;
+  }
+
+  .health {
+    margin-left: 0;
+  }
+
+  .replay {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .thread {
+    padding: 20px;
+  }
+
+  .reading .value {
+    font-size: 1.25rem;
+  }
+
+  .controls {
+    gap: 2px;
+  }
+
+  .controls button:not(.primary),
+  #speed {
+    padding: 0 8px;
+  }
+
+  #ask {
+    padding: 10px 16px;
+  }
+
+  .options {
+    gap: 4px 12px;
+  }
+
+}
+
+
+/* Stack panels only on smaller mobile screens */
+
+@media (max-width: 700px) {
+
+  #root {
+    height: auto;
+    min-height: 100dvh;
+
+    overflow: visible;
+  }
+
+  header {
+    padding: 12px 20px;
+  }
+
+  .health {
+    margin-left: 0;
+  }
+
+  main {
+    display: block;
+    overflow: visible;
+  }
+
+  .replay,
+  .thread {
+    padding: 24px 20px;
+
+    overflow: visible;
+  }
+
+  .replay {
+    gap: 24px;
+
+    border-right: none;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .chat {
+    min-height: 70dvh;
+
+    overflow: visible;
+  }
+
+  .readings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+  }
+
+  #ask {
+    padding: 8px 20px;
+
+    background: var(--header-panel);
+
+    border-top: 1px solid var(--line);
+  }
+
+  .newest {
+    min-height: 60dvh;
+  }
+
+  .to-question {
+    display: inline;
+
+    font-size: var(--small);
+
+    color: var(--accent);
+  }
+
+  .options {
+    gap: 0 8px;
+  }
+
+}
+
+
+/* Touchscreen controls */
+
 @media (pointer: coarse) {
-  button.link, .options label { min-height: 44px; }
-  .cite { padding: 4px 8px; }
-  summary { padding: 11px 0; }
+
+  button.link,
+  .options label {
+    min-height: 44px;
+  }
+
+  .cite {
+    padding: 4px 8px;
+  }
+
+  summary {
+    padding: 11px 0;
+  }
+
 }
+
+
+/* =========================================
+   ACCESSIBILITY — REDUCED MOTION
+   ========================================= */
+
 @media (prefers-reduced-motion: reduce) {
-  .pending.running { animation: none; }
+
+  .exchange,
+  .pending.running {
+    animation: none;
+  }
+
+  button,
+  .composer,
+  .reading .value,
+  .welcome li button.link {
+    transition: none;
+  }
+
+  .welcome li button.link:hover:not(:disabled),
+  button.primary:hover:not(:disabled) {
+    transform: none;
+  }
+
 }

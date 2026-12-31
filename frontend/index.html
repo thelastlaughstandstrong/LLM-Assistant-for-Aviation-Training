@@ -5,6 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AeroTutor</title>
     <link rel="icon" href="data:," />
+    <script>
+      // Sets the saved appearance before anything is drawn, so that the wrong theme never flashes.
+      // It repeats the rules of src/preferences.ts; preferences.test.ts checks that both agree.
+      {
+        let saved = null;
+        try {
+          saved = JSON.parse(localStorage.getItem("aerotutor.preferences.v1"));
+        } catch {} // blocked or damaged storage: use the defaults
+        const pick = (key, allowed, standard) =>
+          allowed.includes(saved?.[key]) ? saved[key] : standard;
+        const system = (query) => matchMedia(query).matches;
+        const theme = pick("theme", ["dark", "light", "system"], "dark");
+        const motion = pick("motion", ["standard", "reduced", "off"], "standard");
+        Object.assign(document.documentElement.dataset, {
+          theme: theme !== "system" ? theme
+            : system("(prefers-color-scheme: dark)") ? "dark" : "light",
+          palette: pick("palette", ["standard", "colourblind"], "standard"),
+          contrast: pick("contrast", ["standard", "high"], "standard"),
+          motion: motion === "standard" && system("(prefers-reduced-motion: reduce)")
+            ? "reduced" : motion,
+          fontSize: pick("fontSize", ["small", "default", "large"], "default"),
+        });
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
