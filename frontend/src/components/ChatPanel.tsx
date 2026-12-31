@@ -1,18 +1,14 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 
-import { ApiError, askQuestion, askVanilla, messageOf } from "../api.ts";
+import { runKey, type Answerer, type Entry } from "../conversations.ts";
 import { moment } from "../format.ts";
-import type { AskRequest, ModelId, ModelOption, StateView, VariableInfo } from "../types.ts";
-import { AnswerCard, runKey, type Answerer, type Run } from "./AnswerCard.tsx";
+import type { ModelId, ModelOption, StateView, VariableInfo } from "../types.ts";
+import type { Chats } from "../useConversations.ts";
+import { AnswerCard } from "./AnswerCard.tsx";
 import { Examples } from "./Examples.tsx";
-
-/** One question about one moment, with every answer to it. */
-interface Entry {
-  id: number;
-  request: Omit<AskRequest, "model">;
-  askedAt: string;
-  runs: Run[];
-}
+import { HistoryPanel, newChat } from "./HistoryPanel.tsx";
+import { SavingProblem } from "./HistorySettings.tsx";
+import { Icon } from "./Icons.tsx";
 
 interface Props {
   view: StateView | null;
@@ -21,6 +17,7 @@ interface Props {
   offline: boolean;
   variables: VariableInfo[];
   onShow: (scenarioId: string, position: number) => void;
+  chats: Chats;
 }
 
 const VANILLA: Answerer = { kind: "vanilla" };
@@ -31,41 +28,52 @@ const STARTERS = [
 ];
 const tutor = (model?: ModelOption): Answerer =>
   ({ kind: "tutor", model: model?.id ?? null, label: model?.label ?? null });
+const clock = (at: number) => new Date(at).toLocaleString(undefined,
+  { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
-export function ChatPanel({ view, scenarioTitle, models, offline, variables, onShow }: Props) {
+export function ChatPanel({
+  view, scenarioTitle, models, offline, variables, onShow, chats,
+}: Props) {
+  const { state, store } = chats;
+  const conversation = state.conversations.find((item) => item.id === state.activeId);
+  const entries = conversation?.entries ?? [];
+  const waiting = state.waiting !== null;
   const [question, setQuestion] = useState("");
-  const [entries, setEntries] = useState<Entry[]>([]); // oldest first, gone after a reload
   const [comparing, setComparing] = useState(false);
-  const [waiting, setWaiting] = useState(false);
-  const [progress, setProgress] = useState(""); // for screen readers
   const [chosen, setChosen] = useState<ModelId | null>(null); // null: the default, listed first
   const model = models.find((item) => item.id === chosen) ?? models[0];
   // /chat always uses the base model, so a fair comparison needs the same one: E3.
   const base = models.find((item) => item.id === "E3");
   const newest = useRef<HTMLDivElement>(null);
+  const thread = useRef<HTMLDivElement>(null);
+  const started = useRef(false);
 
-  // Bring a new question into view. Its answer then appears below it.
+  // Bring the newest question into view: after asking, and after opening a conversation.
   useEffect(() => {
-    if (entries.length > 0) newest.current?.scrollIntoView({ block: "start" });
-  }, [entries.length]);
+    const element = newest.current;
+    if (entries.length === 0 || !element) return;
+    if (started.current) element.scrollIntoView({ block: "start" });
+    // When the page opens, only the conversation scrolls, so that a phone still shows the top.
+    else thread.current?.scrollTo(0, element.offsetTop - thread.current.offsetTop);
+  }, [state.activeId, entries.length]);
+  useEffect(() => {
+    started.current = true;
+  }, []);
 
-  function start(answerers: Answerer[]) {
+  async function start(answerers: Answerer[]) {
     const asked = question.trim();
     if (!asked || !view || waiting) return;
     // `view` is the state at this moment. The replay may move on while the model answers.
-    const entry: Entry = {
-      id: entries.length,
-      request: { scenario_id: view.scenario_id, position: view.position, question: asked },
-      askedAt: `${moment(view)}, ${scenarioTitle}`,
-      runs: [],
-    };
-    setEntries((old) => [...old, entry]);
-    void send(entry, answerers);
+    const answered = await store.ask(
+      { scenario_id: view.scenario_id, position: view.position, question: asked },
+      `${moment(view)}, ${scenarioTitle}`, answerers);
+    // Keep the text if the trainee has already started another question.
+    if (answered) setQuestion((text) => (text.trim() === asked ? "" : text));
   }
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    start(comparing && base ? [VANILLA, tutor(base)] : [tutor(model)]);
+    void start(comparing && base ? [VANILLA, tutor(base)] : [tutor(model)]);
   }
 
   /** Enter sends, as in other chats. Shift and Enter starts a new line. */
@@ -73,38 +81,6 @@ export function ChatPanel({ view, scenarioTitle, models, offline, variables, onS
     if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
     event.preventDefault();
     event.currentTarget.form?.requestSubmit();
-  }
-
-  /** The local model answers one question at a time, so the answers are asked for in turn. */
-  async function send({ id, request }: Entry, answerers: Answerer[]) {
-    const keys = answerers.map(runKey);
-    const change = (update: (runs: Run[]) => Run[]) => setEntries((old) => old.map((item) =>
-      item.id === id ? { ...item, runs: update(item.runs) } : item));
-    // A repeated answer replaces the failed one.
-    change((runs) => [...runs.filter((run) => !keys.includes(runKey(run.answerer))),
-      ...answerers.map((answerer) => ({ answerer }))]);
-    setWaiting(true);
-    setProgress("The model is answering.");
-    let answered = 0;
-    for (const answerer of answerers) {
-      const set = (run: Partial<Run>) => change((runs) => runs.map((old) =>
-        runKey(old.answerer) === runKey(answerer) ? { answerer, ...run } : old));
-      set({ running: true });
-      try {
-        set(answerer.kind === "vanilla"
-          ? { vanilla: await askVanilla(request.question) }
-          : { tutor: await askQuestion({ ...request, model: answerer.model }) });
-        answered += 1;
-      } catch (problem) {
-        set({ error: { message: messageOf(problem),
-          stopped: problem instanceof ApiError && problem.code === "out_of_scope" } });
-      }
-    }
-    // Keep the text if the trainee has already started another question.
-    if (answered > 0) setQuestion((text) => (text.trim() === request.question ? "" : text));
-    setWaiting(false);
-    setProgress(answered === answerers.length ? "The answer is ready."
-      : "The question was not fully answered. See the message below it.");
   }
 
   /** Answers that this question does not have yet. A failed one can be repeated. */
@@ -122,7 +98,19 @@ export function ChatPanel({ view, scenarioTitle, models, offline, variables, onS
 
   return (
     <section className="chat" aria-labelledby="chat-title">
-      <div className="thread" tabIndex={0} role="group" aria-label="Conversation">
+      <div className="chat-bar">
+        <p className="title">{conversation?.title ?? "New chat"}</p>
+        <button type="button" className="with-icon" aria-label="New chat"
+          onClick={() => newChat(chats)}>
+          <Icon name="add" /> <span>New chat</span>
+        </button>
+        <button type="button" className="with-icon" aria-label="History" aria-haspopup="dialog"
+          popoverTarget="history">
+          <Icon name="history" /> <span>History</span>
+        </button>
+        <HistoryPanel chats={chats} />
+      </div>
+      <div ref={thread} className="thread" tabIndex={0} role="group" aria-label="Conversation">
         {entries.length === 0 && (
           <div className="welcome">
             <h2 id="chat-title">
@@ -132,15 +120,16 @@ export function ChatPanel({ view, scenarioTitle, models, offline, variables, onS
               {comparing
                 ? "The same base model answers twice: from the question alone, and as AeroTutor "
                   + "with flight readings and handbook passages."
-                : "AeroTutor explains the readings on the screen and shows its sources. Earlier "
-                  + "questions are not remembered."}
+                : "AeroTutor explains the readings on the screen and shows its sources. Chats are "
+                  + (state.saving ? "saved in this browser" : "not saved at the moment")
+                  + ", and the model does not see earlier questions."}
             </p>
             {!comparing && (
               <ul aria-label="Example questions">
                 {STARTERS.map((text) => (
                   <li key={text}>
                     <button type="button" className="link" onClick={() => setQuestion(text)}>
-                      {text}
+                      <Icon name="waypoint" />{text}
                     </button>
                   </li>
                 ))}
@@ -159,12 +148,14 @@ export function ChatPanel({ view, scenarioTitle, models, offline, variables, onS
           <div key={entry.id} {...(place === entries.length - 1
             && { ref: newest, className: "newest" })}>
             <AnswerCard question={entry.request.question} askedAt={entry.askedAt}
-              runs={entry.runs} variables={variables} origin="Live"
+              runs={entry.runs} variables={variables}
+              origin={`Live, ${clock(entry.at)}${entry.temporary ? ", not saved" : ""}`}
               onShow={() => onShow(entry.request.scenario_id, entry.request.position)}>
               {entry.runs.some((run) => run.vanilla || run.tutor || run.error)
                 && missing(entry).map(([label, answerer]) => (
                   <button key={runKey(answerer)} type="button" className="link repeat"
-                    disabled={waiting} onClick={() => void send(entry, [answerer])}>
+                    disabled={waiting}
+                    onClick={() => void store.askAgain(state.activeId!, entry.id, [answerer])}>
                     {label}
                   </button>
                 ))}
@@ -172,7 +163,7 @@ export function ChatPanel({ view, scenarioTitle, models, offline, variables, onS
           </div>
         ))}
       </div>
-      <p className="sr-only" role="status">{progress}</p>
+      <p className="sr-only" role="status">{state.progress}</p>
       <form id="ask" onSubmit={submit}>
         {offline && (
           <p className="caution">
@@ -180,8 +171,16 @@ export function ChatPanel({ view, scenarioTitle, models, offline, variables, onS
             recorded comparisons still work.
           </p>
         )}
+        <SavingProblem problem={state.problem} />
+        {state.waiting && state.waiting.conversationId !== state.activeId && (
+          <p className="small">
+            The model is still busy with a question from another conversation. You can ask the
+            next one when it has finished.
+          </p>
+        )}
         <label htmlFor="question" className="small">
           {view ? `About ${moment(view)}, ${scenarioTitle}` : "Question"}
+          {entries.length > 0 && ". Answered on its own, without the questions above."}
         </label>
         <div className="composer">
           <textarea id="question" rows={2} maxLength={4000} required value={question}
