@@ -182,7 +182,16 @@ Clients cannot send paths, adapter names or inference settings.
 
 ## Frontend
 
-A small React application that asks the server for each state and calculates nothing itself. [`useReplay.ts`](../frontend/src/useReplay.ts) controls the replay, [`ChatPanel.tsx`](../frontend/src/components/ChatPanel.tsx) the questions and model choice, and [`AnswerCard.tsx`](../frontend/src/components/AnswerCard.tsx) the answers, notices and sources. [`trend.ts`](../frontend/src/trend.ts) only places the server's readings on a trend line. Live answers disappear on reload; [`recorded.json`](../frontend/src/recorded.json) holds three recorded comparisons. The reasons for the design are in [Interface design](DESIGN.md).
+A small React application that asks the server for each state and calculates nothing itself. [`useReplay.ts`](../frontend/src/useReplay.ts) controls the replay, [`ChatPanel.tsx`](../frontend/src/components/ChatPanel.tsx) the questions and model choice, and [`AnswerCard.tsx`](../frontend/src/components/AnswerCard.tsx) the answers, notices and sources. [`trend.ts`](../frontend/src/trend.ts) only places the server's readings on a trend line. [`recorded.json`](../frontend/src/recorded.json) holds three recorded comparisons. The reasons for the design are in [Interface design](DESIGN.md).
+
+**Stored in the browser only**, in `localStorage` for the address of the page, never on the server:
+
+- **Chats:** [`conversations.ts`](../frontend/src/conversations.ts) and [`conversationStore.ts`](../frontend/src/conversationStore.ts) save, check, export and delete them. A chat is a record for the reader: every question goes to the model alone, without earlier ones.
+- **Display settings:** [`preferences.ts`](../frontend/src/preferences.ts) checks them. They become `data-` attributes of `<html>`, which the style sheets read. A short script in `index.html` sets them before the first drawing.
+
+**Background.** [`Backdrop.tsx`](../frontend/src/components/Backdrop.tsx) draws a sky in SVG and CSS. If `frontend/src/assets/cockpit.jpg` exists when the page is built, the page shows that photograph instead, and the settings offer both. The file is optional and ignored by Git, because its licence is not verified. [`photo.ts`](../frontend/src/photo.ts) finds it with `import.meta.glob`, which returns an empty list for a missing file, so a fresh clone builds without it. A build made with the photograph contains a copy in `frontend/dist`, which Git also ignores: do not publish that folder.
+
+**Animations** are in [`animations.css`](../frontend/src/animations.css), without a library. They change only transform and opacity, so the layout stays still. [`animationRate.ts`](../frontend/src/animationRate.ts) lets everything that repeats advance 25 times a second instead of at the full rate of the screen. On the test laptop, the idle page then used about 7 to 9% of one processor core instead of 18 to 21%, and 0.3% with motion off. In a hidden tab, the browser draws nothing.
 
 ## Local inference
 
@@ -211,7 +220,7 @@ The other models were only compared during development and are not part of this 
 ## Limitations
 
 - Whether the explanations help trainees learn, or do more than a dashboard or a rule-based tutor would, was not tested.
-- One question at a time. No conversation history, streaming or login.
+- One question at a time: the model does not see earlier ones. No streaming or login. Chats stay in one browser.
 - One handbook chapter, without its figures, in English.
 - The checks cannot detect wrong reasoning.
 - The [scope safeguard](#scope-safeguard) recognises only explicit phrases. Beyond it, only the prompt discourages instructions for real flight, and E3 has ignored the prompt ([evaluation](EVALUATION.md#failure-analysis)).

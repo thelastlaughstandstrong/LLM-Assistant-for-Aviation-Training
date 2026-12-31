@@ -6,14 +6,20 @@ The page has one idea: **a trainee should always see what was measured, what a m
 | --- | --- |
 | ![The earlier page](images/redesign-before.png) | ![The redesigned page](images/redesign-after.png) |
 
-*Unedited screenshots of the same replay moment at 1440 × 900.*
+*Unedited screenshots of the same replay moment at 1440 × 900, from the first redesign.*
+
+| Night Flight | Day Flight |
+| --- | --- |
+| ![The page with a drawn night sky](images/illustrated-night.png) | ![The page with a drawn day sky](images/illustrated-day.png) |
+
+*The page today, with the same layout and newer colours, background and icons.*
 
 ## Decisions
 
 | Decision | Principle |
 | --- | --- |
-| Two plain areas: 40% replay, 60% conversation. No cards or decoration; space separates the parts | Gestalt proximity, visual hierarchy |
-| Neutral greys and one navy accent. Amber and red appear only for cautions and errors, always with words | Attention goes to what matters; no information by colour alone |
+| Two plain areas: 40% replay, 60% conversation. Space separates the parts, not cards | Gestalt proximity, visual hierarchy |
+| A calm sky behind the page and one accent colour. Amber and red appear only for cautions and errors, always with words | Attention goes to what matters; no information by colour alone |
 | Three text sizes for content, two weights. Inter if it is installed, otherwise the system font | Consistency, works offline |
 | Only the six current readings are always visible. Trends, earlier readings and data sources open on request | Progressive disclosure, less cognitive load |
 | A missing or old reading says so next to its value, without opening anything | Human factors: a problem must not be hidden |
@@ -22,6 +28,8 @@ The page has one idea: **a trainee should always see what was measured, what a m
 | One main button in each area. Other actions are plain text, with targets that grow on touch screens | Hick's Law, Fitts's Law |
 | Comparison is a mode, off by default. It shows both answers side by side | Focus on one task at a time |
 | Cautions found by code stay visible below an answer. Passages, readings and technical details open on request, or from a citation | Uncertainty first, evidence on demand |
+| Small drawings show attitude, heading and trends. They jump to a new reading without a transition | A picture must not show values that were not recorded |
+| The sky is invented, and the page never presents it as flight data. No stars stand behind the readings at usual window sizes, because a dot could look like a decimal point | Decoration must not be mistaken for data |
 | Without a model, the replay and the recorded comparisons still work, and the page says so | Nielsen: visible status, error recovery |
 
 ## Comparisons
@@ -42,6 +50,18 @@ npm --prefix frontend run build
 
 ## Accessibility and screen sizes
 
-Every control works with the keyboard, focus is visible, and a link skips to the question. Targets grow on touch screens, and animation stops if the system asks for reduced motion. At widths of 320, 390, 768, 1024, 1280, 1440 and 1920 pixels, the page had no sideways scrolling and the automatic axe-core check found no violations, with comparison off, on and with every section open. Such a check finds only some problems, and no test with a screen reader or with trainees was done.
+Every control works with the keyboard, focus is visible, and a link skips to the question. Targets grow on touch screens.
+
+**Settings, Display & Accessibility** offers night, day or system theme, colourblind-friendly colours, high contrast with solid backgrounds, three text sizes, and the background if the [optional photograph](ARCHITECTURE.md#frontend) exists. The choices are kept in the browser.
+
+| Motion | What moves |
+| --- | --- |
+| Standard | The sky, the aircraft in the logo and the empty chat, the status light and the Play button, slowly. Panels slide, new messages rise |
+| Reduced | Nothing drifts, floats or pulses. Short fades stay |
+| Off | Nothing. The replay and its instruments still update |
+
+If the system asks for reduced motion, Standard becomes Reduced, and the settings say so. In Windows this is *Settings, Accessibility, Visual effects, Animation effects*.
+
+The first redesign was checked as follows. At widths of 320, 390, 768, 1024, 1280, 1440 and 1920 pixels, the page had no sideways scrolling and the automatic axe-core check found no violations, with comparison off, on and with every section open. Such a check finds only some problems, and no test with a screen reader or with trainees was done.
 
 No package or web font was added.
