@@ -2,6 +2,7 @@ import { describeChange, describeReading, spanLabel } from "../format.ts";
 import { trendPoints } from "../trend.ts";
 import type { EventView, ObservationView, StateView, VariableInfo } from "../types.ts";
 import { Sparkline } from "./Sparkline.tsx";
+import { TelemetryIcon } from "./TelemetryIcon.tsx";
 
 interface Props {
   view: StateView;
@@ -22,7 +23,7 @@ export function Readings({ view, variables }: Props) {
           : updated !== undefined ? `Last updated at observation ${updated}` : null;
         return (
           <div key={variable.key} className="reading">
-            <dt>{variable.label}</dt>
+            <dt><TelemetryIcon view={view} name={variable.key} />{variable.label}</dt>
             <dd>
               <span className="value">{number}</span> <span className="small">{unit}</span>
               {note && <span className="caution">{note}</span>}

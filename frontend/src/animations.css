@@ -1,0 +1,76 @@
+/* Decorative drawings and all movement. Loaded last.
+
+   Movement that repeats or crosses the page starts with :root[data-motion="standard"], so it
+   does not exist in Reduced and Off, or if the system asks for less motion. Without it, each
+   drawing rests in a sensible position. Only transform and opacity change. */
+
+
+/* ---------- Welcome picture ---------- */
+
+.flight-path { display: block; width: 100%; max-width: 400px; height: auto; }
+
+.route { fill: none; stroke: var(--secondary); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0.1 7; }
+.waypoints { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; }
+.flight-aircraft { fill: var(--accent); transform-origin: 200px 520px; transform: rotate(10deg); }
+
+.stars { fill: var(--ink); opacity: 0.55; }
+.clouds { fill: var(--secondary); opacity: 0.2; }
+:root[data-theme="light"] .stars,
+:root:not([data-theme="light"]) .clouds,
+:root[data-contrast="high"] :is(.stars, .clouds) { display: none; }
+
+/* The question box matters more than the picture. */
+@media (max-height: 640px) {
+  .flight-path { display: none; }
+}
+
+/* One flight for each new chat, then it rests. */
+:root[data-motion="standard"] .flight-aircraft { animation: fly 6s cubic-bezier(0.3, 0, 0.3, 1); }
+
+@keyframes fly {
+  from { transform: rotate(-20deg); }
+}
+
+
+/* ---------- Logo ---------- */
+
+:root[data-motion="standard"] .logo-aircraft { animation: hover-in-air 5s ease-in-out infinite; }
+
+@keyframes hover-in-air {
+  50% { transform: translateY(-1.5px); }
+}
+
+
+/* ---------- Radar: only while the model answers ---------- */
+
+.pending.running { display: flex; align-items: center; gap: 8px; }
+
+.radar { color: var(--accent); stroke-width: 1.2; }
+.sweep { transform-origin: 12px 12px; }
+.sweep path:first-child { fill: currentColor; stroke: none; opacity: 0.35; }
+:root[data-motion="standard"] .sweep { animation: sweep 2.4s linear infinite; }
+
+@keyframes sweep {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ---------- Panels and controls: short, once, and without a shift of the layout ---------- */
+
+.panel:popover-open { animation: panel-entry 0.18s ease-out; }
+#history:popover-open { --from-x: 32px; --from-y: 0px; }
+
+@keyframes panel-entry {
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--from-x, 0px) * var(--motion-distance)),
+      calc(var(--from-y, -8px) * var(--motion-distance)));
+  }
+}
+
+button .icon { transition: color 0.2s ease, transform 0.2s ease; }
+button:hover:not(:disabled) .icon {
+  color: var(--accent);
+  transform: scale(calc(1 + 0.08 * var(--motion-distance)));
+}
+button.danger:hover:not(:disabled) .icon { color: var(--error); }

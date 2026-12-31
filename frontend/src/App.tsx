@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { getHealth, getScenarios, healthText, messageOf } from "./api.ts";
+import { AeroTutorLogo } from "./components/Aircraft.tsx";
 import { Settings } from "./components/Settings.tsx";
 import { Workspace } from "./components/Workspace.tsx";
 import type { ModelOption, ScenarioList } from "./types.ts";
@@ -63,7 +64,7 @@ export function App() {
     <>
       <a className="skip" href="#question">Skip to the question</a>
       <header>
-        <h1>AeroTutor</h1>
+        <h1><AeroTutorLogo />AeroTutor</h1>
         <p className="disclaimer">
           For education with simulated and recorded data only. Not for real flight. Answers can
           be wrong.

@@ -6,6 +6,7 @@ import type { ModelId, ModelOption, StateView, VariableInfo } from "../types.ts"
 import type { Chats } from "../useConversations.ts";
 import { AnswerCard } from "./AnswerCard.tsx";
 import { Examples } from "./Examples.tsx";
+import { FlightPath } from "./FlightPath.tsx";
 import { HistoryPanel, newChat } from "./HistoryPanel.tsx";
 import { SavingProblem } from "./HistorySettings.tsx";
 import { Icon } from "./Icons.tsx";
@@ -113,6 +114,7 @@ export function ChatPanel({
       <div ref={thread} className="thread" tabIndex={0} role="group" aria-label="Conversation">
         {entries.length === 0 && (
           <div className="welcome">
+            <FlightPath />
             <h2 id="chat-title">
               {comparing ? "What does context change?" : "Ask about this moment"}
             </h2>

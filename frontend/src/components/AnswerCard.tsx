@@ -3,7 +3,9 @@ import { useRef, type ReactNode } from "react";
 import { cautionsOf, runKey, type Run } from "../conversations.ts";
 import { splitCitations } from "../format.ts";
 import type { AskResponse, ChatResponse, VariableInfo } from "../types.ts";
+import { AircraftIcon } from "./Aircraft.tsx";
 import { Icon } from "./Icons.tsx";
+import { RadarIndicator } from "./RadarIndicator.tsx";
 import { ReadingsTable } from "./StateDetails.tsx";
 
 interface Props {
@@ -49,11 +51,12 @@ function RunView({ run, variables }: { run: Run; variables: VariableInfo[] }) {
     <div className={isVanilla ? "run vanilla" : "run tutor"} role="group"
       aria-label={isVanilla ? name : `${name} ${detail ?? ""}`.trim()}>
       <h4>
-        {isVanilla && <Icon name="model" />}{name}{" "}
+        {isVanilla ? <Icon name="model" /> : <AircraftIcon />}{name}{" "}
         <span className="small model">{detail}</span>
       </h4>
       {!vanilla && !tutor && !error && (
         <p className={run.running ? "small pending running" : "small pending"}>
+          {run.running && <RadarIndicator />}
           {run.running ? "The model is answering…" : "Waiting…"}
         </p>
       )}
