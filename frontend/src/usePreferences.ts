@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
 
+import { cockpitPhoto } from "./photo.ts";
 import {
-  DEFAULTS, STORAGE_KEY, loadPreferences, parsePreferences, resolve, savePreferences,
-  type Preferences,
+  DEFAULTS, STORAGE_KEY, loadPreferences, parsePreferences, resolve, resolveBackground,
+  savePreferences, type Preferences,
 } from "./preferences.ts";
 
 const storage = () => window.localStorage;
@@ -24,9 +25,11 @@ export function usePreferences() {
   const dark = useMediaQuery("(prefers-color-scheme: dark)");
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 
-  useEffect(() => {
+  // Before the browser draws, so that the first picture is already the chosen one.
+  useLayoutEffect(() => {
     // dataset.fontSize becomes the attribute data-font-size, and so on.
-    Object.assign(document.documentElement.dataset, resolve(preferences, { dark, reducedMotion }));
+    Object.assign(document.documentElement.dataset, resolve(preferences, { dark, reducedMotion }),
+      { background: resolveBackground(preferences, cockpitPhoto !== undefined) });
   }, [preferences, dark, reducedMotion]);
 
   // Another tab changed the preferences. A null key means that all storage was cleared.

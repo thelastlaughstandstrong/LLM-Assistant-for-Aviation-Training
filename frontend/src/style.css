@@ -245,9 +245,6 @@ header {
 
   background: var(--header-panel);
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-
   border-bottom: 1px solid var(--glass-border);
 }
 
@@ -440,9 +437,6 @@ input {
   overflow-y: auto;
 
   background: var(--panel);
-
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 
   border-right: 1px solid var(--glass-border);
 }
@@ -779,9 +773,6 @@ td:first-child {
   overflow: hidden;
 
   background: var(--chat-panel);
-
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
 }
 
 
@@ -874,20 +865,6 @@ td:first-child {
   grid-template-columns: minmax(0, 1fr);
 
   gap: 24px;
-
-  animation: messageEntry 0.3s ease;
-}
-
-@keyframes messageEntry {
-  from {
-    opacity: 0;
-    transform: translateY(calc(8px * var(--motion-distance)));
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 
@@ -1337,31 +1314,6 @@ textarea::placeholder {
 
   summary {
     padding: 11px 0;
-  }
-
-}
-
-
-/* =========================================
-   ACCESSIBILITY — REDUCED MOTION
-   ========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .exchange {
-    animation: none;
-  }
-
-  button,
-  .composer,
-  .reading .value,
-  .welcome li button.link {
-    transition: none;
-  }
-
-  .welcome li button.link:hover:not(:disabled),
-  button.primary:hover:not(:disabled) {
-    transform: none;
   }
 
 }

@@ -1,8 +1,84 @@
 /* Decorative drawings and all movement. Loaded last.
 
-   Movement that repeats or crosses the page starts with :root[data-motion="standard"], so it
-   does not exist in Reduced and Off, or if the system asks for less motion. Without it, each
-   drawing rests in a sensible position. Only transform and opacity change. */
+   Standard  everything below
+   Reduced   nothing that repeats or moves; short fades and colour changes stay
+   Off       nothing at all (the rule is in appearance.css)
+
+   Everything that repeats starts with :root[data-motion="standard"]. Without it, each drawing
+   rests in a sensible position. Short movements use --motion-distance, which is 0 in Reduced.
+   Only transform and opacity change, so the layout never moves. animationRate.ts lets everything
+   that repeats advance 25 times a second. Use durations that are multiples of 40 ms. */
+
+
+/* ---------- Header ---------- */
+
+.logo { overflow: visible; }
+.logo-aircraft { transform-box: fill-box; transform-origin: center; }
+:root[data-motion="standard"] .logo-aircraft { animation: float 4s ease-in-out infinite; }
+
+@keyframes float {
+  50% { transform: translateY(-3.5px) rotate(8deg); }
+}
+
+.light circle, .light path { transform-origin: 8px 8px; }
+.light .halo { opacity: 0; }
+:root[data-motion="standard"] .light .halo { animation: halo 2.6s ease-out infinite; }
+:root[data-motion="standard"] .light .ring { animation: turn 4s linear infinite; }
+:root[data-motion="standard"] .health.unavailable .light path { animation: dim 3s ease-in-out infinite; }
+
+@keyframes halo {
+  from { opacity: 0.75; transform: scale(1); }
+  70%, to { opacity: 0; transform: scale(2.1); }
+}
+@keyframes turn {
+  to { transform: rotate(360deg); }
+}
+@keyframes dim {
+  50% { opacity: 0.45; }
+}
+
+
+/* ---------- Controls ---------- */
+
+button .icon { transition: color 0.2s ease, transform 0.35s ease; }
+button:hover:not(:disabled) .icon {
+  color: var(--accent);
+  transform: scale(calc(1 + 0.08 * var(--motion-distance)));
+}
+button.danger:hover:not(:disabled) .icon { color: var(--error); }
+#settings-button .icon { width: 1.5rem; height: 1.5rem; stroke-width: 1.7; }
+#settings-button:hover .icon { transform: rotate(calc(45deg * var(--motion-distance))); }
+
+/* The glow is a layer that fades. A changing shadow would be drawn again for every frame. */
+#play { position: relative; }
+#play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+  box-shadow: 0 0 20px 3px var(--accent);
+
+  opacity: 0;
+  pointer-events: none;
+}
+:root[data-motion="standard"]:not([data-contrast="high"]) #play:enabled::after {
+  animation: glow 3.2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  50% { opacity: 0.6; }
+}
+
+.controls button:not(.primary):hover:not(:disabled) {
+  color: var(--accent);
+  transform: translateY(calc(-1px * var(--motion-distance)));
+}
+
+.reading:hover .value { text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 65%, transparent); }
+.reading .instrument { transition: filter 0.25s ease; }
+.reading:hover .instrument { filter: drop-shadow(0 0 4px var(--accent)); }
+:root[data-contrast="high"] .reading:hover .value { text-shadow: none; }
 
 
 /* ---------- Welcome picture ---------- */
@@ -24,53 +100,96 @@
   .flight-path { display: none; }
 }
 
-/* One flight for each new chat, then it rests. */
-:root[data-motion="standard"] .flight-aircraft { animation: fly 6s cubic-bezier(0.3, 0, 0.3, 1); }
+/* A flight of about 8 seconds, then a rest of 4 at the last waypoint. */
+:root[data-motion="standard"] .flight-aircraft { animation: fly 13s ease-in-out infinite; }
 
 @keyframes fly {
-  from { transform: rotate(-20deg); }
+  0% { opacity: 0; transform: rotate(-20deg); }
+  5% { opacity: 1; }
+  62%, 92% { opacity: 1; transform: rotate(14deg); }
+  97%, 100% { opacity: 0; transform: rotate(14deg); }
 }
 
+.welcome li button.link .icon { transition: transform 0.3s ease; }
+.welcome li button.link:hover:not(:disabled) .icon { transform: rotate(calc(90deg * var(--motion-distance))); }
 
-/* ---------- Logo ---------- */
 
-:root[data-motion="standard"] .logo-aircraft { animation: hover-in-air 5s ease-in-out infinite; }
+/* ---------- Conversation ---------- */
 
-@keyframes hover-in-air {
-  50% { transform: translateY(-1.5px); }
+.exchange, .run > :not(h4, .pending) { animation: message-entry 0.4s ease-out; }
+
+@keyframes message-entry {
+  from { opacity: 0; transform: translateY(calc(12px * var(--motion-distance))); }
 }
 
-
-/* ---------- Radar: only while the model answers ---------- */
-
+/* Only while the model answers. */
 .pending.running { display: flex; align-items: center; gap: 8px; }
-
-.radar { color: var(--accent); stroke-width: 1.2; }
+.radar { width: 1.6rem; height: 1.6rem; color: var(--accent); stroke-width: 1.2; }
 .sweep { transform-origin: 12px 12px; }
 .sweep path:first-child { fill: currentColor; stroke: none; opacity: 0.35; }
-:root[data-motion="standard"] .sweep { animation: sweep 2.4s linear infinite; }
+:root[data-motion="standard"] .sweep { animation: turn 2.4s linear infinite; }
 
-@keyframes sweep {
-  to { transform: rotate(360deg); }
+:root:not([data-contrast="high"]) .composer:focus-within {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent),
+    0 0 26px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 
-/* ---------- Panels and controls: short, once, and without a shift of the layout ---------- */
+/* ---------- Panels: the same movement in both directions ---------- */
 
-.panel:popover-open { animation: panel-entry 0.18s ease-out; }
-#history:popover-open { --from-x: 32px; --from-y: 0px; }
+.panel {
+  --from-x: 0px;
+  --from-y: -10px;
 
-@keyframes panel-entry {
-  from {
+  opacity: 0;
+  transform: translate(calc(var(--from-x) * var(--motion-distance)), calc(var(--from-y) * var(--motion-distance)));
+  pointer-events: none; /* while it fades out */
+
+  transition: opacity 0.22s ease, transform 0.22s ease, overlay 0.22s allow-discrete, display 0.22s allow-discrete;
+}
+#history { --from-x: 60px; --from-y: 0px; }
+
+.panel:popover-open { opacity: 1; transform: none; pointer-events: auto; }
+
+@starting-style {
+  .panel:popover-open {
     opacity: 0;
-    transform: translate(calc(var(--from-x, 0px) * var(--motion-distance)),
-      calc(var(--from-y, -8px) * var(--motion-distance)));
+    transform: translate(calc(var(--from-x) * var(--motion-distance)), calc(var(--from-y) * var(--motion-distance)));
   }
 }
 
-button .icon { transition: color 0.2s ease, transform 0.2s ease; }
-button:hover:not(:disabled) .icon {
-  color: var(--accent);
-  transform: scale(calc(1 + 0.08 * var(--motion-distance)));
+
+/* ---------- Background: slow, and only parts that are layers of their own ---------- */
+
+:root[data-motion="standard"] .ambient { animation: ambient 9s ease-in-out infinite alternate; }
+:root[data-motion="standard"] .cockpit .ambient { animation-name: ambient, sway; }
+:root[data-motion="standard"] .twinkle {
+  animation: twinkle calc(4s + 1.6s * var(--group)) ease-in-out calc(-1.8s * var(--group)) infinite alternate;
 }
-button.danger:hover:not(:disabled) .icon { color: var(--error); }
+:root[data-motion="standard"] .cloud {
+  /* The delay starts each cloud at the place where it rests without animation. */
+  animation: drift calc(var(--time) * 1s) linear calc(var(--time) * (var(--x) + 30) / -140 * 1s) infinite;
+}
+:root[data-motion="standard"] .sky-aircraft { animation: cross 90s linear -22s infinite; }
+
+@keyframes ambient {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+@keyframes sway { /* with the photograph, the light also moves from side to side */
+  from { transform: translateX(-18%); }
+  to { transform: translateX(18%); }
+}
+@keyframes twinkle {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+@keyframes drift {
+  from { transform: translateX(-30vw); }
+  to { transform: translateX(110vw); }
+}
+@keyframes cross {
+  from { transform: rotate(-23deg); }
+  to { transform: rotate(23deg); }
+}

@@ -1,0 +1,93 @@
+/* The picture behind the page. preferences.ts chooses it with data-background on <html>:
+     illustrated  a sky drawn in Backdrop.tsx: night with stars, or day with clouds
+     photo        the optional file assets/cockpit.jpg, which is not in Git
+   High contrast shows neither. The movement is in animations.css. */
+
+.backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+
+:root[data-background="photo"] .sky,
+:root[data-background="illustrated"] .cockpit,
+:root[data-contrast="high"] .backdrop { display: none; }
+
+
+/* ---------- Photograph ----------
+   It is blurred here once. A blur in the panels above it would be calculated again for every
+   frame in which something behind them moves. */
+
+.photo {
+  position: absolute;
+  inset: -14px; /* hides the soft edge of the blur */
+
+  background: linear-gradient(var(--overlay), var(--overlay)), var(--photo) center / cover;
+  filter: blur(4px);
+}
+
+.ambient { position: absolute; inset: 0; opacity: 0.6; }
+.cockpit .ambient { /* light that comes through the windscreen */
+  background: radial-gradient(ellipse 50% 38% at 50% 46%, var(--cabin-light), transparent 75%);
+}
+
+
+/* ---------- Illustrated sky ---------- */
+
+:root {
+  --cabin-light: rgba(96, 165, 250, 0.55);
+  --sky: linear-gradient(#050B1A, #0B1D3C 45%, #1B4168 72%, #2B5A80);
+  --sky-light: radial-gradient(ellipse 70% 40% at 62% 68%, rgba(120, 190, 255, 0.55), transparent 72%);
+  --ridge-far: #17395B;
+  --ridge-middle: #0F2843;
+  --ridge-near: #081729;
+  --sky-route: rgba(150, 200, 255, 0.55);
+  --sky-aircraft: #6687B0;
+}
+
+:root[data-theme="light"] {
+  --cabin-light: rgba(59, 130, 246, 0.6);
+  --sky: linear-gradient(#7DBDF0, #A9D5F7 45%, #DDF0FC 75%, #F1F8FD);
+  --sky-light: radial-gradient(ellipse 50% 60% at 78% 12%, rgba(255, 250, 220, 0.95), transparent 70%);
+  --ridge-far: #C2D9EC;
+  --ridge-middle: #ABC8E0;
+  --ridge-near: #98B9D4;
+  --sky-route: rgba(255, 255, 255, 0.95);
+  --sky-aircraft: #FFFFFF;
+}
+
+/* The panels let more of the drawing through, because it is calmer than a photograph. */
+:root[data-background="illustrated"]:not([data-contrast="high"]) {
+  --panel: rgba(8, 18, 33, 0.66);
+  --chat-panel: rgba(8, 18, 33, 0.6);
+}
+:root[data-background="illustrated"][data-theme="light"]:not([data-contrast="high"]) {
+  --panel: rgba(245, 249, 255, 0.8);
+  --chat-panel: rgba(255, 255, 255, 0.76);
+}
+
+/* Always 16:9 and at least as large as the window, so that all layers share one grid. */
+.sky {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+
+  width: max(100vw, 177.78vh);
+  height: max(100vh, 56.25vw);
+
+  background: var(--sky);
+  transform: translateX(-50%);
+}
+
+.sky > .ambient { background: var(--sky-light); }
+.sky > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.twinkle { fill: #E8F2FF; opacity: 0.8; }
+.sky-route { fill: none; stroke: var(--sky-route); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0.1 11; }
+.ridge.far { fill: var(--ridge-far); }
+.ridge.middle { fill: var(--ridge-middle); }
+.ridge.near { fill: var(--ridge-near); }
+.runway { fill: #FFE2A8; }
+
+.sky > .cloud { inset: auto auto auto 0; height: auto; fill: #FFFFFF; opacity: 0.9; transform: translateX(calc(var(--x) * 1vw)); }
+.cloud path { fill: url("#cloud-fill"); filter: blur(1.2px); }
+.sky-aircraft { fill: var(--sky-aircraft); transform-origin: 50% 308.89%; transform: rotate(9deg); }
+
+:root[data-theme="light"] .night,
+:root:not([data-theme="light"]) .day { display: none; }

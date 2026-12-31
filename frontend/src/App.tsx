@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { getHealth, getScenarios, healthText, messageOf } from "./api.ts";
 import { AeroTutorLogo } from "./components/Aircraft.tsx";
+import { Backdrop } from "./components/Backdrop.tsx";
 import { Settings } from "./components/Settings.tsx";
 import { Workspace } from "./components/Workspace.tsx";
 import type { ModelOption, ScenarioList } from "./types.ts";
@@ -37,7 +38,7 @@ function useHealth() {
 function StatusLight({ status }: { status: Status }) {
   return (
     <svg className="light" viewBox="0 0 16 16" aria-hidden="true">
-      {status === "ready" && <circle cx="8" cy="8" r="5" />}
+      {status === "ready" && <><circle className="halo" cx="8" cy="8" r="5" /><circle cx="8" cy="8" r="5" /></>}
       {status === "checking" && <circle className="ring" cx="8" cy="8" r="5" />}
       {status === "unavailable" && <path d="M8 1.5L15 14H1zM8 6v3.5M8 11.7v.1" />}
     </svg>
@@ -62,6 +63,7 @@ export function App() {
 
   return (
     <>
+      <Backdrop />
       <a className="skip" href="#question">Skip to the question</a>
       <header>
         <h1><AeroTutorLogo />AeroTutor</h1>

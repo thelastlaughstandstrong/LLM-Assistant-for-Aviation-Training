@@ -20,9 +20,11 @@ export function Panel({ id, title, onOpen, children }: Props) {
     <div id={id} className="panel" popover="auto" role="dialog" aria-labelledby={`${id}-title`}
       onBeforeToggle={(event) => event.newState === "open" && setOpen(true)}
       onToggle={(event) => {
-        // The content is removed only after closing: the browser returns the focus from it.
-        if (event.newState === "closed") setOpen(false);
-        else onOpen(event.currentTarget);
+        const panel = event.currentTarget;
+        if (event.newState === "open") onOpen(panel);
+        // The content stays until the panel has faded out, unless it was opened again.
+        else void Promise.allSettled(panel.getAnimations().map((fade) => fade.finished))
+          .then(() => panel.matches(":popover-open") || setOpen(false));
       }}>
       <div className="panel-head">
         <h2 id={`${id}-title`}>{title}</h2>

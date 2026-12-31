@@ -4,12 +4,13 @@ import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 
 import {
-  ALLOWED, DEFAULTS, STORAGE_KEY, loadPreferences, parsePreferences, resolve, savePreferences,
-  type Preferences, type SystemSettings,
+  ALLOWED, DEFAULTS, STORAGE_KEY, loadPreferences, parsePreferences, resolve,
+  resolveBackground, savePreferences, type Preferences, type SystemSettings,
 } from "./preferences.ts";
 
 const changed: Preferences =
-  { theme: "light", palette: "colourblind", contrast: "high", motion: "off", fontSize: "large" };
+  { theme: "light", palette: "colourblind", contrast: "high", motion: "off", fontSize: "large",
+    background: "illustrated" };
 
 function memory(start: Record<string, string> = {}) {
   const items = new Map(Object.entries(start));
@@ -62,6 +63,14 @@ test("the system can reduce motion but never add it", () => {
   assert.equal(motion("standard", true), "reduced");
   assert.equal(motion("reduced", false), "reduced");
   assert.equal(motion("off", true), "off");
+});
+
+test("the photograph is used only if it exists, and the choice is kept", () => {
+  assert.equal(resolveBackground(DEFAULTS, true), "photo");
+  assert.equal(resolveBackground(DEFAULTS, false), "illustrated");
+  assert.equal(resolveBackground(changed, true), "illustrated");
+  const older = JSON.stringify({ theme: "light" }); // saved before this setting existed
+  assert.deepEqual(parsePreferences(older), { ...DEFAULTS, theme: "light" });
 });
 
 test("the early script in index.html gives the same result as preferences.ts", () => {

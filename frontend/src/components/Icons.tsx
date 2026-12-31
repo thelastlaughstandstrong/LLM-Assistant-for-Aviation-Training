@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 
 /** Original line icons on a 24 × 24 grid. They take the colour of the text beside them. */
 const SHAPES = {
-  settings: <><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="3" /><circle cx="8" cy="17" r="3" /></>,
+  settings: <><path d="M9.6 4.7L9.5 2.4L14.5 2.4L14.4 4.7L15.4 5.1L17.0 3.5L20.5 7.0L18.9 8.6L19.3 9.6L21.6 9.5L21.6 14.5L19.3 14.4L18.9 15.4L20.5 17.0L17.0 20.5L15.4 18.9L14.4 19.3L14.5 21.6L9.5 21.6L9.6 19.3L8.6 18.9L7.0 20.5L3.5 17.0L5.1 15.4L4.7 14.4L2.4 14.5L2.4 9.5L4.7 9.6L5.1 8.6L3.5 7.0L7.0 3.5L8.6 5.1z" />
+    <circle cx="12" cy="12" r="4.7" /></>, // a gear with eight teeth
   history: <><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4h4" /><path d="M12 8v4.5l3 1.8" /></>,
   add: <path d="M12 5v14M5 12h14" />,
   export: <path d="M12 4v10M8 10.5l4 4 4-4M5 19h14" />,

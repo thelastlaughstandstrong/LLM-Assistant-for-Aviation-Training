@@ -7,6 +7,7 @@
      data-contrast   standard | high
      data-motion     standard | reduced | off
      data-font-size  small | default | large
+     data-background photo | illustrated   (see backdrop.css)
 
    So that the modes combine: contrast changes text, surfaces and borders, and the palette
    changes the colours with a meaning. The palette comes later and wins where both set a
@@ -74,11 +75,6 @@
   --chat-panel: #FFFFFF;
   --header-panel: #FFFFFF;
   --shadow: none;
-}
-
-:root[data-contrast="high"] :is(header, .replay, .chat) {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
 :root[data-contrast="high"] :is(button:not(.link, .cite, [role="tab"]), select) {

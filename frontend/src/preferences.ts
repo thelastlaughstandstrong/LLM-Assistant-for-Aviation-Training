@@ -8,6 +8,7 @@ export const ALLOWED = {
   contrast: ["standard", "high"],
   motion: ["standard", "reduced", "off"],
   fontSize: ["small", "default", "large"],
+  background: ["photo", "illustrated"],
 } as const;
 
 type Allowed = typeof ALLOWED;
@@ -20,6 +21,7 @@ export const DEFAULTS: Preferences = {
   contrast: "standard",
   motion: "standard",
   fontSize: "default",
+  background: "photo", // if the file exists
 };
 
 /** Used only for appearance. Chat history must use its own key.
@@ -34,7 +36,7 @@ export interface SystemSettings {
 }
 
 /** The values of the data attributes. "system" is already replaced by dark or light. */
-export type Appearance = Omit<Preferences, "theme"> & { theme: "dark" | "light" };
+export type Appearance = Omit<Preferences, "theme" | "background"> & { theme: "dark" | "light" };
 
 /** Each setting is checked by itself, so one bad value does not lose the others. */
 export function parsePreferences(text: string | null): Preferences {
@@ -55,18 +57,23 @@ export function parsePreferences(text: string | null): Preferences {
     contrast: pick("contrast"),
     motion: pick("motion"),
     fontSize: pick("fontSize"),
+    background: pick("background"),
   };
 }
 
 export function resolve(preferences: Preferences, system: SystemSettings): Appearance {
-  const { theme, motion } = preferences;
+  const { theme, motion, background: _, ...others } = preferences;
   return {
-    ...preferences,
+    ...others,
     theme: theme === "system" ? (system.dark ? "dark" : "light") : theme,
     // The system can ask for less motion than was chosen here, never for more.
     motion: motion === "standard" && system.reducedMotion ? "reduced" : motion,
   };
 }
+
+/** Without the optional photograph, the illustrated sky is used. The choice stays stored. */
+export const resolveBackground = (preferences: Preferences, hasPhoto: boolean) =>
+  hasPhoto ? preferences.background : "illustrated";
 
 /** A browser can block storage. The page then works with the defaults.
     Storage is passed as a function, because even reading `localStorage` can throw. */
