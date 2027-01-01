@@ -62,7 +62,7 @@ These are two selected examples, not an evaluation.
 - **Adapts to the reader:** night and day themes, colourblind-friendly colours, high contrast, text size, and standard, reduced or no motion.
 - **Offers a choice between the base model (E3) and the aviation fine-tuned model (E8)** for each question, without a restart.
 - **Checks answers with code** for invented citations and unsupported numbers, and points out missing, old or opposing readings.
-- **Stops explicit requests for real-flight or emergency instructions** before they reach a model. This is a [limited safeguard](docs/ARCHITECTURE.md#scope-safeguard), not a guarantee of operational safety.
+- **Stops recognised requests for real-time flying instructions**, such as "Should I pull up now?", before they reach a model. This [limited safeguard](docs/ARCHITECTURE.md#scope-safeguard) uses fixed rules and misses many wordings. It is not a certified aviation safety system.
 
 **An answer with its evidence.** The dashboard shows a vertical speed of +469 ft/min. AeroTutor explains the reading and cites the handbook passage it was given:
 
@@ -212,7 +212,8 @@ THIRD_PARTY_NOTICES.md         Licences and credits of others
 
 ## Limitations and future work
 
-- **Model reliability:** answers can contain wrong interpretations, numbers or citations. The real-flight safeguard recognises only explicit English phrases, so other wordings can still reach the model.
+- **Model reliability:** answers can contain wrong interpretations, numbers or citations. The models do not reliably decline to give flying instructions.
+- **Safeguard:** it recognises only certain English phrases. In a [test with unseen questions](docs/ARCHITECTURE.md#how-well-it-works) it stopped 25 of 74 unsafe questions and accepted 105 of 106 legitimate ones. Unsafe questions that it misses reach the model.
 - **Knowledge coverage:** retrieval covers only the *Flight Instruments* chapter of the FAA Pilot's Handbook of Aeronautical Knowledge.
 - **Evaluation:** it is small and mostly AI-assisted. Educational effectiveness, including any advantage over a conventional dashboard or a rule-based tutor, has not been tested.
 - **Future work:** improved retrieval, targeted fine-tuning, and larger human evaluations, including a study with trainees.
