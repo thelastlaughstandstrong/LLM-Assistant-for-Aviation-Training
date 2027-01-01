@@ -1,0 +1,384 @@
+/* Appearance modes and the settings panel. Loaded after style.css, which holds the design
+   and the colours of the two themes.
+
+   preferences.ts sets these attributes on <html>:
+     data-theme      dark | light          ("system" is already replaced)
+     data-palette    standard | colourblind
+     data-contrast   standard | high
+     data-motion     standard | reduced | off
+     data-font-size  small | default | large
+     data-background photo | illustrated   (see backdrop.css)
+
+   So that the modes combine: contrast changes text, surfaces and borders, and the palette
+   changes the colours with a meaning. The palette comes later and wins where both set a
+   variable, so its colours are strong enough for high contrast too. */
+
+
+/* ---------- Font size: every font size is in rem, so the root scales all of them ---------- */
+
+:root[data-font-size="small"] { font-size: 93.75%; }
+:root[data-font-size="large"] { font-size: 118.75%; }
+
+/* Large text on a very narrow screen must not widen the question box. */
+#ask { grid-template-columns: minmax(0, 1fr); }
+
+
+/* ---------- High contrast: solid surfaces, no blur, clear borders ---------- */
+
+:root[data-contrast="high"]:not([data-theme="light"]) {
+  --background: #000000;
+  --surface: #000000;
+  --surface-raised: #0A0F16;
+  --soft: #1B2735;
+
+  --ink: #FFFFFF;
+  --muted: #E1E8F0;
+  --line: #8FA1B5;
+  --control: #B8C6D6;
+  --glass-border: #B8C6D6;
+
+  --accent: #7FE3FA;
+  --accent-hover: #B5F0FD;
+  --caution: #FFD666;
+  --error: #FFADAD;
+  --button-text: #000000;
+  --button-text-muted: #000000;
+
+  --overlay: #000000;
+  --panel: #000000;
+  --chat-panel: #000000;
+  --header-panel: #000000;
+  --shadow: none;
+}
+
+:root[data-contrast="high"][data-theme="light"] {
+  --background: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --soft: #E8EEF6;
+
+  --ink: #000000;
+  --muted: #2B3442;
+  --line: #5B6779;
+  --control: #3D4756;
+  --glass-border: #3D4756;
+
+  --accent: #003E99;
+  --accent-hover: #002B6B;
+  --caution: #6B2C00;
+  --error: #8C0F0F;
+  --button-text: #FFFFFF;
+  --button-text-muted: #FFFFFF;
+
+  --overlay: #FFFFFF;
+  --panel: #FFFFFF;
+  --chat-panel: #FFFFFF;
+  --header-panel: #FFFFFF;
+  --shadow: none;
+}
+
+:root[data-contrast="high"] :is(button:not(.link, .cite, [role="tab"]), select) {
+  border: 1px solid var(--control);
+}
+
+:root[data-contrast="high"] :is(button.link, .to-question) { text-decoration: underline; }
+:root[data-contrast="high"] .composer:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+:root[data-contrast="high"] :focus-visible { outline-width: 3px; }
+:root[data-contrast="high"] .composer textarea:focus-visible { outline: none; }
+:root[data-contrast="high"] :is(button, input):disabled { opacity: 0.65; }
+:root[data-contrast="high"] .trend line { stroke-width: 2; }
+
+
+/* ---------- Colourblind-friendly: links, cautions and errors differ in lightness
+   as well as hue, never as red against green ---------- */
+
+:root[data-palette="colourblind"]:not([data-theme="light"]) {
+  --ok: var(--accent);
+  --accent: #4DB8FF;
+  --accent-hover: #8FD2FF;
+  --secondary: #8FD2FF;
+  --caution: #FFF3A0;
+  --error: #F59A1B;
+  --button-text: #04101C;
+  --button-text-muted: #04101C;
+}
+
+:root[data-palette="colourblind"][data-theme="light"] {
+  --ok: var(--accent);
+  --accent: #0050B4;
+  --accent-hover: #003A85;
+  --secondary: #003A85;
+  --caution: #6B4300;
+  --error: #5A0028;
+  --button-text: #FFFFFF;
+  --button-text-muted: #FFFFFF;
+}
+
+/* A shape for each meaning. The text after the slash is for screen readers: the words next to
+   the shape already say it. */
+:root[data-palette="colourblind"] .caution::before { content: "\25B2\00A0" / ""; }
+:root[data-palette="colourblind"] :is(p.error, .error > p)::before { content: "\2716\00A0" / ""; }
+
+
+/* ---------- Motion ----------
+   Reduced: nothing moves or repeats. Short fades and colour changes stay.
+   Off: no animation or transition at all.
+   For new animations, start the selector with :root[data-motion="standard"]. */
+
+:root:is([data-motion="reduced"], [data-motion="off"]) { --motion-distance: 0; }
+
+
+/* Put this class on purely decorative elements, such as an aircraft or clouds. */
+.decoration { pointer-events: none; user-select: none; }
+:root:is([data-motion="reduced"], [data-motion="off"]) :is(.decoration, .decoration *) {
+  animation: none !important;
+}
+
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+
+/* ---------- Icons ---------- */
+
+.icon {
+  flex: none;
+
+  width: 1.25rem;
+  height: 1.25rem;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon.solid { fill: currentColor; stroke: none; }
+:is(h3, h4, summary, .welcome) .icon { margin-right: 8px; vertical-align: -0.25em; }
+:is(h4, summary) .icon { color: var(--accent); }
+
+/* Telemetry drawings. .own is the aircraft or a mark that must stand out. */
+.instrument { width: 1.5rem; height: 1.5rem; stroke-width: 1.6; color: var(--accent); }
+.instrument .faint { stroke: var(--muted); stroke-width: 1.2; opacity: 0.8; }
+.instrument .ground { fill: currentColor; stroke: none; opacity: 0.35; }
+.instrument .own { fill: var(--ink); stroke: var(--ink); }
+.instrument.unknown { color: var(--caution); stroke-dasharray: 2 2.5; }
+
+/* Logo and status light */
+.logo { flex: none; width: 2.5rem; height: 1.75rem; }
+.logo-path { fill: none; stroke: var(--secondary); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 0.1 3.4; }
+.logo-start { fill: var(--secondary); }
+.logo-aircraft { fill: var(--accent); }
+
+.light { flex: none; width: 0.875rem; height: 0.875rem; overflow: visible; }
+.light circle { fill: var(--ok); }
+.light .ring { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 3 2.2; }
+.light path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.health.ready .light { filter: drop-shadow(0 0 4px var(--ok)); }
+
+button.icon-button { display: inline-grid; place-items: center; min-width: 40px; padding: 0; }
+button.with-icon { display: inline-flex; align-items: center; gap: 8px; }
+
+
+/* ---------- Settings button and panel ---------- */
+
+/* The button keeps its own corner, also where the header wraps to more lines. */
+header { position: relative; padding-right: 88px; }
+
+#settings-button { position: absolute; top: 6px; right: 32px; }
+
+.panel {
+  position: fixed;
+
+  margin: 0;
+  padding: 12px 20px 20px;
+
+  overflow-y: auto;
+
+  background: var(--surface); /* solid, so that the page does not show through the text */
+  color: var(--ink);
+
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+#settings {
+  inset: 54px 32px auto auto;
+
+  width: min(30rem, 100vw - 24px);
+  max-height: calc(100dvh - 66px);
+}
+
+.panel-head { display: flex; align-items: center; justify-content: space-between; }
+.panel-head h2 { font-size: 1.125rem; letter-spacing: -0.3px; }
+.panel-head button { margin-right: -12px; }
+
+[role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+
+  margin-bottom: 14px;
+
+  border-bottom: 1px solid var(--line);
+}
+
+[role="tab"] { padding: 0 12px; border-radius: 8px 8px 0 0; color: var(--muted); }
+[role="tab"][aria-selected="true"] {
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: inset 0 -3px var(--accent);
+}
+
+#settings fieldset { min-width: 0; margin: 0 0 12px; padding: 0; border: 0; }
+#settings legend, #settings h3 { padding: 0; font-size: var(--small); font-weight: 600; }
+
+.choices { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
+.choices label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  min-height: 36px;
+  padding: 4px 10px;
+
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+
+  font-size: var(--small);
+  cursor: pointer;
+}
+
+.choices label:hover { background: var(--soft); }
+.choices label:has(:checked) { border-color: var(--accent); background: var(--soft); }
+.choices input { flex: none; width: 16px; height: 16px; margin: 0; }
+
+button.wide { width: 100%; border: 1px solid var(--control); }
+
+.about { display: grid; gap: 14px; font-size: var(--small); }
+.about section { display: grid; gap: 4px; }
+.about ul { display: grid; gap: 4px; }
+.about a { color: var(--accent); }
+
+
+/* ---------- Conversations ---------- */
+
+.chat-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+
+  padding: 4px 28px 4px 40px;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.chat-bar .title { flex: 1; font-size: var(--small); font-weight: 600; }
+
+/* One line, shortened. */
+.title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+#history {
+  inset: 0 0 0 auto;
+
+  width: min(26rem, 100vw);
+  height: 100dvh;
+  max-height: none;
+
+  border-width: 0 0 0 1px;
+  border-radius: 0;
+}
+
+#history > .small { margin: 10px 0; }
+.new-chat { justify-content: center; }
+
+.conversations, .conversations section { display: grid; grid-template-columns: minmax(0, 1fr); }
+.conversations { gap: 14px; }
+.conversations h3, .history-settings h3 { color: var(--muted); font-size: var(--small); }
+
+.conversations input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+
+  background: var(--soft);
+  color: var(--ink);
+
+  border: 1px solid var(--control);
+  border-radius: var(--radius-small);
+
+  font: inherit;
+  font-size: var(--small);
+}
+
+.conversations li { display: flex; align-items: center; padding: 2px 0; }
+.conversations li + li { border-top: 1px solid var(--line); }
+
+.conversations .open {
+  flex: 1;
+  display: grid;
+
+  min-width: 0;
+  padding: 6px 8px;
+
+  text-align: left;
+}
+
+.conversations .open[aria-current] { box-shadow: inset 3px 0 var(--accent); }
+.conversations .open[aria-current] .title { color: var(--accent); font-weight: 600; }
+
+.rename { display: flex; flex: 1; gap: 4px; padding: 6px 0; }
+
+.confirm {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 8px;
+
+  margin: 4px 0;
+  padding: 10px 12px;
+
+  border: 1px solid var(--error);
+  border-radius: var(--radius-small);
+
+  font-size: var(--small);
+}
+
+.confirm p { flex: 1 1 100%; overflow-wrap: anywhere; }
+button.danger { border: 1px solid var(--error); color: var(--error); font-weight: 600; }
+
+.history-settings { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; font-size: var(--small); }
+.switch { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+.switch input { width: 18px; height: 18px; margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.actions button { border: 1px solid var(--line); }
+
+@media (max-width: 1200px) {
+  .chat-bar { padding: 4px 12px 4px 24px; }
+}
+
+@media (max-width: 480px) {
+  .chat-bar .with-icon span { display: none; }
+}
+
+
+/* ---------- Small and touch screens ---------- */
+
+@media (max-width: 960px) {
+  header { padding-right: 68px; }
+  #settings-button { right: 12px; }
+  #settings { right: 12px; }
+}
+
+@media (pointer: coarse) {
+  .choices label { min-height: 44px; }
+}

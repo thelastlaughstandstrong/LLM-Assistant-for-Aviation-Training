@@ -1,25 +1,12 @@
 import { useRef, type ReactNode } from "react";
 
+import { cautionsOf, runKey, type Run } from "../conversations.ts";
 import { splitCitations } from "../format.ts";
-import type { AskResponse, ChatResponse, ModelId, VariableInfo } from "../types.ts";
+import type { AskResponse, ChatResponse, VariableInfo } from "../types.ts";
+import { AircraftIcon } from "./Aircraft.tsx";
+import { Icon } from "./Icons.tsx";
+import { RadarIndicator } from "./RadarIndicator.tsx";
 import { ReadingsTable } from "./StateDetails.tsx";
-
-/** Who answers: the base model without context, or AeroTutor with one of its models. */
-export type Answerer =
-  | { kind: "vanilla" }
-  | { kind: "tutor"; model: ModelId | null; label: string | null };
-
-/** One answer. Without a result or an error, it is still to come. */
-export interface Run {
-  answerer: Answerer;
-  running?: boolean;
-  vanilla?: ChatResponse;
-  tutor?: AskResponse;
-  error?: { message: string; stopped: boolean };
-}
-
-export const runKey = (answerer: Answerer) =>
-  answerer.kind === "vanilla" ? "vanilla" : `tutor-${answerer.model}`;
 
 interface Props {
   question: string;
@@ -37,7 +24,7 @@ export function AnswerCard({
   return (
     <article className="exchange">
       <div className="asked">
-        <h3>{question}</h3>
+        <h3><Icon name="user" />{question}</h3>
         <p className="small">{askedAt}</p>
       </div>
       <div className="runs">
@@ -63,9 +50,13 @@ function RunView({ run, variables }: { run: Run; variables: VariableInfo[] }) {
   return (
     <div className={isVanilla ? "run vanilla" : "run tutor"} role="group"
       aria-label={isVanilla ? name : `${name} ${detail ?? ""}`.trim()}>
-      <h4>{name} <span className="small model">{detail}</span></h4>
+      <h4>
+        {isVanilla ? <Icon name="model" /> : <AircraftIcon />}{name}{" "}
+        <span className="small model">{detail}</span>
+      </h4>
       {!vanilla && !tutor && !error && (
         <p className={run.running ? "small pending running" : "small pending"}>
+          {run.running && <RadarIndicator />}
           {run.running ? "The model is answering…" : "Waiting…"}
         </p>
       )}
@@ -100,12 +91,7 @@ function VanillaResult({ result }: { result: ChatResponse }) {
 function TutorResult({ result, variables }: { result: AskResponse; variables: VariableInfo[] }) {
   const { sources } = result;
   const evidence = useRef<HTMLDetailsElement>(null);
-  const cautions = [
-    ...result.reading_notes,
-    ...result.notices.map((notice) => notice.message),
-    ...(result.omitted_passages > 0
-      ? [`${result.omitted_passages} handbook passage(s) did not fit and were not used.`] : []),
-  ];
+  const cautions = cautionsOf(result);
 
   function open(label: string) {
     const source = evidence.current?.querySelector<HTMLDetailsElement>(`[data-label="${label}"]`);
@@ -147,7 +133,7 @@ function TutorResult({ result, variables }: { result: AskResponse; variables: Va
         </p>
       )}
       <details ref={evidence}>
-        <summary>Sources and evidence</summary>
+        <summary><Icon name="evidence" />Sources and evidence</summary>
         {sources.map((source) => (
           <details key={source.label} data-label={source.label}>
             <summary>

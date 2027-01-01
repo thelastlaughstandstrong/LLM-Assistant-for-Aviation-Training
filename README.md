@@ -4,9 +4,9 @@
 
 AeroTutor allows pilot trainees to replay recorded flights, explore changes in flight instruments and ask questions about what they observe. It connects flight telemetry with aviation theory from an FAA handbook, providing contextual explanations of instrument readings, inconsistencies and aircraft behaviour.
 
-![A replayed climb on the left; on the right, the model explains the vertical speed reading and cites the handbook](docs/images/explain-vertical-speed.png)
+![A replayed climb: the aircraft moves along the slider, a question is asked, the model answers, and the page changes from night to day](docs/images/demo.gif)
 
-*The dashboard shows a vertical speed of +469 ft/min. AeroTutor explains what this reading means, distinguishes between trend and rate information, and references the relevant FAA handbook passage. Unedited application output.*
+*A replay, a question and the live answer of the local model, in real time and unedited.*
 
 > **Education and simulation only.** AeroTutor is not a certified aviation product and must not be used for real flight decisions.
 
@@ -58,15 +58,31 @@ These are two selected examples, not an evaluation.
 - **Replays seven flight scenarios** on a simple dashboard, with trends on request, and marks moments to discuss, such as a level-off.
 - **Explains the moment on the screen** in answer to a free question, with handbook passages and page numbers.
 - **Compares vanilla Qwen with AeroTutor** side by side: the same base model with the question only, and with flight context. Comparison mode is off by default. Its three recorded examples, marked as such, need no running model.
+- **Keeps your chats** in this browser, where you can search, export or delete them, or switch saving off. The model does not see earlier questions.
+- **Adapts to the reader:** night and day themes, colourblind-friendly colours, high contrast, text size, and standard, reduced or no motion.
 - **Offers a choice between the base model (E3) and the aviation fine-tuned model (E8)** for each question, without a restart.
 - **Checks answers with code** for invented citations and unsupported numbers, and points out missing, old or opposing readings.
 - **Stops explicit requests for real-flight or emergency instructions** before they reach a model. This is a [limited safeguard](docs/ARCHITECTURE.md#scope-safeguard), not a guarantee of operational safety.
+
+**An answer with its evidence.** The dashboard shows a vertical speed of +469 ft/min. AeroTutor explains the reading and cites the handbook passage it was given:
+
+![The answer explains the vertical speed reading, with the cited handbook passage open below it](docs/images/explain-vertical-speed.png)
 
 **Switching models.** One click adds the other model's answer beside the first, using the same evidence:
 
 ![The same question answered by the fine-tuned and the base model](docs/images/compare-models.png)
 
 *The same question answered by E8 and E3. This shows model switching, not that one model is better.*
+
+**The interface**
+
+| Night Flight | Day Flight |
+| --- | --- |
+| ![The dashboard with a drawn night sky](docs/images/illustrated-night.png) | ![The dashboard with a drawn day sky](docs/images/illustrated-day.png) |
+
+![The display settings, and the history of saved chats](docs/images/settings-history.png)
+
+*All pictures show genuine answers of the local models, unedited. The sky is a drawing, not flight data.*
 
 ## System architecture
 

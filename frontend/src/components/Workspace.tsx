@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import type { ModelOption, ScenarioList, StateView } from "../types.ts";
+import type { Chats } from "../useConversations.ts";
 import { ChatPanel } from "./ChatPanel.tsx";
 import { Replay } from "./Replay.tsx";
 
@@ -15,10 +16,11 @@ interface Props {
   list: ScenarioList;
   models: ModelOption[];
   offline: boolean;
+  chats: Chats;
 }
 
 /** Holds what both panels need: the scenario and the state on the screen. */
-export function Workspace({ list, models, offline }: Props) {
+export function Workspace({ list, models, offline, chats }: Props) {
   // A new visit starts the replay again, at the start or at the moment of an answer.
   const [visit, setVisit] = useState({ id: 0, scenarioId: list.scenarios[0]?.id ?? "", start: 0 });
   const [speed, setSpeed] = useState(1); // kept when the scenario changes
@@ -26,8 +28,11 @@ export function Workspace({ list, models, offline }: Props) {
   const scenario = list.scenarios.find((item) => item.id === visit.scenarioId);
   if (!scenario) return <p className="error" role="alert">No scenarios were found.</p>;
 
-  const show = (scenarioId: string, start: number) =>
+  const show = (scenarioId: string, start: number) => {
+    // A saved conversation can name a scenario that no longer exists.
+    if (!list.scenarios.some((item) => item.id === scenarioId)) return;
     setVisit((old) => ({ id: old.id + 1, scenarioId, start }));
+  };
 
   return (
     <>
@@ -48,7 +53,7 @@ export function Workspace({ list, models, offline }: Props) {
           source={scenario.attribution} />
       </section>
       <ChatPanel view={view} scenarioTitle={scenario.title} models={models} offline={offline}
-        variables={list.variables} onShow={show} />
+        variables={list.variables} onShow={show} chats={chats} />
     </>
   );
 }

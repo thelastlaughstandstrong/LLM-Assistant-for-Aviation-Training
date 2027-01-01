@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { getHealth, getScenarios, healthText, messageOf } from "./api.ts";
+import { AeroTutorLogo } from "./components/Aircraft.tsx";
+import { Backdrop } from "./components/Backdrop.tsx";
+import { Settings } from "./components/Settings.tsx";
 import { Workspace } from "./components/Workspace.tsx";
 import type { ModelOption, ScenarioList } from "./types.ts";
+import { useConversations } from "./useConversations.ts";
 
 type Status = "checking" | "ready" | "unavailable";
 
@@ -30,8 +34,20 @@ function useHealth() {
   return { text, status, models };
 }
 
+/** A different shape for each state, so that it does not depend on the colour. */
+function StatusLight({ status }: { status: Status }) {
+  return (
+    <svg className="light" viewBox="0 0 16 16" aria-hidden="true">
+      {status === "ready" && <><circle className="halo" cx="8" cy="8" r="5" /><circle cx="8" cy="8" r="5" /></>}
+      {status === "checking" && <circle className="ring" cx="8" cy="8" r="5" />}
+      {status === "unavailable" && <path d="M8 1.5L15 14H1zM8 6v3.5M8 11.7v.1" />}
+    </svg>
+  );
+}
+
 export function App() {
   const health = useHealth();
+  const chats = useConversations();
   const [list, setList] = useState<ScenarioList | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -47,18 +63,24 @@ export function App() {
 
   return (
     <>
+      <Backdrop />
       <a className="skip" href="#question">Skip to the question</a>
       <header>
-        <h1>AeroTutor</h1>
+        <h1><AeroTutorLogo />AeroTutor</h1>
         <p className="disclaimer">
           For education with simulated and recorded data only. Not for real flight. Answers can
           be wrong.
         </p>
-        <p id="health" className={`health ${health.status}`} role="status">{health.text}</p>
+        <p id="health" className={`health ${health.status}`} role="status">
+          <StatusLight status={health.status} />
+          <span>{health.text}</span>
+        </p>
+        <Settings chats={chats} />
       </header>
       <main>
         {list && (
-          <Workspace list={list} models={health.models} offline={health.status === "unavailable"} />
+          <Workspace list={list} models={health.models} chats={chats}
+            offline={health.status === "unavailable"} />
         )}
         {!list && !error && <p className="muted">Loading the scenarios…</p>}
         {error && (

@@ -38,7 +38,7 @@ export function Replay({
           </span>
           <span className="small state">{state}</span>
         </p>
-        <div className="timeline">
+        <div className="timeline" style={{ "--progress": last ? position / last : 0 } as CSSProperties}>
           <input id="position" type="range" min={0} max={last} value={position}
             aria-label="Position in the replay" disabled={!view}
             aria-valuetext={`Observation ${position} of ${last}`}
