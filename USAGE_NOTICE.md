@@ -31,7 +31,7 @@ Rights that the law gives you, and rights that a hosting platform's terms give i
 ## Conditions
 
 - Keep this notice and all third-party notices in every copy.
-- **Education and simulation only.** AeroTutor is not a certified aviation product. The permission does not include use for real flight decisions or in aircraft operations.
+- **Education and simulation only.** AeroTutor is not a certified aviation product. The permission does not include use for real flight decisions or in aircraft operations. AeroTutor stops some requests for real-time flying instructions, but misses many. This is not a certified aviation safety system, and nobody may rely on it as one.
 - The permission ends if you break these terms. It returns if you correct this within 30 days after learning of it.
 
 ## No warranty

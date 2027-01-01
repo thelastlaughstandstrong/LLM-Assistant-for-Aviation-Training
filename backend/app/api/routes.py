@@ -74,7 +74,9 @@ def chat(
     request: ChatRequest, settings: SettingsParameter, client: ClientParameter
 ) -> ChatResponse:
     """Answer one question. Each request is independent: no conversation is stored."""
-    check_scope(request.question)
+    context = request.context
+    check_scope(request.question,
+                [*filter(None, [context.observations]), *context.passages] if context else [])
     chosen = select(client, settings.model, None)
     result = answer_question(request, chosen.client, settings.generation())
     return ChatResponse(
