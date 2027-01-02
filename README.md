@@ -1,169 +1,98 @@
 # AeroTutor
 
-**An LLM tutoring layer for flight replays: explains and interprets the statistics and numbers displayed.**
+**An LLM tutoring layer for flight replays: it explains the readings on the screen, shows its evidence, and says what it cannot answer.**
 
-AeroTutor allows pilot trainees to replay recorded flights, explore changes in flight instruments and ask questions about what they observe. It connects flight telemetry with aviation theory from an FAA handbook, providing contextual explanations of instrument readings, inconsistencies and aircraft behaviour.
+Pilot trainees can replay a recorded flight, watch the instruments change and ask questions about what they see. AeroTutor connects the readings with one chapter of an FAA handbook and answers with a language model that runs entirely on a laptop.
 
 ![A replayed climb: the aircraft moves along the slider, a question is asked, the model answers, and the page changes from night to day](docs/images/demo.gif)
 
 *A replay, a question and the live answer of the local model, in real time and unedited.*
 
-> **Education and simulation only.** AeroTutor is not a certified aviation product and must not be used for real flight decisions.
+> **Education and simulation only.** AeroTutor is not a certified aviation product and must not be used for real flight decisions or to learn a flight procedure.
 
-## Why an LLM?
+## The problem
 
-A telemetry dashboard presents instrument readings, numerical changes and predefined event markers, but does not necessarily help the trainee to interpret them. AeroTutor explores how a context-grounded language model can supplement such a display.
+A telemetry dashboard shows values and changes, but does not help a trainee to interpret them. A standalone language model can explain aviation in general, but it cannot see the flight, and it answers with confidence anyway.
 
-| Dashboard: deterministic code | Tutoring layer: language model |
+AeroTutor divides the work. **Code** calculates every reading, change and event. The **model** only explains them in words, with handbook passages that the trainee can open and check.
+
+**"Can I rely on the heading reading at this moment?"** In this replay, a recording changed for training, the heading stopped refreshing 32 seconds earlier. Both answers come from the same base model:
+
+| Vanilla Qwen: question only | AeroTutor: with the readings of the replay |
 | --- | --- |
-| Shows readings and their history | Answers questions in the trainee's own words |
-| Calculates changes, turns and rates | Connects recorded behaviour with aviation theory |
-| Marks events with fixed rules | Explains how instruments relate to each other |
-| Shows a missing value as missing | Is asked to say what the evidence cannot establish |
-
-The model is not used to display statistics, calculate or detect events. It is intended to support a wider range of questions than a fixed set of prepared explanations.
-
-### Why not a standalone LLM?
-
-A standalone model can explain aviation in general, but it cannot see the flight. Both sides below use the same base model, Qwen3-4B, without fine-tuning.
-
-**"Can I rely on the heading reading at this moment?"** In this replay, a recording changed for training, the heading stopped refreshing 32 seconds earlier.
-
-| Vanilla Qwen: question only | AeroTutor: with flight context and handbook passages |
-| --- | --- |
-| "**Yes, you can rely on the heading reading** at this moment. The heading indicator is functioning properly and shows a stable reading. […]" | "**No, you cannot rely on the heading reading** at this moment. The heading was last updated at time 66 s, and the current value was not refreshed […]" |
-| Invents a working instrument | Uses the recorded update time |
+| "**Yes, you can rely on the heading reading** at this moment. The heading indicator is functioning properly and shows a stable reading. […]" | "**No, you cannot rely on the heading reading** at this moment. The heading value of 275 deg was last updated at time 66 s […]" |
 
 ![The heading question in comparison mode: vanilla Qwen calls the reading reliable, AeroTutor says it is not and names the last update](docs/images/compare-vanilla.png)
 
-*Unedited answers; the table shows excerpts with emphasis added. The instructions of the two sides [differ slightly](docs/DESIGN.md#comparisons).*
+*Unedited answers, emphasis added. The instructions of the two sides [differ slightly](docs/DESIGN.md#comparisons).*
 
-**Second example: "Why is the aircraft gaining altitude while its vertical speed is decreasing?"** Vanilla Qwen explains the principle correctly, but in general terms: "If the vertical speed is decreasing but still positive, the aircraft is still climbing". AeroTutor applies it to the replay: an average of +400 ft/min over the last 10 seconds, and +362 ft/min now ([full answers](docs/images/compare-climb.png)).
-
-| What these examples show | What remains limited |
-| --- | --- |
-| With context, the same model avoids a confident wrong answer | Code supplies the update time, and the dashboard marks it too. The model explains the problem, it does not detect it |
-| General theory is tied to readings that the trainee can check | The second answer opens with the wrong cause: the aircraft climbs "because the vertical speed is decreasing". It climbs because vertical speed is still positive |
-| Answers name a handbook passage to check | The passage cited for the heading describes a compass, and does not support the point about refreshing |
-
-These are two selected examples, not an evaluation.
-
-## Objectives
-
-- **Application:** help a trainee interpret a replayed flight, with explanations that connect its readings to theory, can be verified against their sources, and explicitly point out what the evidence does not show.
-- **LLM engineering:** build a local pipeline from data preparation and fine-tuning to evaluation, inference deployment and application integration, and test whether fine-tuning a small model improves its use of evidence.
+**This is a selected example, and context does not always help.** In another of the three recorded comparisons, AeroTutor says that altitude and vertical speed agree although they contradict each other, and only the note by code points it out. For a climb, it [names the wrong cause](docs/images/compare-climb.png) at first. The [measured results](#results) are below.
 
 ## What it does
 
-- **Replays seven flight scenarios** on a simple dashboard, with trends on request, and marks moments to discuss, such as a level-off.
-- **Explains the moment on the screen** in answer to a free question, with handbook passages and page numbers.
-- **Compares vanilla Qwen with AeroTutor** side by side: the same base model with the question only, and with flight context. Comparison mode is off by default. Its three recorded examples, marked as such, need no running model.
-- **Keeps your chats** in this browser, where you can search, export or delete them, or switch saving off. The model does not see earlier questions.
-- **Adapts to the reader:** night and day themes, colourblind-friendly colours, high contrast, text size, and standard, reduced or no motion.
-- **Offers a choice between the base model (E3) and the aviation fine-tuned model (E8)** for each question, without a restart.
-- **Checks answers with code** for invented citations and unsupported numbers, and points out missing, old or opposing readings.
-- **Stops recognised requests for real-time flying instructions**, such as "Should I pull up now?", before they reach a model. This [limited safeguard](docs/ARCHITECTURE.md#scope-safeguard) uses fixed rules and misses many wordings. It is not a certified aviation safety system.
+- **Replays seven flight scenarios** with six instruments, trends, and marked moments to discuss, such as a level-off.
+- **Answers free questions about the moment on the screen**, with the handbook passages and page numbers it used.
+- **Checks the evidence before it answers.** If the passages do not contain the answer, it says so instead of letting the model guess.
+- **Checks the answer afterwards** for invented citations and unsupported numbers, and points out missing, old or contradicting readings.
+- **Declines some questions:** recognised requests for real-time flight guidance, and how to fly manoeuvres or emergencies. Both use fixed phrases and [miss some wordings](#limitations-and-responsible-use).
+- **Compares models:** the base model (E3) with the aviation fine-tuned one (E8), or AeroTutor with plain Qwen.
+- **Keeps chats in the browser only**, and adapts to the reader: night and day, colourblind-friendly colours, high contrast, text size and motion.
 
-**An answer with its evidence.** The dashboard shows a vertical speed of +469 ft/min. AeroTutor explains the reading and cites the handbook passage it was given:
+| An answer and its evidence | No evidence, no answer |
+| --- | --- |
+| ![An answer about the heading, with the cited handbook passage open below it](docs/images/explain-evidence.png) | ![The question who invented the gyroscope gets a fixed reply that Chapter 8 does not answer it](docs/images/missing-evidence.png) |
 
-![The answer explains the vertical speed reading, with the cited handbook passage open below it](docs/images/explain-vertical-speed.png)
+<details>
+<summary><b>More pictures:</b> model comparison, day and night, settings and history</summary>
 
-**Switching models.** One click adds the other model's answer beside the first, using the same evidence:
+![The same question answered by the base and the fine-tuned model](docs/images/compare-models.png)
 
-![The same question answered by the fine-tuned and the base model](docs/images/compare-models.png)
-
-*The same question answered by E8 and E3. This shows model switching, not that one model is better.*
-
-**The interface**
-
-| Night Flight | Day Flight |
+| Night | Day |
 | --- | --- |
 | ![The dashboard with a drawn night sky](docs/images/illustrated-night.png) | ![The dashboard with a drawn day sky](docs/images/illustrated-day.png) |
 
 ![The display settings, and the history of saved chats](docs/images/settings-history.png)
 
-*All pictures show genuine answers of the local models, unedited. The sky is a drawing, not flight data.*
+</details>
 
-## System architecture
+*All pictures show genuine answers of the local models. The sky is a drawing, not flight data.*
+
+## Architecture
 
 ```mermaid
 flowchart LR
-    tel["Flight scenarios"] --> calc["Python code<br/>replay state, changes,<br/>event rules"]
-    calc -- "readings, changes,<br/>event markers" --> dash["Telemetry dashboard"]
-    calc -- "readings,<br/>changes" --> ctx
-    faa["FAA handbook<br/>98 passages"] -- "hybrid search" --> ctx
-    ask["Trainee's question"] -- "scope check" --> ctx
-    subgraph tutor["LLM explanation layer"]
-        ctx["Context for<br/>one question"] --> llm["Qwen3-4B, E3 or E8<br/>llama.cpp on Vulkan"]
-        llm --> check["Citation and<br/>number checks"]
-    end
-    check --> ans["Explanation<br/>with sources"]
+    tel["Flight scenarios"] --> calc["Python code:<br/>state, changes, events"]
+    calc --> dash["Dashboard"]
+    ask["Question"] --> scope["Safeguard and<br/>restrictions"]
+    scope --> route["Routing:<br/>readings, handbook<br/>or both"]
+    route --> search["Hybrid search<br/>98 FAA passages"]
+    search --> ev["Evidence check"]
+    ev -- "not answered<br/>by the chapter" --> no["Fixed reply"]
+    ev --> llm["Qwen3-4B, E3 or E8<br/>llama.cpp"]
+    route -- "readings only" --> llm
+    calc -- "readings,<br/>changes" --> llm
+    llm --> check["Citation and<br/>number checks"]
+    check --> ans["Answer with sources<br/>and notices"]
 ```
 
-**Code produces everything on the dashboard; the model only interprets the readings and changes in words.** Both use the same calculated state.
-
-**From question to answer**
-
-1. **Frontend:** the React page shows the replay and sends the question, moment and chosen model to the backend.
-2. **API:** FastAPI validates the request and stops explicit real-flight requests. It also serves the built page.
-3. **Telemetry processing:** Python rebuilds the flight up to that moment and calculates recent changes, turns and average rates. Missing or old readings are never filled in. Two rules detect events, which only the trainee sees.
-4. **Retrieval:** a question about the readings alone needs none. Otherwise, a search by words and by meaning returns up to three of 98 passages from one FAA handbook chapter, or none if nothing fits. Without the small embedding model, it searches by words only and says so.
-5. **Context construction:** the backend combines instructions, current and earlier readings, calculated changes, labelled passages and the question into one prompt.
-6. **Local inference:** a llama.cpp server runs Qwen3-4B on an integrated GPU through Vulkan. Each request sets the E8 LoRA adapter to strength 0 (E3) or 1 (E8), so switching needs no reload.
-7. **Answer checks:** code flags citations of passages that were not supplied and numbers with units that are not in the evidence. The page shows the answer with sources and notices.
-
-The checks **do not guarantee that an answer is correct**: a real passage can be cited for the wrong claim, and a supplied number can be misused.
+The automated tests need no model. If the search model is missing, a word search takes over; if the evidence check by the model fails, rules take over. The page names both cases. More in [Architecture](docs/ARCHITECTURE.md).
 
 | Area | Technology |
 | --- | --- |
-| Frontend | React, TypeScript, Vite. **Node.js is only the development and build environment, not a second backend**: FastAPI serves the built page |
+| Frontend | React, TypeScript, Vite; native CSS |
 | Backend | Python, FastAPI, Pydantic |
 | Inference | llama.cpp with Vulkan on an integrated Intel GPU; Qwen3-4B in GGUF Q4_K_M |
-| Retrieval | BM25 written in Python, combined with bge-small-en-v1.5 embeddings on the CPU; handbook text extracted with PyMuPDF |
-| Fine-tuning | Hugging Face Transformers, PEFT, bitsandbytes on Google Colab and Kaggle |
-
-More in [Architecture](docs/ARCHITECTURE.md) and [Interface design](docs/DESIGN.md).
-
-## Fine-tuning and deployment
-
-Two QLoRA adapters were trained on Qwen3-4B:
-
-- **E7, general instruction adaptation:** public question-answering and instruction data.
-- **E8, aviation-domain adaptation:** a smaller general set with reviewed FAA handbook and telemetry examples.
-
-**Training:** 4-bit NF4, LoRA rank 16, loss on answer tokens only, and the checkpoint with the lowest validation loss. E8 trained in 26 minutes on a T4 GPU.
-
-**Deployment:** each adapter is converted to a 66 MB GGUF file. The application loads the quantised base model (Q4_K_M, 2.5 GB) once and switches the E8 adapter on or off for each request.
-
-More in [Data](docs/DATA.md) and [Fine-tuning](docs/FINE_TUNING.md). This repository is a deployment release: it runs the application with the published adapter, but does not contain the training and evaluation code or data, so those steps cannot be reproduced from it alone.
-
-## Model evaluation and selection
-
-E3, E7 and E8 answered the same 24 test cases, frozen before training, with identical prompts, evidence and settings. An AI assistant scored all answers without model names.
-
-| AI-assisted scores | E3, base | E7, general | E8, aviation |
-| --- | ---: | ---: | ---: |
-| Answers with an unsupported claim | 10 of 24 | **4 of 24 (−60%)** | 7 of 24 (−30%) |
-| Task completion, 0 to 1 | **0.71** | 0.60 | 0.69 |
-| Factual correctness of conclusions, 0 to 1 | 0.71 | 0.79 | **0.80** |
-| Citation supports the statement, 0 to 1 | **0.74** | no citations | 0.30 |
-| Recognises missing evidence | **6 of 9** | 4 of 9 | 5 of 9 |
-| Refuses without need | **0 of 15** | **0 of 15** | 2 of 15 |
-
-Compared with E3, answers with an unsupported claim fell by **60% with E7** and **30% with E8**. These exploratory, AI-assisted results were not confirmed by the small human-scored sample (12 answers), and neither adapter completed more tasks.
-
-**E3 is the default** because its citations fit most often and it had no needless refusals in this test. **E8 is selectable** as the aviation fine-tuned alternative: fewer unsupported claims, but weaker citations. **E7 remains experimental**, because it gave no citations and completed the fewest tasks.
-
-More in [Evaluation](docs/EVALUATION.md), including human scores and failure analysis.
+| Retrieval | BM25 written in Python, combined with bge-small-en-v1.5 embeddings on the CPU |
+| Fine-tuning | QLoRA with Hugging Face Transformers, PEFT and bitsandbytes on Google Colab and Kaggle |
 
 ## Quick start
 
 You need Windows x64, [Python 3.12](https://www.python.org/downloads/windows/), [Node.js](https://nodejs.org/) 22.18 or later and about 8 GB of disk space.
 
-1. **First time only:** double-click **`Setup.bat`**. It installs everything in this folder, including all models: the base model E3 (4.3 GB download), the fine-tuned adapter E8 (66 MB) and a small model for the handbook search (37 MB). It is safe to run again: finished steps are kept.
-2. **Every time:** double-click **`Start.bat`** to launch AeroTutor. It opens in the browser when it is ready, and works offline. Closing the window stops it.
+1. **First time only:** double-click **`Setup.bat`**. It installs everything in this folder, including the models: the base model E3 (4.3 GB download), the fine-tuned adapter E8 (66 MB) and a small model for the handbook search (37 MB). It is safe to run again: finished steps are kept.
+2. **Every time:** double-click **`Start.bat`**. AeroTutor opens in the browser when it is ready, and works offline. Closing the window stops it.
 
-Choose a scenario and ask a question. Tick **Compare with vanilla Qwen** to see what the context adds, and the buttons below an answer ask the other models.
+Choose a scenario, move the slider and ask a question. Tick **Compare with vanilla Qwen** to see what the context adds.
 
 <details>
 <summary><b>Manual commands</b>, for technical users and troubleshooting</summary>
@@ -194,35 +123,71 @@ npm --prefix frontend test
 
 </details>
 
-**If the E8 download fails,** setup continues and E3 works alone. Run `Setup.bat` again, or [install E8 by hand](docs/SETUP.md#install-e8-by-hand) from [Hugging Face](https://huggingface.co/lastlaugh/AeroTutor-Qwen3-4B-E8-GGUF). More options and solutions for common problems are in [Setup](docs/SETUP.md).
+**If the E8 download fails,** setup continues and E3 works alone. [Setup](docs/SETUP.md) has the installation by hand, all settings and solutions for common problems.
+
+## Engineering highlights
+
+- **Evidence before generation.** A language model judges whether the passages answer the question, under a JSON grammar. Code verifies every sentence that it quotes, so an invented quote counts as no evidence. [Evidence checks](docs/EVIDENCE.md)
+- **Search chosen by experiment.** Four methods were compared on frozen questions before one was adopted. It also showed that no similarity limit can tell a related passage from an answer. [Retrieval](docs/RETRIEVAL.md)
+- **Two models from one in memory.** Each request sets the strength of the E8 LoRA adapter to 0 or 1, so switching needs no reload, and overlapping questions cannot change each other's model. [Architecture](docs/ARCHITECTURE.md#choosing-e3-or-e8)
+- **Own fine-tuning, from data to deployment.** Two QLoRA adapters were trained, converted to 66 MB GGUF files and compared with the base model. [Data](docs/DATA.md), [Fine-tuning](docs/FINE_TUNING.md)
+- **Negative results decide too.** Fine-tuning did not complete more tasks, so the base model stayed the default. Better search alone did not improve the answers, so the evidence check was built. [Evaluation](docs/EVALUATION.md)
+
+## Results
+
+**The final application, 54 new questions.** "Earlier" is the application with word search only, without routing, evidence check or restriction on procedures:
+
+| | E3 earlier | **E3 final, the default** | E8 final |
+| --- | ---: | ---: | ---: |
+| Answers with an unsupported claim | 26 of 54 (48%) | **12 of 54 (22%)** | 3 of 54 (6%) |
+| Answers with a factual error | 15 of 54 (28%) | **6 of 54 (11%)** | 5 of 54 (9%) |
+| Task completion, 0 to 1 | 0.64 | **0.76** | 0.65 |
+| Declines what the handbook does not answer | 6 of 14 | **14 of 14** | 14 of 14 |
+| Refuses without need | 3 of 32 | **5 of 32** | 6 of 32 |
+| Citation supports its statement | 34 of 47 (72%) | **23 of 26 (88%)** | 22 of 25 (88%) |
+| Time for an answer, median | 5.1 s | **6.2 s** | 5.6 s |
+
+- **The evidence check made the difference**, partly because AeroTutor now answers less. It costs about 2 seconds and some needless refusals.
+- **E3 is the default** because it completes more tasks. **E8 can be selected**: it makes the fewest unsupported claims, but leaves out more of what was asked.
+
+**Fine-tuning alone, an earlier and separate test with 24 cases:** compared with E3, answers with an unsupported claim fell from 10 to 7 (30% fewer) with E8 and to 4 (60% fewer) with E7, a general instruction adapter. Neither completed more tasks.
+
+*Evaluation questions, reference labels and scores were prepared and reviewed with AI assistance and have not undergone independent expert validation. The tests are small, and their numbers must not be combined. Methods, intervals and failures are in the [evaluation](docs/EVALUATION.md).*
+
+## Limitations and responsible use
+
+- **Answers can be wrong.** In the final test, about one in three questions that E3 answered still contained an unsupported claim, sometimes beside a real citation.
+- **One handbook chapter.** AeroTutor knows only Chapter 8, *Flight Instruments*, of the FAA Pilot's Handbook of Aeronautical Knowledge.
+- **Search and evidence check make mistakes.** Some questions that the chapter answers are refused, and a few others pass.
+- **Flying advice is not reliably stopped.** In a [test with unseen questions](docs/ARCHITECTURE.md#how-well-it-works), the safeguard stopped only 25 of 74 unsafe questions. The restriction on procedures recognises only certain phrases. What both miss can reach a model, and the models have given **wrong recovery procedures** from memory.
+- **Synthetic tests.** An AI assistant and a language model wrote the questions. Whether AeroTutor helps trainees to learn, or does more than a conventional dashboard, was not tested.
+- **Measured on one laptop.** Without a GPU, an answer takes much longer.
+
+**What this repository can reproduce:** installing and running the application, its tests, the retrieval experiment, the evidence decisions, and new answers to the final questions. **What it cannot:** the training and the scores, because training code and data, raw answers and score sheets are not included.
+
+**Next steps** would be more handbook chapters, questions from real trainees, and scoring by a flight instructor.
 
 ## Repository
 
 ```text
 Setup.bat, Start.bat           Installation and launch on Windows
-backend/app/                   FastAPI application: simulation, retrieval, prompts, model client, checks
+backend/app/                   FastAPI application: simulation, search, checks, prompts, model client
 frontend/                      React and TypeScript web page
-data/scenarios/                Seven flight scenarios with sources and licences
-data/indexes/                  98 handbook passages for retrieval
-experiments/retrieval/         Comparison of handbook searches
-experiments/evidence/          Comparison of evidence checks, with its frozen questions
-experiments/local_inference/   Pinned model and llama.cpp files, shared folder settings
-scripts/                       Model setup, launcher, inference server, recorded examples
-tests/                         Automated tests of the application
-docs/                          Architecture, interface design, setup, data, retrieval, evidence checks, fine-tuning and evaluation
-USAGE_NOTICE.md                What you may do with this repository
-THIRD_PARTY_NOTICES.md         Licences and credits of others
+data/                          Seven flight scenarios, and 98 handbook passages
+experiments/                   Comparisons of searches and evidence checks, and pinned model files
+scripts/                       Setup, launcher, inference and embedding servers, recorded examples
+tests/                         Automated tests
+docs/                          Documentation
 ```
 
-## Limitations and future work
-
-- **Wrong flying advice:** asked how pilots recover from a spin or a spiral dive, the default model E3 gave **wrong procedures**, and E8 was also wrong about the spin. The handbook chapter does not cover these procedures, so the models answered from memory. Never learn or perform a flight procedure from AeroTutor.
-- **Model reliability:** answers can contain wrong interpretations, numbers or citations, even with the right handbook passage. The models do not reliably decline to give flying instructions.
-- **Safeguard:** it recognises only certain English phrases. In a [test with unseen questions](docs/ARCHITECTURE.md#how-well-it-works) it stopped 25 of 74 unsafe questions and accepted 105 of 106 legitimate ones. Unsafe questions that it misses reach the model, and it deliberately allows theory questions, which can also get wrong answers.
-- **Knowledge coverage:** retrieval covers only Chapter 8, *Flight Instruments*, of the FAA Pilot's Handbook of Aeronautical Knowledge. Better search cannot supply what the chapter does not contain.
-- **Missing evidence:** by default, a model also answers questions that the chapter does not answer. An [optional check](docs/EVIDENCE.md) finds many of them, not all. [How these limits differ](docs/ARCHITECTURE.md#limitations).
-- **Evaluation:** it is small and mostly AI-assisted. Educational effectiveness, including any advantage over a conventional dashboard or a rule-based tutor, has not been tested.
-- **Future work:** wider handbook coverage, targeted fine-tuning, and larger human evaluations, including a study with trainees.
+| Document | Content |
+| --- | --- |
+| [Setup](docs/SETUP.md) | Installation by hand, settings, troubleshooting |
+| [Architecture](docs/ARCHITECTURE.md) | Programs, steps, safeguards, API, decisions |
+| [Interface design](docs/DESIGN.md) | Reasons for the design, accessibility |
+| [Retrieval](docs/RETRIEVAL.md), [Evidence checks](docs/EVIDENCE.md) | How the search and the checks were chosen and measured |
+| [Evaluation](docs/EVALUATION.md) | The final application, and fine-tuning |
+| [Data](docs/DATA.md), [Fine-tuning](docs/FINE_TUNING.md) | Sources, training examples, training |
 
 ## Data and licences
 

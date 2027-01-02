@@ -101,7 +101,7 @@ Copy [`.env.example`](../.env.example) to `.env`, or set variables in the shell.
 | `AEROTUTOR_RETRIEVAL_ENABLED`, `AEROTUTOR_TELEMETRY_CONTEXT`, `AEROTUTOR_PASSAGE_LIMIT` | `true`, `history`, 3 |
 | `AEROTUTOR_RETRIEVAL_METHOD` | `hybrid`, or `bm25` for words only |
 | `AEROTUTOR_EMBEDDING_URL` | `http://127.0.0.1:8082` |
-| `AEROTUTOR_EVIDENCE_CHECK` | `off`, `rules` or `model`: see [Evidence checks](EVIDENCE.md) |
+| `AEROTUTOR_EVIDENCE_CHECK` | `model`. `rules` takes no noticeable time, but refuses more questions that the chapter answers; recommended with `--backend cpu`. `off` lets the model answer without a check. See [Evidence checks](EVIDENCE.md) |
 | `AEROTUTOR_BACKEND_HOST`, `AEROTUTOR_BACKEND_PORT` | `127.0.0.1`, 8000 |
 
 ## Test
