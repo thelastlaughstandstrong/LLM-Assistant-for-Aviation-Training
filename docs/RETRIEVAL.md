@@ -1,6 +1,6 @@
 # Retrieval experiment
 
-Which search finds the right handbook passage, and can it tell when there is none? This compares the application's search with three others. **Since this experiment, the application uses R3**, and R0 when the embedding server is not available. The [model evaluation](EVALUATION.md) used R0 and is unchanged. "The application" below means the earlier search, R0.
+Which search finds the right handbook passage, and can it tell when there is none? This compares the application's search with three others. **Since this experiment, the application uses R3**, and R0 when the embedding server is not available. Its limits were lowered later, from 0.66 to 0.62 and from 0.25 to 0.20, because a [separate check](EVIDENCE.md) now rejects passages that do not fit; the numbers below use the original limits. The [evaluation of fine-tuning](EVALUATION.md#2-fine-tuning-e3-e7-and-e8) used R0 and is unchanged. "The application" below means the earlier search, R0.
 
 **Result:** combining word search with sentence embeddings (R3) ranks best, but on unseen questions the gain is small: mean reciprocal rank 0.94 instead of 0.87, and Recall@3 0.96 instead of 0.92, where the difference in Recall@3 could be chance. **No usable similarity limit recognises a question that the chapter does not answer.** That needs a [separate check](EVIDENCE.md).
 
