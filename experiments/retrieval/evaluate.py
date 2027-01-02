@@ -15,7 +15,6 @@ import json
 import random
 import statistics
 import time
-from collections import defaultdict
 from pathlib import Path
 
 from backend.app.rag.corpus import load_corpus

@@ -74,7 +74,7 @@ def create_app(
 
     app = FastAPI(
         title="AeroTutor",
-        version="0.1.0",
+        version="1.0.0",
         description="Educational assistant for simulated flight training. "
                     "Not for real-world flight decisions.",
         lifespan=lifespan,
