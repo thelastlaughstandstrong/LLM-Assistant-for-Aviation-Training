@@ -21,6 +21,7 @@ from backend.app.prompts.copilot import build_copilot_messages
 from backend.app.rag.bm25 import SearchResult
 from backend.app.rag.search import Found, HandbookSearch
 from backend.app.services.evidence import Assessment, EvidenceCheck, Support, assess
+from backend.app.services.procedures import without_procedures
 from backend.app.services.routing import Route, handbook_parts, route
 from backend.app.services.validation import Notice, check_answer, cited_labels
 from backend.app.simulation.events import opposite_vertical_speed
@@ -44,16 +45,19 @@ class Configuration:
     telemetry: TelemetryContext = TelemetryContext.HISTORY
     routing: bool = True  # False: the handbook is searched for every question
     evidence: EvidenceCheck = EvidenceCheck.OFF
+    procedures: bool = False  # True: questions on how to fly manoeuvres are answered too
 
 
 # The configurations of the evaluation protocol. E7 supplies the same inputs as E3;
-# its fine-tuned adapter is loaded by the inference server. They had no routing and no check.
+# its fine-tuned adapter is loaded by the inference server. They had no routing, no check of the
+# evidence and no restriction of procedures.
+_EARLIER = {"routing": False, "procedures": True}
 CONFIGURATIONS = {
-    "E0": Configuration(retrieval=False, telemetry=TelemetryContext.NONE, routing=False),
-    "E2": Configuration(retrieval=False, telemetry=TelemetryContext.HISTORY, routing=False),
-    "E3": Configuration(retrieval=True, telemetry=TelemetryContext.HISTORY, routing=False),
-    "E7": Configuration(retrieval=True, telemetry=TelemetryContext.HISTORY, routing=False),
-    "T1": Configuration(retrieval=True, telemetry=TelemetryContext.CURRENT, routing=False),
+    "E0": Configuration(retrieval=False, telemetry=TelemetryContext.NONE, **_EARLIER),
+    "E2": Configuration(retrieval=False, telemetry=TelemetryContext.HISTORY, **_EARLIER),
+    "E3": Configuration(retrieval=True, telemetry=TelemetryContext.HISTORY, **_EARLIER),
+    "E7": Configuration(retrieval=True, telemetry=TelemetryContext.HISTORY, **_EARLIER),
+    "T1": Configuration(retrieval=True, telemetry=TelemetryContext.CURRENT, **_EARLIER),
 }
 
 
@@ -126,6 +130,14 @@ def build_prompt(
                                   missing)
 
 
+def removal_notices(removed: Sequence[str]) -> list[Notice]:
+    if not removed:
+        return []
+    return [Notice("procedure_omitted", f"Not answered: \"{' '.join(removed)}\" AeroTutor does not "
+                   "explain how to fly manoeuvres or emergency procedures, so the model did not "
+                   "receive this part of the question.")]
+
+
 def evidence_notices(assessment: Assessment | None, missing: Sequence[str]) -> list[Notice]:
     notices = []
     if missing:
@@ -178,6 +190,9 @@ def ask(
     retriever: HandbookSearch | None, passage_limit: int,
     client: LLMClient, settings: GenerationSettings,
 ) -> CopilotAnswer:
+    removed: list[str] = []
+    if not configuration.procedures:
+        question, removed = without_procedures(question)  # the model never sees these parts
     snapshot = take_snapshot(scenario, position)
     started = time.perf_counter()
     prepared = prepare(question, configuration, retriever, passage_limit, client)
@@ -192,7 +207,7 @@ def ask(
             snapshot=snapshot,
             generation=GenerationResult(ABSTENTION, "", "abstained", 0, 0, None, 0.0),
             messages=(), sources=(), omitted_passages=0,
-            notices=(Notice("evidence_missing", "This reply is a fixed text. No model wrote it, "
+            notices=(*removal_notices(removed), Notice("evidence_missing", "This reply is a fixed text. No model wrote it, "
                             "because the handbook passages that were found do not seem to contain "
                             "the answer."),),
             reading_notes=(), retrieval_time=retrieval_time, route=chosen,
@@ -214,7 +229,7 @@ def ask(
         raise LLMResponseError("The model returned an empty answer.")
 
     cited = cited_labels(generation.text)
-    notices = [*evidence_notices(assessment, missing),
+    notices = [*removal_notices(removed), *evidence_notices(assessment, missing),
                *check_answer(generation.text, messages[-1].content, len(used))]
     if generation.finish_reason == "length":
         notices.append(Notice("answer_cut", "The answer reached the length limit and is cut off."))

@@ -15,10 +15,14 @@ from backend.app.rag.bm25 import BM25Retriever, SearchResult
 from backend.app.rag.corpus import Passage
 from backend.app.rag.embeddings import Embedder, EmbeddingError, read_index
 from backend.app.rag.hybrid import (
-    FUSION_K, LEXICAL_SETTINGS, MIN_COSINE, Hybrid, Lexical, Semantic,
+    FUSION_K, LEXICAL_SETTINGS, Hybrid, Lexical, Semantic,
 )
 
 logger = logging.getLogger(__name__)
+# Lower than in the comparison of docs/RETRIEVAL.md (0.66 and 0.25), where too many questions that
+# the handbook answers found nothing. Chosen on already used questions: see docs/EVIDENCE.md.
+MIN_COSINE = 0.62
+MIN_COVERAGE = 0.2
 RETRY_AFTER = 15.0  # seconds without another attempt, so that each question does not wait
 
 
@@ -39,7 +43,7 @@ class HandbookSearch:
         self.passages = list(passages)
         self.embedder, self.index, self.required = embedder, index, required
         self.bm25 = bm25 or BM25Retriever(self.passages)
-        self.lexical = Lexical(self.passages, **LEXICAL_SETTINGS)
+        self.lexical = Lexical(self.passages, **LEXICAL_SETTINGS | {"min_coverage": MIN_COVERAGE})
         self.vectors: list[list[float]] | None = None
         self.retry_at, self.problem = 0.0, ""
 

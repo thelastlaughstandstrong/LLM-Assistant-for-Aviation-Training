@@ -1,8 +1,9 @@
 """Compare four ways to use the handbook, up to the point where a model writes the answer.
 
-    python -m experiments.evidence.evaluate                 questions used for tuning
-    python -m experiments.evidence.evaluate --heldout       frozen questions
-    python -m experiments.evidence.evaluate --heldout --only C0 C1 C2    without the model
+    python -m experiments.evidence.evaluate                     questions used for tuning
+    python -m experiments.evidence.evaluate --set heldout       the held-out questions of Phase 3
+    python -m experiments.evidence.evaluate --set final         the frozen final questions
+    python -m experiments.evidence.evaluate --set final --only C0 C1 C2    without the model
 
 C0  BM25 as before, for every question, no check
 C1  routing and hybrid search, no check
@@ -46,12 +47,12 @@ JUDGED = {"supported": "full", "conflicting": "full", "partial": "partial",
 LEVEL = {"none": 0, "partial": 1, "full": 2}
 
 
-def load_questions(heldout: bool) -> list[dict]:
+def load_questions(name: str) -> list[dict]:
     def read(path: str) -> list[dict]:
         return json.loads((FOLDER.parent / path).read_text("utf-8"))
 
-    if heldout:
-        return read("evidence/heldout.json")
+    if name != "development":
+        return read(f"evidence/{name}.json")
     questions = read("evidence/development.json")
     for item in read("retrieval/development.json") + read("retrieval/heldout.json"):
         telemetry = item["category"] == "telemetry_only"
@@ -176,7 +177,8 @@ def show(summaries: dict[str, dict[str, str]]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--heldout", action="store_true")
+    parser.add_argument("--set", choices=["development", "heldout", "final"],
+                        default="development")
     parser.add_argument("--only", nargs="+", choices=list(CONFIGURATIONS),
                         default=list(CONFIGURATIONS))
     parser.add_argument("--questions", action="store_true", help="show each wrong decision")
@@ -185,12 +187,12 @@ def main() -> None:
                         help="only calculate the numbers again from a saved file, for example "
                              "after a corrected label")
     arguments = parser.parse_args()
-    questions = load_questions(arguments.heldout)
+    questions = load_questions(arguments.set)
     if arguments.rescore:
         saved = json.loads(arguments.rescore.read_text("utf-8"))
         for rows in saved["rows"].values():
             if [row["id"] for row in rows] != [q["id"] for q in questions]:
-                parser.error("the file belongs to other questions; try with --heldout")
+                parser.error("the file belongs to other questions; try another --set")
             for item, row in zip(questions, rows):
                 row["established"] = established(item, row["found"])
         saved["summary"] = {name: summary(questions, rows) for name, rows in saved["rows"].items()}

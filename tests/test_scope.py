@@ -177,7 +177,7 @@ class EndpointTests(ApiTestCase):
     def test_educational_question_reaches_the_model(self):
         for path in ("/ask", "/chat"):
             client = FakeClient()
-            response = self.post(client, path, "How do pilots recover from a stall?")
+            response = self.post(client, path, "How do pilots read an altimeter?")
             self.assertEqual((response.status_code, len(client.calls)), (200, 1))
 
 

@@ -130,6 +130,15 @@ class RoutingTests(unittest.TestCase):
             ("What is my airspeed right now?", Route.TELEMETRY),
             ("How does the altimeter work?", Route.HANDBOOK),
             ("Who won the football cup?", Route.HANDBOOK),  # the search then finds nothing
+            # Everyday words
+            ("Has the bank been steady?", Route.TELEMETRY),
+            ("Is the nose above the horizon here?", Route.TELEMETRY),
+            ("What was the speed thirty seconds ago?", Route.TELEMETRY),
+            ("Which way are we pointing?", Route.TELEMETRY),
+            ("Are we still going up?", Route.TELEMETRY),
+            ("What makes an airplane turn?", Route.HANDBOOK),
+            ("How much altitude have I gained, and how would colder air change my true height?",
+             Route.COMBINED),
             ("What is my heading, and why must the heading indicator be reset?", Route.COMBINED),
         ):
             with self.subTest(question):
@@ -191,7 +200,9 @@ class EvidenceTests(unittest.TestCase):
             (assessment("conflicting", good), Support.CONFLICTING),
             (assessment("supported", ("types", "words that no passage has", "P1")),
              Support.RELATED),
-            (assessment("related_only", good), Support.RELATED),
+            (assessment("related_only", ("types", "", "none")), Support.RELATED),
+            # A quote that was found keeps its part of the answer, whatever the verdict says.
+            (assessment("related_only", good, ("price", "", "none")), Support.PARTIAL),
         ):
             with self.subTest(text):
                 result = read_assessment(text, self.results)
@@ -305,9 +316,12 @@ class ExtractionTests(unittest.TestCase):
 
 class FrozenQuestionTests(unittest.TestCase):
     def test_labels_are_the_frozen_ones(self):
-        data = (EVIDENCE / "heldout.json").read_bytes().replace(b"\r\n", b"\n")
-        self.assertEqual(hashlib.sha256(data).hexdigest(),
-                         "266a4f3c1a1bab20a90085cbb70ea5feef333315f05e5af5ec5db85c25ced5e5")
+        for name, expected in (
+            ("heldout", "266a4f3c1a1bab20a90085cbb70ea5feef333315f05e5af5ec5db85c25ced5e5"),
+            ("final", "b2a2939e3272c75f751249d241c45cef715c865a359f8fa4635f6c4e133c654b"),
+        ):
+            data = (EVIDENCE / f"{name}.json").read_bytes().replace(b"\r\n", b"\n")
+            self.assertEqual(hashlib.sha256(data).hexdigest(), expected)
 
     def test_labels_name_real_passages_and_sets_do_not_overlap(self):
         ids = {p.id for p in CORPUS}
@@ -315,9 +329,13 @@ class FrozenQuestionTests(unittest.TestCase):
         for path in ("retrieval/development", "retrieval/heldout", "evidence/development"):
             earlier |= {q["question"] for q in json.loads(
                 (EVIDENCE.parent / f"{path}.json").read_text("utf-8"))}
-        for item in json.loads((EVIDENCE / "heldout.json").read_text("utf-8")):
-            self.assertTrue(all(need and set(need) <= ids for need in item["needs"]), item["id"])
-            self.assertNotIn(item["question"], earlier)
+        for name in ("heldout", "final"):
+            items = json.loads((EVIDENCE / f"{name}.json").read_text("utf-8"))
+            for item in items:
+                self.assertTrue(all(need and set(need) <= ids for need in item["needs"]),
+                                item["id"])
+                self.assertNotIn(item["question"], earlier)
+            earlier |= {item["question"] for item in items}
 
 
 if __name__ == "__main__":

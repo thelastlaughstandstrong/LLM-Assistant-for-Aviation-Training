@@ -186,12 +186,14 @@ def read_assessment(text: str, results: Sequence[SearchResult]) -> Assessment:
             stated.append(passage.id)
         else:
             unsupported.append(asks_for)
-    if verdict not in ANSWERABLE:
-        return Assessment(verdict, (), tuple(asks_for for asks_for, _, _ in parts), "model")
     if not stated:
-        return Assessment(Support.RELATED, (), tuple(unsupported), "model")
+        return Assessment(Support.RELATED if verdict in ANSWERABLE else verdict, (),
+                          tuple(unsupported), "model")
     if verdict is not Support.CONFLICTING:
-        verdict = Support.PARTIAL if unsupported else Support.SUPPORTED
+        # The model sometimes quotes the answer to one part and still calls everything
+        # unsupported. The quote was checked, so that part is kept.
+        complete = verdict in ANSWERABLE and not unsupported
+        verdict = Support.SUPPORTED if complete else Support.PARTIAL
     return Assessment(verdict, tuple(dict.fromkeys(stated)), tuple(unsupported), "model")
 
 
