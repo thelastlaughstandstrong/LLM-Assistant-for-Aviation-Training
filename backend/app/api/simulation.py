@@ -9,10 +9,10 @@ from fastapi import APIRouter, Depends, Request
 from starlette.exceptions import HTTPException
 
 from backend.app.api.routes import ClientParameter, SettingsParameter
-from backend.app.rag.bm25 import BM25Retriever
+from backend.app.rag.search import HandbookSearch
 from backend.app.schemas.chat import ErrorResponse, InferenceInfo
 from backend.app.schemas.simulation import (
-    AskRequest, AskResponse, ChangeView, EventView, NoticeView, ObservationView, ScenarioInfo,
+    AskRequest, AskResponse, ChangeView, DiagnosticsView, EventView, NoticeView, ObservationView, ScenarioInfo,
     ScenarioList, SourceView, SpanView, StateView, VariableInfo,
 )
 from backend.app.services.copilot import Configuration, ask
@@ -30,12 +30,12 @@ def get_scenarios(request: Request) -> dict[str, Scenario]:
     return request.app.state.scenarios
 
 
-def get_retriever(request: Request) -> BM25Retriever | None:
+def get_retriever(request: Request) -> HandbookSearch | None:
     return request.app.state.retriever
 
 
 ScenariosParameter = Annotated[dict[str, Scenario], Depends(get_scenarios)]
-RetrieverParameter = Annotated[BM25Retriever | None, Depends(get_retriever)]
+RetrieverParameter = Annotated[HandbookSearch | None, Depends(get_retriever)]
 
 
 def find(scenarios: dict[str, Scenario], scenario_id: str) -> Scenario:
@@ -117,10 +117,11 @@ def ask_question(
     snapshot_at(scenario, body.position)  # reject a wrong position before asking the model
     check_scope(body.question)
     chosen = select(client, settings.model, body.model)
-    configuration = Configuration(settings.retrieval_enabled, settings.telemetry_context)
+    configuration = Configuration(settings.retrieval_enabled, settings.telemetry_context,
+                                  evidence=settings.evidence_check)
     answer = ask(body.question, scenario, body.position, configuration, retriever,
                  settings.passage_limit, chosen.client, settings.generation())
-    generation = answer.generation
+    generation, assessment = answer.generation, answer.assessment
     return AskResponse(
         answer=generation.text, model=chosen.model, model_label=chosen.label,
         finish_reason=generation.finish_reason,
@@ -136,6 +137,13 @@ def ask_question(
         notices=[NoticeView(**asdict(notice)) for notice in answer.notices],
         reading_notes=list(answer.reading_notes),
         retrieval_time_s=answer.retrieval_time,
+        diagnostics=DiagnosticsView(
+            route=answer.route and answer.route.value, search_method=answer.search_method,
+            search_problem=answer.search_problem,
+            evidence=assessment and assessment.support.value,
+            evidence_method=assessment and assessment.method,
+            evidence_problem=assessment and assessment.problem,
+            evidence_time_s=assessment.time_s if assessment else 0.0),
         inference=InferenceInfo(
             prompt_tokens=generation.prompt_tokens, output_tokens=generation.output_tokens,
             time_to_first_token_s=generation.time_to_first_token,

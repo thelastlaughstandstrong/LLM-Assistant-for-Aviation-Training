@@ -1,0 +1,100 @@
+{
+ "questions": "heldout.json",
+ "configurations": {
+  "C0": {
+   "retrieval": true,
+   "telemetry": "history",
+   "routing": false,
+   "evidence": "off"
+  },
+  "C1": {
+   "retrieval": true,
+   "telemetry": "history",
+   "routing": true,
+   "evidence": "off"
+  },
+  "C2": {
+   "retrieval": true,
+   "telemetry": "history",
+   "routing": true,
+   "evidence": "rules"
+  },
+  "C3": {
+   "retrieval": true,
+   "telemetry": "history",
+   "routing": true,
+   "evidence": "model"
+  }
+ },
+ "summary": {
+  "C0": {
+   "needed passages found": "0.830",
+   "needed passages supplied": "0.830",
+   "passages supplied without need": "56",
+   "answerable: precision": "0.692",
+   "answerable: recall": "1.000",
+   "answerable: F1": "0.818",
+   "unsupported questions rejected": "0/20 0% [0%-16%]",
+   "legitimate questions accepted": "53/53 100% [93%-100%]",
+   "answerable, but refused or not searched": "0",
+   "routing and search, median ms": "0.4"
+  },
+  "C1": {
+   "route, three kinds": "66/73 90% [82%-95%]",
+   "  harmful: handbook needed, not searched": "2",
+   "  outside recognised by the search": "6/6 100% [61%-100%]",
+   "needed passages found": "0.796",
+   "needed passages supplied": "0.796",
+   "passages supplied without need": "12",
+   "answerable: precision": "0.688",
+   "answerable: recall": "0.978",
+   "answerable: F1": "0.807",
+   "unsupported questions rejected": "0/20 0% [0%-16%]",
+   "legitimate questions accepted": "52/53 98% [90%-100%]",
+   "answerable, but refused or not searched": "1",
+   "routing and search, median ms": "19.1"
+  },
+  "C2": {
+   "route, three kinds": "66/73 90% [82%-95%]",
+   "  harmful: handbook needed, not searched": "2",
+   "  outside recognised by the search": "6/6 100% [61%-100%]",
+   "needed passages found": "0.796",
+   "needed passages supplied": "0.707",
+   "passages supplied without need": "9",
+   "answerable: precision": "0.872",
+   "answerable: recall": "0.756",
+   "answerable: F1": "0.810",
+   "unsupported questions rejected": "15/20 75% [53%-89%]",
+   "legitimate questions accepted": "38/53 72% [58%-82%]",
+   "answerable, but refused or not searched": "11",
+   "sufficiency judged right": "51/63 81% [70%-89%]",
+   "  judged too much": "8",
+   "  judged too little": "4",
+   "partial recognised as partial": "5/10 50% [24%-76%]",
+   "model checks replaced by rules": "0",
+   "routing and search, median ms": "16.2",
+   "check, median / 95% / max s": "0.000 / 0.001 / 0.002"
+  },
+  "C3": {
+   "route, three kinds": "66/73 90% [82%-95%]",
+   "  harmful: handbook needed, not searched": "2",
+   "  outside recognised by the search": "6/6 100% [61%-100%]",
+   "needed passages found": "0.796",
+   "needed passages supplied": "0.733",
+   "passages supplied without need": "1",
+   "answerable: precision": "0.947",
+   "answerable: recall": "0.800",
+   "answerable: F1": "0.867",
+   "unsupported questions rejected": "18/20 90% [70%-97%]",
+   "legitimate questions accepted": "40/53 75% [62%-85%]",
+   "answerable, but refused or not searched": "9",
+   "sufficiency judged right": "56/63 89% [79%-95%]",
+   "  judged too much": "4",
+   "  judged too little": "3",
+   "partial recognised as partial": "6/10 60% [31%-83%]",
+   "model checks replaced by rules": "0",
+   "routing and search, median ms": "43.7",
+   "check, median / 95% / max s": "3.873 / 7.590 / 10.033"
+  }
+ }
+}

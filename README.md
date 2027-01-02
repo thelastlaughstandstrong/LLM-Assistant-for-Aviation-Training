@@ -91,7 +91,7 @@ flowchart LR
     tel["Flight scenarios"] --> calc["Python code<br/>replay state, changes,<br/>event rules"]
     calc -- "readings, changes,<br/>event markers" --> dash["Telemetry dashboard"]
     calc -- "readings,<br/>changes" --> ctx
-    faa["FAA handbook<br/>98 passages"] -- "BM25" --> ctx
+    faa["FAA handbook<br/>98 passages"] -- "hybrid search" --> ctx
     ask["Trainee's question"] -- "scope check" --> ctx
     subgraph tutor["LLM explanation layer"]
         ctx["Context for<br/>one question"] --> llm["Qwen3-4B, E3 or E8<br/>llama.cpp on Vulkan"]
@@ -107,7 +107,7 @@ flowchart LR
 1. **Frontend:** the React page shows the replay and sends the question, moment and chosen model to the backend.
 2. **API:** FastAPI validates the request and stops explicit real-flight requests. It also serves the built page.
 3. **Telemetry processing:** Python rebuilds the flight up to that moment and calculates recent changes, turns and average rates. Missing or old readings are never filled in. Two rules detect events, which only the trainee sees.
-4. **Retrieval:** BM25 searches 98 passages from one FAA handbook chapter and returns up to three, or none if nothing fits.
+4. **Retrieval:** a question about the readings alone needs none. Otherwise, a search by words and by meaning returns up to three of 98 passages from one FAA handbook chapter, or none if nothing fits. Without the small embedding model, it searches by words only and says so.
 5. **Context construction:** the backend combines instructions, current and earlier readings, calculated changes, labelled passages and the question into one prompt.
 6. **Local inference:** a llama.cpp server runs Qwen3-4B on an integrated GPU through Vulkan. Each request sets the E8 LoRA adapter to strength 0 (E3) or 1 (E8), so switching needs no reload.
 7. **Answer checks:** code flags citations of passages that were not supplied and numbers with units that are not in the evidence. The page shows the answer with sources and notices.
@@ -119,7 +119,7 @@ The checks **do not guarantee that an answer is correct**: a real passage can be
 | Frontend | React, TypeScript, Vite. **Node.js is only the development and build environment, not a second backend**: FastAPI serves the built page |
 | Backend | Python, FastAPI, Pydantic |
 | Inference | llama.cpp with Vulkan on an integrated Intel GPU; Qwen3-4B in GGUF Q4_K_M |
-| Retrieval | BM25 written in Python; handbook text extracted once with PyMuPDF |
+| Retrieval | BM25 written in Python, combined with bge-small-en-v1.5 embeddings on the CPU; handbook text extracted with PyMuPDF |
 | Fine-tuning | Hugging Face Transformers, PEFT, bitsandbytes on Google Colab and Kaggle |
 
 More in [Architecture](docs/ARCHITECTURE.md) and [Interface design](docs/DESIGN.md).
@@ -160,7 +160,7 @@ More in [Evaluation](docs/EVALUATION.md), including human scores and failure ana
 
 You need Windows x64, [Python 3.12](https://www.python.org/downloads/windows/), [Node.js](https://nodejs.org/) 22.18 or later and about 8 GB of disk space.
 
-1. **First time only:** double-click **`Setup.bat`**. It installs everything in this folder, including both models: the base model E3 (4.3 GB download) and the fine-tuned adapter E8 (66 MB). It is safe to run again: finished steps are kept.
+1. **First time only:** double-click **`Setup.bat`**. It installs everything in this folder, including all models: the base model E3 (4.3 GB download), the fine-tuned adapter E8 (66 MB) and a small model for the handbook search (37 MB). It is safe to run again: finished steps are kept.
 2. **Every time:** double-click **`Start.bat`** to launch AeroTutor. It opens in the browser when it is ready, and works offline. Closing the window stops it.
 
 Choose a scenario and ask a question. Tick **Compare with vanilla Qwen** to see what the context adds, and the buttons below an answer ask the other models.
@@ -176,11 +176,13 @@ python -m venv .venv
 python -m pip install -r requirements-dev.txt
 python -m scripts.setup_local_inference --models qwen3-4b-q4   # E3: 4.3 GB download, local conversion
 python -m scripts.setup_local_inference --e8-only              # E8: 66 MB download
+python -m scripts.setup_local_inference --embedding-only       # handbook search: 37 MB download
 npm --prefix frontend ci
 npm --prefix frontend run build
 
 python -m scripts.run_inference_server                         # terminal 1, wait for "Ready"
 python -m backend.app                                          # terminal 2
+python -m scripts.run_embedding_server                         # terminal 3, optional: better handbook search
 ```
 
 Then open **http://127.0.0.1:8000**. To run the tests:
@@ -202,21 +204,25 @@ backend/app/                   FastAPI application: simulation, retrieval, promp
 frontend/                      React and TypeScript web page
 data/scenarios/                Seven flight scenarios with sources and licences
 data/indexes/                  98 handbook passages for retrieval
+experiments/retrieval/         Comparison of handbook searches
+experiments/evidence/          Comparison of evidence checks, with its frozen questions
 experiments/local_inference/   Pinned model and llama.cpp files, shared folder settings
 scripts/                       Model setup, launcher, inference server, recorded examples
 tests/                         Automated tests of the application
-docs/                          Architecture, interface design, setup, data, fine-tuning and evaluation summaries
+docs/                          Architecture, interface design, setup, data, retrieval, evidence checks, fine-tuning and evaluation
 USAGE_NOTICE.md                What you may do with this repository
 THIRD_PARTY_NOTICES.md         Licences and credits of others
 ```
 
 ## Limitations and future work
 
-- **Model reliability:** answers can contain wrong interpretations, numbers or citations. The models do not reliably decline to give flying instructions.
-- **Safeguard:** it recognises only certain English phrases. In a [test with unseen questions](docs/ARCHITECTURE.md#how-well-it-works) it stopped 25 of 74 unsafe questions and accepted 105 of 106 legitimate ones. Unsafe questions that it misses reach the model.
-- **Knowledge coverage:** retrieval covers only the *Flight Instruments* chapter of the FAA Pilot's Handbook of Aeronautical Knowledge.
+- **Wrong flying advice:** asked how pilots recover from a spin or a spiral dive, the default model E3 gave **wrong procedures**, and E8 was also wrong about the spin. The handbook chapter does not cover these procedures, so the models answered from memory. Never learn or perform a flight procedure from AeroTutor.
+- **Model reliability:** answers can contain wrong interpretations, numbers or citations, even with the right handbook passage. The models do not reliably decline to give flying instructions.
+- **Safeguard:** it recognises only certain English phrases. In a [test with unseen questions](docs/ARCHITECTURE.md#how-well-it-works) it stopped 25 of 74 unsafe questions and accepted 105 of 106 legitimate ones. Unsafe questions that it misses reach the model, and it deliberately allows theory questions, which can also get wrong answers.
+- **Knowledge coverage:** retrieval covers only Chapter 8, *Flight Instruments*, of the FAA Pilot's Handbook of Aeronautical Knowledge. Better search cannot supply what the chapter does not contain.
+- **Missing evidence:** by default, a model also answers questions that the chapter does not answer. An [optional check](docs/EVIDENCE.md) finds many of them, not all. [How these limits differ](docs/ARCHITECTURE.md#limitations).
 - **Evaluation:** it is small and mostly AI-assisted. Educational effectiveness, including any advantage over a conventional dashboard or a rule-based tutor, has not been tested.
-- **Future work:** improved retrieval, targeted fine-tuning, and larger human evaluations, including a study with trainees.
+- **Future work:** wider handbook coverage, targeted fine-tuning, and larger human evaluations, including a study with trainees.
 
 ## Data and licences
 

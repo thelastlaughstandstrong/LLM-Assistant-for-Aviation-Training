@@ -29,8 +29,10 @@ flowchart TB
     scope --> prompt
     state --> prompt
     calc --> prompt
-    scope --> search["BM25 search over<br/>98 FAA passages"]
-    search --> prompt
+    scope --> route["Routing: readings,<br/>handbook or both"]
+    route --> search["Hybrid search over<br/>98 FAA passages"]
+    search --> evidence["Evidence check<br/>(optional)"]
+    evidence --> prompt
     checks --> answer["Explanation, sources, notices"]
 ```
 
@@ -50,9 +52,12 @@ flowchart LR
     page["React page<br/>TypeScript, built with Vite"] -- "HTTP, port 8000" --> api["FastAPI backend"]
     api -- "HTTP, port 8081" --> llama["llama.cpp server, Vulkan"]
     llama --> model[("Qwen3-4B Q4_K_M<br/>+ E8 LoRA adapter")]
+    api -. "HTTP, port 8082, optional" .-> embed["llama.cpp server, CPU"]
+    embed --> small[("bge-small-en-v1.5")]
 ```
 
-- **Two programs run:** the inference server keeps the model in memory, and the backend can restart in about a second. The backend never starts or loads a model.
+- **Two programs are needed:** the inference server keeps the model in memory, and the backend can restart in about a second. The backend never starts or loads a model.
+- **A third is optional:** a small embedding server on the CPU improves the handbook search. Without it, the search uses words only.
 - **Node.js is only the frontend's development and build environment.** FastAPI serves the built page, so there is no Node.js server.
 
 ## From question to answer
@@ -66,7 +71,11 @@ sequenceDiagram
     B->>B: stop explicit requests for real flight or emergencies
     B->>B: rebuild state up to this position
     B->>B: calculate changes, turns and rates
-    B->>B: search the handbook
+    B->>B: decide: readings, handbook or both
+    B->>B: search the handbook if needed
+    opt evidence check switched on
+        B->>B: do the passages contain the answer?
+    end
     B->>L: prompt, adapter strength 0 or 1
     L-->>B: answer
     B->>B: check citations and numbers
@@ -81,7 +90,9 @@ sequenceDiagram
 | Calculate | [`simulation/analysis.py`](../backend/app/simulation/analysis.py) | The tested models often fail at arithmetic; code does not |
 | Detect events | [`simulation/events.py`](../backend/app/simulation/events.py) | Shown to the trainee, never to the model |
 | Describe readings | [`context/telemetry.py`](../backend/app/context/telemetry.py) | One text format for application, evaluation and telemetry training examples |
-| Search | [`rag/bm25.py`](../backend/app/rag/bm25.py) | Knows nothing about the simulation |
+| Route | [`services/routing.py`](../backend/app/services/routing.py) | A question about readings needs no handbook passage |
+| Search | [`rag/search.py`](../backend/app/rag/search.py) | Knows nothing about the simulation, and reports which method it used |
+| Check the evidence | [`services/evidence.py`](../backend/app/services/evidence.py) | Optional. Finding a passage on the right subject does not mean that it contains the answer |
 | Combine and ask | [`services/copilot.py`](../backend/app/services/copilot.py) | The only place that decides what the model may see |
 | Check | [`services/validation.py`](../backend/app/services/validation.py) | Works for any model |
 
@@ -104,9 +115,23 @@ Seven [development scenarios](../data/scenarios/development/) replay six variabl
 
 ## Retrieval
 
-The corpus is Chapter 8, *Flight Instruments*, of the FAA Pilot's Handbook (FAA-H-8083-25C). Its text was extracted once with PyMuPDF, by column and without figures, and is included as [`phak_ch8.json`](../data/indexes/phak_ch8.json). It is split by section into 98 passages of at most about 250 words, each with its heading path and printed page.
+The corpus is Chapter 8, *Flight Instruments*, of the FAA Pilot's Handbook (FAA-H-8083-25C). Its text was extracted with PyMuPDF, by column and without figures, and is included as [`phak_ch8.json`](../data/indexes/phak_ch8.json). [A script](RETRIEVAL.md#repeat-it) repeats the extraction and gives the same file. It is split by section into 98 passages of at most about 250 words, each with its heading path and printed page.
 
-BM25 is written in plain Python. At most three passages are used, and none if they share too little with the question. On 14 development questions, a relevant passage was in the top three for 11 of 12, with a mean reciprocal rank of 0.83, and both unrelated questions returned nothing. The same AI assistant wrote the search and the questions, so this shows that search works, not how good it is.
+**Routing.** Fixed English cues decide what a question needs:
+
+| Kind of question | What happens |
+| --- | --- |
+| About the readings only | No handbook search. The answer uses the readings |
+| About theory | Handbook search |
+| Both | Handbook search. If the handbook part has no evidence, the readings part is still answered |
+| Outside the chapter | Recognised when the search finds nothing |
+| Real-time flight guidance | Stopped earlier by the [scope safeguard](#scope-safeguard), which does not depend on routing |
+
+**Search.** A word search (BM25 with other names for the same thing) and a comparison of sentence embeddings are combined by rank. At most three passages are used, and none if they fit too badly. Everything runs locally and without extra Python packages.
+
+**Fallback.** If the embedding server, its model or matching vectors are missing, the earlier BM25 search is used. The log and "Sources and evidence" under each answer name the method and the reason. Vectors are only used if they were made from the same model file and the same passages.
+
+**Evidence check.** Optional, and off by default: rules or the base model judge whether the passages contain the answer. If not, AeroTutor says so instead of asking a model to answer. Measurements are in [Retrieval](RETRIEVAL.md) and [Evidence checks](EVIDENCE.md).
 
 If a prompt does not fit the 4,096-token context, whole passages are left out, least relevant first, and the response reports it. Readings are never dropped or cut.
 
@@ -263,12 +288,24 @@ The other models were only compared during development and are not part of this 
 | --- | --- | --- |
 | Replay instead of a simulator | Every run is repeatable | No live interaction with a flight model |
 | Code calculates, the model explains | All tested models failed simple subtractions or turns | Only prepared calculations are available |
-| BM25 without embeddings | One short chapter; easy to inspect, no extra model | Different words for the same idea are missed |
+| Word search and embeddings combined, without a vector database | Finds different words for the same idea; 98 passages need no index | A third, optional program |
 | Separate inference server | Fast backend restarts, one copy of the model | Two programs to start |
 | Local open-weight model | No API costs or data sent out | Limited quality and speed |
 | Plain Transformers trainer | Few dependencies, and the masked loss is easy to test | More own code |
 
 ## Limitations
+
+**Answers can contain wrong or dangerous flying advice.** In a check against the FAA *Airplane Flying Handbook*, the default model E3 gave a wrong spin recovery with an invented method name, and for a spiral dive it told the pilot to pull back first. Its answer about stalls was broadly right. E8 was also wrong about the spin. Chapter 8 contains none of these procedures, so the models answered from memory. Given the correct FAA passage, the base model answered all four test questions correctly. **Never use AeroTutor to learn or perform a flight procedure.**
+
+Five things decide whether an answer can be trusted. They fail separately:
+
+| | Question | In AeroTutor |
+| --- | --- | --- |
+| Corpus coverage | Is the answer in the handbook text at all? | Only Chapter 8, *Flight Instruments*. Recoveries, emergencies, performance and weather are not covered |
+| Retrieval quality | Is the right passage found? | Mostly, if it exists ([measured](RETRIEVAL.md)). Better search cannot add missing content |
+| Evidence sufficiency | Do the passages found contain the answer? | Not checked by default. The [optional check](EVIDENCE.md) makes mistakes in both directions |
+| Model hallucination | Does the model stay with the evidence? | Not guaranteed, even with the right passage. The answer checks find only invented labels and numbers |
+| Operational safeguard | Is this a request to fly an aircraft now? | Stopped by phrases, before everything else. A theory question such as "How do pilots recover from a spin?" is allowed, so the safeguard does not prevent the wrong answers above |
 
 - Whether the explanations help trainees learn, or do more than a dashboard or a rule-based tutor would, was not tested.
 - One question at a time: the model does not see earlier ones. No streaming or login. Chats stay in one browser.

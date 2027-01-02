@@ -55,8 +55,13 @@ def tokenise(text: str) -> list[str]:
 
 @dataclass(frozen=True)
 class SearchResult:
+    """The hybrid search also says how strong the evidence is: the share of the question's words
+    that the passage covers, and the similarity of their meanings. Neither is a probability."""
+
     passage: Passage
     score: float
+    coverage: float | None = None
+    cosine: float | None = None
 
 
 class BM25Retriever:

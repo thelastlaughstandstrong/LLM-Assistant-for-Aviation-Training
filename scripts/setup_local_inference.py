@@ -4,6 +4,7 @@ Run from the repository root:
     python -m scripts.setup_local_inference
     python -m scripts.setup_local_inference --models qwen3-4b-q4
     python -m scripts.setup_local_inference --e8-only
+    python -m scripts.setup_local_inference --embedding-only
 
 Files that are already present and valid are not downloaded again.
 """
@@ -20,6 +21,7 @@ import zipfile
 from pathlib import Path
 from typing import IO
 
+from backend.app.rag.embeddings import MODEL as EMBEDDING_MODEL
 from backend.app.services.models import CHOICES
 from experiments.local_inference.common import (
     adapters_dir, executable, load_config, models_dir, runtime_dir,
@@ -119,7 +121,13 @@ def main() -> None:
                         default=list(config["models"]), help="models to set up (default: all)")
     parser.add_argument("--e8-only", action="store_true",
                         help="download only the E8 adapter (66 MB), which E3 does not need")
+    parser.add_argument("--embedding-only", action="store_true",
+                        help="download only the model (37 MB) that searches the handbook by meaning")
     arguments = parser.parse_args()
+    if arguments.embedding_only:
+        fetch(EMBEDDING_MODEL["url"], models_dir() / EMBEDDING_MODEL["file"],
+              EMBEDDING_MODEL["sha256"])
+        return
     if arguments.e8_only:
         fetch_e8(config)
         return

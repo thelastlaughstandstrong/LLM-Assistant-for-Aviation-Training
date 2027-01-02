@@ -33,8 +33,9 @@ _EVIDENCE = (
 _LENGTH = "Answer in at most 120 words of plain text."
 
 
-def system_prompt(has_readings: bool, passage_count: int) -> str:
-    """The same for every configuration, except for what it says is supplied."""
+def system_prompt(has_readings: bool, passage_count: int, missing: Sequence[str] = ()) -> str:
+    """The same for every configuration, except for what it says is supplied. `missing` is only
+    used after a check of the evidence, which is off in every earlier evaluation."""
     readings = (
         "Readings from the replay are supplied." if has_readings else
         "No readings are supplied. If the question needs them, say so and do not invent any."
@@ -47,13 +48,17 @@ def system_prompt(has_readings: bool, passage_count: int) -> str:
         )
     else:
         citation = "No reference passages are supplied, so do not cite any source or add labels."
+    if missing:
+        quoted = "; ".join(f'"{text}"' for text in missing)
+        citation += (f" The handbook chapter does not answer this part of the question: {quoted}. "
+                     "Say so, and do not answer that part from your own knowledge.")
     return f"{_ROLE}{_EVIDENCE} {readings} {citation} {_LENGTH}"
 
 
 def build_copilot_messages(
-    question: str, readings: str | None, passages: Sequence[str]
+    question: str, readings: str | None, passages: Sequence[str], missing: Sequence[str] = ()
 ) -> list[Message]:
     return [
-        Message("system", system_prompt(readings is not None, len(passages))),
+        Message("system", system_prompt(readings is not None, len(passages), missing)),
         Message("user", user_message(question, readings, passages)),
     ]

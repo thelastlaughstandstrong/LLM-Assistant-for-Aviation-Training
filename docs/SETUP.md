@@ -10,13 +10,13 @@
 
 ## Setup.bat and Start.bat
 
-**`Setup.bat`** checks Python and Node.js, then runs the commands under [Install](#install). Run it again after an update or an error: valid downloads and installed packages are kept, and only the web page is always rebuilt. If the E8 download fails, setup warns and continues, and AeroTutor works with E3 alone.
+**`Setup.bat`** checks Python and Node.js, then runs the commands under [Install](#install). Run it again after an update or an error: valid downloads and installed packages are kept, and only the web page is always rebuilt. If the download of E8 or of the search model fails, setup warns and continues: AeroTutor then works with E3 alone, or searches the handbook by words only.
 
-**`Start.bat`** starts the inference server and the backend, waits until both are ready and opens the browser. After setup, no internet is needed. It uses the [settings](#settings) below.
+**`Start.bat`** starts the inference server, the handbook search and the backend, waits until they are ready and opens the browser. After setup, no internet is needed. It uses the [settings](#settings) below.
 
 - **To stop:** close the window, or press Ctrl+C and then Y.
 - **If a program already runs,** it is used, not started again. If another program has the port, nothing starts and the message says how to find it.
-- **Logs** are in `logs/`: `start-inference.log` and `start-backend.log`.
+- **Logs** are in `logs/`: `start-inference.log`, `start-embedding.log` and `start-backend.log`.
 
 **What was tested:** both files were tested on one Windows 11 laptop that already had Python, Node.js and the finished model file. Setup installed everything else from scratch. Two cases have not been tested with these files: the full 4.3 GB model download with its conversion, and installation on a PC that never had AeroTutor.
 
@@ -34,6 +34,7 @@ python -m venv .venv
 python -m pip install -r requirements-dev.txt
 python -m scripts.setup_local_inference --models qwen3-4b-q4   # 4.3 GB, then a local conversion to Q4_K_M
 python -m scripts.setup_local_inference --e8-only              # E8 adapter, 66 MB
+python -m scripts.setup_local_inference --embedding-only       # handbook search by meaning, 37 MB
 npm --prefix frontend ci
 npm --prefix frontend run build
 ```
@@ -68,7 +69,10 @@ The adapter's recorded SHA-256 is `293a3660504c56b674ca5b4aef5af97a579cf3ededeb0
 ```powershell
 python -m scripts.run_inference_server     # terminal 1, wait for "Ready"
 python -m backend.app                      # terminal 2
+python -m scripts.run_embedding_server     # terminal 3, optional
 ```
+
+The embedding server runs on the CPU and needs about 60 MB of memory. On its first start, it makes the vectors of the 98 passages in about 5 seconds. Without it, the backend searches the handbook by words only, says so under "Sources and evidence" of each answer and in its log, and tries again after 15 seconds.
 
 Open http://127.0.0.1:8000. API documentation is at http://127.0.0.1:8000/docs. Stop each program with Ctrl+C.
 
@@ -95,6 +99,9 @@ Copy [`.env.example`](../.env.example) to `.env`, or set variables in the shell.
 | `AEROTUTOR_CONTEXT_SIZE`, `AEROTUTOR_MAX_OUTPUT_TOKENS` | 4096, 256 |
 | `AEROTUTOR_TIMEOUT_SECONDS` | 120 |
 | `AEROTUTOR_RETRIEVAL_ENABLED`, `AEROTUTOR_TELEMETRY_CONTEXT`, `AEROTUTOR_PASSAGE_LIMIT` | `true`, `history`, 3 |
+| `AEROTUTOR_RETRIEVAL_METHOD` | `hybrid`, or `bm25` for words only |
+| `AEROTUTOR_EMBEDDING_URL` | `http://127.0.0.1:8082` |
+| `AEROTUTOR_EVIDENCE_CHECK` | `off`, `rules` or `model`: see [Evidence checks](EVIDENCE.md) |
 | `AEROTUTOR_BACKEND_HOST`, `AEROTUTOR_BACKEND_PORT` | `127.0.0.1`, 8000 |
 
 ## Test
@@ -119,7 +126,8 @@ No model or GPU is needed.
 | Windows warns about the `.bat` files | They come from the internet and are not signed. Read them first, or use the manual commands |
 | "The web page has not been built" | Run `npm --prefix frontend ci` and `npm --prefix frontend run build` |
 | "Handbook search is off" in the log | Restore [`phak_ch8.json`](../data/indexes/phak_ch8.json) from the repository and restart the backend |
+| "words only" under "Sources and evidence" | The reason is beside it. Usually `python -m scripts.setup_local_inference --embedding-only` and a restart help |
 | Activation script is blocked | `Set-ExecutionPolicy -Scope Process RemoteSigned` |
-| Port 8000 or 8081 is in use | Close the other program, or change the port in the settings. `Get-Process -Id (Get-NetTCPConnection -LocalPort 8000 -State Listen).OwningProcess` finds it |
+| Port 8000, 8081 or 8082 is in use | Close the other program, or change the port in the settings. `Get-Process -Id (Get-NetTCPConnection -LocalPort 8000 -State Listen).OwningProcess` finds it |
 
 **GPU stalls with an adapter.** The integrated GPU hung in 5 of about 85 requests with an untrained test adapter, and in 1 of 44 with the E8 pilot adapter. The two main adapters had none in the development, validation and held-out runs. The cause is unknown. If it happens, use `--base-only` or `--backend cpu`.

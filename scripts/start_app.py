@@ -1,11 +1,13 @@
-"""Start AeroTutor in one window: inference server, backend and browser. Used by Start.bat.
+"""Start AeroTutor in one window: inference server, handbook search, backend and browser.
+Used by Start.bat.
 
     python -m scripts.start_app
     python -m scripts.start_app --backend cpu --base-only
 
-Both programs are the ones that can also be started by hand (scripts.run_inference_server and
-backend.app), with the same AEROTUTOR_ settings. A program that already runs is used, not
+The programs are the ones that can also be started by hand (scripts.run_inference_server,
+scripts.run_embedding_server and backend.app), with the same AEROTUTOR_ settings. A program that already runs is used, not
 started again, and it is left running at the end. Ctrl+C stops what was started here.
+AeroTutor also works without the embedding server: the handbook is then searched by words only.
 """
 
 from __future__ import annotations
@@ -27,9 +29,13 @@ from backend.app.config import ROOT, Settings, load_settings
 from backend.app.llm.client import LlamaCppClient, LLMError, ModelNotAvailableError
 from backend.app.llm.server import LOCAL_ADDRESS, port_in_use
 from backend.app.main import FRONTEND_DIR
+from backend.app.rag.embeddings import MODEL as EMBEDDING_MODEL
+from backend.app.rag.embeddings import Embedder, EmbeddingError
 from experiments.local_inference.common import LOG_DIR, executable, load_config, models_dir
 
 START_TIMEOUT = 180.0
+EMBEDDING_TIMEOUT = 30.0
+WORDS_ONLY = "The handbook will be searched by words only."
 
 
 class StartError(RuntimeError):
@@ -132,7 +138,7 @@ def single_start(lock: IO[bytes]) -> bool:
 
 
 def start_inference(settings: Settings, options: list[str], programs: list[Program]) -> None:
-    print("[1/2] Loading the model. This can take a minute ...", flush=True)
+    print("[1/3] Loading the model. This can take a minute ...", flush=True)
     program = Program("inference server", LOG_DIR / "start-inference.log",
                       "scripts.run_inference_server", *options,
                       hint="\nIf the graphics card or its driver is the problem, try: "
@@ -146,8 +152,43 @@ def start_inference(settings: Settings, options: list[str], programs: list[Progr
     print(f"      Ready on port {settings.inference_port}. Models: {e8}", flush=True)
 
 
+def start_embedding(settings: Settings, programs: list[Program]) -> Program | None:
+    """Optional: every problem is only a message."""
+    if settings.retrieval_method != "hybrid":
+        print("[2/3] Handbook search by meaning is switched off in the settings.", flush=True)
+        return None
+    port = settings.embedding_port
+    if port_in_use(port):
+        try:
+            Embedder(port).check()
+            print(f"[2/3] An embedding server already runs on port {port}. Using it.", flush=True)
+        except EmbeddingError:
+            print(f"[2/3] Port {port} is used by another program. {WORDS_ONLY} To change the port, "
+                  "set AEROTUTOR_EMBEDDING_URL in .env.", flush=True)
+        return None
+    if not ((models_dir() / EMBEDDING_MODEL["file"]).is_file()
+            and executable(load_config(), "cpu").is_file()):
+        print(f"[2/3] The model for the handbook search is not installed. {WORDS_ONLY} "
+              "Setup.bat installs it.", flush=True)
+        return None
+    print("[2/3] Starting the handbook search ...", flush=True)
+    program = Program("embedding server", LOG_DIR / "start-embedding.log",
+                      "scripts.run_embedding_server")
+    programs.append(program)  # first, so that Ctrl+C also stops it while it starts
+    deadline = time.monotonic() + EMBEDDING_TIMEOUT
+    while "Ready" not in program.output():
+        if program.process.poll() is not None or time.monotonic() > deadline:
+            program.stop(0)
+            programs.remove(program)
+            print(f"      It did not start. {WORDS_ONLY} See {program.log_file}.", flush=True)
+            return None
+        time.sleep(0.2)
+    print(f"      Ready on port {port}.", flush=True)
+    return program
+
+
 def start_backend(settings: Settings, programs: list[Program]) -> None:
-    print("[2/2] Starting the backend ...", flush=True)
+    print("[3/3] Starting the backend ...", flush=True)
     program = Program("backend", LOG_DIR / "start-backend.log", "backend.app")
     programs.append(program)
     deadline = time.monotonic() + START_TIMEOUT
@@ -184,11 +225,12 @@ def run(settings: Settings, backend: str, options: list[str], browser: bool) -> 
         grace = 0.0
         try:
             if has_inference:
-                print(f"[1/2] An inference server already runs on port {settings.inference_port}. Using it.")
+                print(f"[1/3] An inference server already runs on port {settings.inference_port}. Using it.")
             else:
                 start_inference(settings, options, programs)
+            embedding = start_embedding(settings, programs)
             if has_backend:
-                print(f"[2/2] The backend already runs on port {settings.backend_port}. Using it.")
+                print(f"[3/3] The backend already runs on port {settings.backend_port}. Using it.")
             else:
                 start_backend(settings, programs)
             print(f"\nAeroTutor is ready: {url}", flush=True)
@@ -200,6 +242,9 @@ def run(settings: Settings, backend: str, options: list[str], browser: bool) -> 
             print("For education and simulation only. Not for real flight.\n\n"
                   "Keep this window open. To stop AeroTutor, close it, or press Ctrl+C and then Y.", flush=True)
             while True:
+                if embedding in programs and embedding.process.poll() is not None:
+                    programs.remove(embedding)
+                    print(f"The embedding server stopped. {WORDS_ONLY}", flush=True)
                 for program in programs:
                     program.check()
                 time.sleep(0.5)

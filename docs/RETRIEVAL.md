@@ -1,14 +1,14 @@
 # Retrieval experiment
 
-Which search finds the right handbook passage, and can it tell when there is none? This compares the application's search with three others. **The application still uses R0.** Nothing here changes it or the [model evaluation](EVALUATION.md).
+Which search finds the right handbook passage, and can it tell when there is none? This compares the application's search with three others. **Since this experiment, the application uses R3**, and R0 when the embedding server is not available. The [model evaluation](EVALUATION.md) used R0 and is unchanged. "The application" below means the earlier search, R0.
 
-**Result:** combining word search with sentence embeddings (R3) ranks best, but on unseen questions the gain is small: mean reciprocal rank 0.94 instead of 0.87, and Recall@3 0.96 instead of 0.92, where the difference in Recall@3 could be chance. **No usable similarity limit recognises a question that the chapter does not answer.** That needs a separate check.
+**Result:** combining word search with sentence embeddings (R3) ranks best, but on unseen questions the gain is small: mean reciprocal rank 0.94 instead of 0.87, and Recall@3 0.96 instead of 0.92, where the difference in Recall@3 could be chance. **No usable similarity limit recognises a question that the chapter does not answer.** That needs a [separate check](EVIDENCE.md).
 
 ## The existing search
 
 | Part | How it works | Weakness found |
 | --- | --- | --- |
-| Extraction | Text of Chapter 8, extracted once with PyMuPDF, without figures | The extraction script is not in the repository, so the passage file cannot be rebuilt from it |
+| Extraction | Text of Chapter 8, extracted with PyMuPDF, without figures | None found. The [script](../scripts/build_handbook_index.py) was added later and gives the same file, byte for byte |
 | Passages | 98, split by section, 27 to 251 words | Some lists are cut in two, such as the three types of airspeed or what does not change the critical angle of attack |
 | Words | Lower case, word endings removed, 143 common words ignored, 6 abbreviations written out | Does not know QNH, V<sub>NE</sub>, "directional gyro" or everyday words. "How long does the VSI take to settle?" fails |
 | Score | BM25 (k1 1.5, b 0.75); section titles count like text | Long sections about one instrument crowd out the passage with the answer |
@@ -109,13 +109,20 @@ Measured on one laptop with an Intel Core Ultra 7 258V. An answer takes several 
 - Qwen saw the passage when it wrote a held-out question and often reused its words, even when told not to. This favours word search and makes the questions easier than those of real trainees.
 - 50 and 25 questions are few. One question moves Recall@3 by up to 0.02, and one category by 0.1 or more.
 - Good retrieval does not prove a good answer. That is the next evaluation.
-- The held-out set has now been used. Another decision based on it, such as the check for missing evidence, needs new questions.
+- The held-out set has now been used. Another decision based on it, such as the check for missing evidence, needs new questions, which the [evidence experiment](EVIDENCE.md) has.
 
 ## Repeat it
 
-Put the [embedding model](https://huggingface.co/CompendiumLabs/bge-small-en-v1.5-gguf/resolve/d32f8c040ea3b516330eeb75b72bcc2d3a780ab7/bge-small-en-v1.5-q8_0.gguf) into `models/` after running `Setup.bat`. Its hash is checked.
+`Setup.bat` installs the embedding model. Its hash is checked.
 
 ```
 python -m experiments.retrieval.evaluate              # development questions
 python -m experiments.retrieval.evaluate --heldout    # final comparison
+```
+
+**The passage file** can be extracted again from the FAA's PDF, which is downloaded and checked by its hash. The script only compares, and never changes the included file:
+
+```
+pip install -r requirements-data.txt       # PyMuPDF 2.3, better in a separate environment
+python -m scripts.build_handbook_index
 ```

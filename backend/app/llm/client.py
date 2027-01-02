@@ -105,8 +105,10 @@ class LLMClient(Protocol):
         """Return the model that is ready to answer, or raise an LLMError."""
 
     def generate(
-        self, messages: list[Message], settings: GenerationSettings
-    ) -> GenerationResult: ...
+        self, messages: list[Message], settings: GenerationSettings,
+        schema: dict[str, Any] | None = None, timeout: float | None = None,
+    ) -> GenerationResult:
+        """With a JSON schema, the text can only be JSON of that form."""
 
     def loaded_adapters(self) -> list[str]:
         """Names of the adapters that requests can use."""
@@ -282,8 +284,10 @@ class LlamaCppClient:
         return prompt_tokens
 
     def generate(
-        self, messages: list[Message], settings: GenerationSettings
+        self, messages: list[Message], settings: GenerationSettings,
+        schema: dict[str, Any] | None = None, timeout: float | None = None,
     ) -> GenerationResult:
+        timeout = timeout or self.timeout
         self.check_fits(messages, settings.max_tokens)
         body = {
             **asdict(settings),
@@ -293,6 +297,8 @@ class LlamaCppClient:
             "stream_options": {"include_usage": True},
             **self._adapter_strengths(),
         }
+        if schema is not None:
+            body["json_schema"] = schema
 
         text: list[str] = []
         reasoning: list[str] = []
@@ -302,10 +308,10 @@ class LlamaCppClient:
         first_token_at: float | None = None
 
         started = time.perf_counter()
-        with self._response("POST", "/v1/chat/completions", body, self.timeout) as response:
+        with self._response("POST", "/v1/chat/completions", body, timeout) as response:
             for raw_line in response:
                 # The socket timeout restarts with every line, so also limit the total.
-                if time.perf_counter() - started > self.timeout:
+                if time.perf_counter() - started > timeout:
                     raise TimeoutError
                 line = raw_line.decode("utf-8").strip()
                 if not line.startswith("data:"):

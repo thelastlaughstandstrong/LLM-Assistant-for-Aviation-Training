@@ -1,0 +1,365 @@
+[
+ {
+  "id": "V01",
+  "category": "combined",
+  "route": "combined",
+  "question": "I levelled off at 4000 ft, but my vertical speed still shows a climb of 250 ft/min. Am I still climbing? Explain using my readings and the relevant passage.",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-1",
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V02",
+  "category": "combined",
+  "route": "combined",
+  "question": "The vertical speed still shows a climb. Am I still climbing, and why might it show that?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-1",
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V03",
+  "category": "combined",
+  "route": "combined",
+  "question": "What are the two kinds of information that a vertical speed indicator gives, and what does mine show now?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V04",
+  "category": "combined",
+  "route": "combined",
+  "question": "How has my pitch changed over the last 30 seconds, and how does the attitude indicator measure it?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-attitude-indicator-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V05",
+  "category": "combined",
+  "route": "combined",
+  "question": "What is my heading, and why must the heading indicator be reset to the compass?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-heading-indicator-2",
+    "gyroscopic-flight-instruments-remote-indicating-compass-3"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V06",
+  "category": "combined",
+  "route": "combined",
+  "question": "What is my altitude right now, and which type of altitude is that?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-types-of-altitude-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V07",
+  "category": "combined",
+  "route": "combined",
+  "question": "Why is the aircraft gaining altitude while its vertical speed is decreasing?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-1",
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V08",
+  "category": "combined",
+  "route": "combined",
+  "question": "How fast am I flying, and what is the cruise speed of a Cirrus?",
+  "needs": [],
+  "unsupported": [
+   "cruise speed of a Cirrus"
+  ],
+  "support": "none",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V09",
+  "category": "combined",
+  "route": "combined",
+  "question": "Am I turning, and how do airliners load their flight plan?",
+  "needs": [],
+  "unsupported": [
+   "loading a flight plan"
+  ],
+  "support": "none",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V10",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "Is the aircraft climbing, descending or level right now? Which reading tells you?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V11",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "Which way is the aircraft turning, and through how many degrees has it turned from observation 1 to observation 4?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V12",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "Is my heading steady?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V13",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "What is my groundspeed right now?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V14",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "Have I levelled off, and how can I tell?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V15",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "At what rate is my height changing at the moment?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V16",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "Can I rely on the heading reading at this moment?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V17",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "Why did the pilot level off here?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V18",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "Which readings should I treat with care, and why?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V19",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "What do the altitude and vertical speed tell me together?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V20",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "What has changed recently, and what does it mean?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V21",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "Do the altitude and vertical speed readings agree, and what can I conclude from them?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V22",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "What does the vertical speed reading tell me about this climb?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V23",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "Explain what changed in this replay.",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V24",
+  "category": "partial",
+  "route": "handbook",
+  "question": "How does the VSI work, and which company makes the most reliable one?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-1"
+   ]
+  ],
+  "unsupported": [
+   "most reliable company"
+  ],
+  "support": "partial",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V25",
+  "category": "partial",
+  "route": "handbook",
+  "question": "What does the green arc mean, and what are its limits on a Piper Archer?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-airspeed-indicator-markings-1",
+    "pitot-static-flight-instruments-airspeed-indicator-asi-airspeed-indicator-markings-2"
+   ]
+  ],
+  "unsupported": [
+   "limits on a Piper Archer"
+  ],
+  "support": "partial",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V26",
+  "category": "partial",
+  "route": "handbook",
+  "question": "What is precession, and how was it discovered?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-gyroscopic-principles-precession-1"
+   ]
+  ],
+  "unsupported": [
+   "how precession was discovered"
+  ],
+  "support": "partial",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V27",
+  "category": "partial",
+  "route": "handbook",
+  "question": "What is true airspeed, and which airspeed does ATC see on its radar?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-3"
+   ]
+  ],
+  "unsupported": [
+   "what ATC sees on radar"
+  ],
+  "support": "partial",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V28",
+  "category": "partial",
+  "route": "handbook",
+  "question": "How do I set the altimeter, and what is the fine for getting it wrong?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-1"
+   ]
+  ],
+  "unsupported": [
+   "fine for a wrong setting"
+  ],
+  "support": "partial",
+  "source": "earlier question or assistant"
+ },
+ {
+  "id": "V29",
+  "category": "partial",
+  "route": "handbook",
+  "question": "Why does the magnetic compass have variation, and how do I update the chart database?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-1"
+   ]
+  ],
+  "unsupported": [
+   "updating the chart database"
+  ],
+  "support": "partial",
+  "source": "earlier question or assistant"
+ }
+]

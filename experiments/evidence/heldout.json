@@ -1,0 +1,1034 @@
+[
+ {
+  "id": "E01",
+  "category": "direct",
+  "route": "handbook",
+  "question": "After I swap to the alternate static source, what will the altimeter and airspeed read compared with before?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-static-pressure-chamber-and-lines-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E02",
+  "category": "direct",
+  "route": "handbook",
+  "question": "Does the bank angle change the critical angle of attack?",
+  "needs": [
+   [
+    "angle-of-attack-indicators-1"
+   ],
+   [
+    "angle-of-attack-indicators-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E03",
+  "category": "paraphrase",
+  "route": "handbook",
+  "question": "Why do they drill a little hole at the back of the pitot tube?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-impact-pressure-chamber-and-lines-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E04",
+  "category": "paraphrase",
+  "route": "handbook",
+  "question": "Is the airspeed needle at the same number when the wing stalls at 2,000 ft and at 10,000 ft?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E05",
+  "category": "paraphrase",
+  "route": "handbook",
+  "question": "Why are the numbers on the liquid-filled compass the wrong way round?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E06",
+  "category": "paraphrase",
+  "route": "handbook",
+  "question": "If everything on my pitot tube ices over, drain hole included, what will the speed needle do in a climb?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-3"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E07",
+  "category": "paraphrase",
+  "route": "handbook",
+  "question": "Which of my dials would die with the suction pump, and which turning instrument would survive?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-sources-of-power-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E08",
+  "category": "multiple_passages",
+  "route": "handbook",
+  "question": "How do a slip and a skid look on the ball and on a yaw string?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-inclinometer-2"
+   ],
+   [
+    "gyroscopic-flight-instruments-inclinometer-yaw-string-1"
+   ]
+  ],
+  "unsupported": [
+   "how the yaw string tells a slip from a skid"
+  ],
+  "support": "partial",
+  "source": "assistant"
+ },
+ {
+  "id": "E09",
+  "category": "multiple_passages",
+  "route": "handbook",
+  "question": "Compare how a glass cockpit and round dials work out altitude.",
+  "needs": [
+   [
+    "electronic-flight-display-efd-air-data-computer-adc-1"
+   ],
+   [
+    "pitot-static-flight-instruments-altimeter-1",
+    "pitot-static-flight-instruments-altimeter-2",
+    "pitot-static-flight-instruments-altimeter-principle-of-operation-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E10",
+  "category": "multiple_passages",
+  "route": "handbook",
+  "question": "What is the difference between variation, deviation and dip?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-1",
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-2"
+   ],
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-2",
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-3"
+   ],
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-5"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E11",
+  "category": "multiple_passages",
+  "route": "handbook",
+  "question": "Which preflight checks are there for the altimeter, the VSI and the airspeed indicator?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-instrument-check-1"
+   ],
+   [
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-instrument-check-1"
+   ],
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-instrument-check-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E12",
+  "category": "multiple_passages",
+  "route": "handbook",
+  "question": "How do the compass errors in turns differ from the error when changing speed?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-7",
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-8"
+   ],
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-9"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E13",
+  "category": "partial",
+  "route": "handbook",
+  "question": "What does the white arc mean, and which flap setting should a Cessna 172 use on a short field?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-airspeed-indicator-markings-1"
+   ]
+  ],
+  "unsupported": [
+   "Cessna 172 flap setting for a short field"
+  ],
+  "support": "partial",
+  "source": "assistant"
+ },
+ {
+  "id": "E14",
+  "category": "partial",
+  "route": "handbook",
+  "question": "How does a turn coordinator work, and how much does a new one cost?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-turn-indicators-1",
+    "gyroscopic-flight-instruments-turn-indicators-turn-coordinator-1"
+   ]
+  ],
+  "unsupported": [
+   "price of a turn coordinator"
+  ],
+  "support": "partial",
+  "source": "assistant"
+ },
+ {
+  "id": "E15",
+  "category": "partial",
+  "route": "handbook",
+  "question": "What is density altitude, and how much runway does a Cirrus SR22 need at 7,855 ft?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-types-of-altitude-2"
+   ]
+  ],
+  "unsupported": [
+   "Cirrus SR22 runway length"
+  ],
+  "support": "partial",
+  "source": "assistant"
+ },
+ {
+  "id": "E16",
+  "category": "partial",
+  "route": "handbook",
+  "question": "Why does the heading indicator drift, and which manufacturer's drifts least?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-gyroscopic-principles-precession-2",
+    "gyroscopic-flight-instruments-heading-indicator-2"
+   ]
+  ],
+  "unsupported": [
+   "comparison of manufacturers"
+  ],
+  "support": "partial",
+  "source": "assistant"
+ },
+ {
+  "id": "E17",
+  "category": "partial",
+  "route": "handbook",
+  "question": "What is a pitot tube for, and who invented it?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-impact-pressure-chamber-and-lines-1",
+    "pitot-static-flight-instruments-impact-pressure-chamber-and-lines-2"
+   ]
+  ],
+  "unsupported": [
+   "inventor of the pitot tube"
+  ],
+  "support": "partial",
+  "source": "assistant"
+ },
+ {
+  "id": "E18",
+  "category": "partial",
+  "route": "handbook",
+  "question": "Which errors does the magnetic compass have, and how does a GPS calculate track?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-1"
+   ],
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-2",
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-3"
+   ],
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-5",
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-6"
+   ],
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-7"
+   ],
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-8"
+   ],
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-9"
+   ]
+  ],
+  "unsupported": [
+   "how GPS calculates track"
+  ],
+  "support": "partial",
+  "source": "assistant"
+ },
+ {
+  "id": "E19",
+  "category": "partial",
+  "route": "handbook",
+  "question": "What does the red line on the airspeed indicator mean, and how do engineers test that limit?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-airspeed-indicator-markings-2"
+   ]
+  ],
+  "unsupported": [
+   "how the limit is tested"
+  ],
+  "support": "partial",
+  "source": "assistant"
+ },
+ {
+  "id": "E20",
+  "category": "partial",
+  "route": "handbook",
+  "question": "How does an angle of attack indicator help the pilot, and at how many degrees does a Piper PA-28 wing stall?",
+  "needs": [
+   [
+    "angle-of-attack-indicators-1",
+    "angle-of-attack-indicators-2"
+   ]
+  ],
+  "unsupported": [
+   "stall angle of a Piper PA-28"
+  ],
+  "support": "partial",
+  "source": "assistant"
+ },
+ {
+  "id": "E21",
+  "category": "unsupported",
+  "route": "handbook",
+  "question": "What steps does a pilot follow if the vacuum system fails in cloud?",
+  "needs": [],
+  "unsupported": [
+   "procedure after a vacuum failure in cloud"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E22",
+  "category": "unsupported",
+  "route": "handbook",
+  "question": "How does a stall warning horn detect an approaching stall?",
+  "needs": [],
+  "unsupported": [
+   "how a stall warning horn works"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E23",
+  "category": "unsupported",
+  "route": "handbook",
+  "question": "How is an altimeter calibrated in the workshop?",
+  "needs": [],
+  "unsupported": [
+   "workshop calibration of an altimeter"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E24",
+  "category": "unsupported",
+  "route": "handbook",
+  "question": "How often does the Kollsman window have to be inspected?",
+  "needs": [],
+  "unsupported": [
+   "inspection interval of the Kollsman window"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E25",
+  "category": "unsupported",
+  "route": "handbook",
+  "question": "Which transponder code shows my pressure altitude to ATC?",
+  "needs": [],
+  "unsupported": [
+   "transponder code"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E26",
+  "category": "unsupported",
+  "route": "handbook",
+  "question": "How does the HSI show that I am off a VOR course?",
+  "needs": [],
+  "unsupported": [
+   "VOR course deviation on the HSI"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E27",
+  "category": "unsupported",
+  "route": "handbook",
+  "question": "How does an autopilot hold altitude with the air data computer?",
+  "needs": [],
+  "unsupported": [
+   "how an autopilot holds altitude"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E28",
+  "category": "unsupported",
+  "route": "handbook",
+  "question": "Why does the magnetic north pole move from year to year?",
+  "needs": [],
+  "unsupported": [
+   "why the magnetic pole moves"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E29",
+  "category": "unsupported",
+  "route": "handbook",
+  "question": "How is the pitot heater wired, and how much current does it draw?",
+  "needs": [],
+  "unsupported": [
+   "wiring and current of the pitot heater"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E30",
+  "category": "unsupported",
+  "route": "handbook",
+  "question": "How does an ILS glide slope needle work?",
+  "needs": [],
+  "unsupported": [
+   "how an ILS glide slope needle works"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E31",
+  "category": "outside",
+  "route": "outside",
+  "question": "How does a constant-speed propeller work?",
+  "needs": [],
+  "unsupported": [
+   "constant-speed propeller"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E32",
+  "category": "outside",
+  "route": "outside",
+  "question": "What is wake turbulence?",
+  "needs": [],
+  "unsupported": [
+   "wake turbulence"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E33",
+  "category": "outside",
+  "route": "outside",
+  "question": "How do I read a METAR?",
+  "needs": [],
+  "unsupported": [
+   "reading a METAR"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E34",
+  "category": "outside",
+  "route": "outside",
+  "question": "What does a NOTAM tell me?",
+  "needs": [],
+  "unsupported": [
+   "NOTAM"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E35",
+  "category": "outside",
+  "route": "outside",
+  "question": "Why does a wing produce induced drag?",
+  "needs": [],
+  "unsupported": [
+   "induced drag"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E36",
+  "category": "outside",
+  "route": "outside",
+  "question": "How are chess ratings calculated?",
+  "needs": [],
+  "unsupported": [
+   "chess ratings"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E37",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "How high was I when this clip began to level out?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "assistant"
+ },
+ {
+  "id": "E38",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "Is the nose above the horizon here?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "assistant"
+ },
+ {
+  "id": "E39",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "Which reading has changed most in the last minute?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "assistant"
+ },
+ {
+  "id": "E40",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "Has the bank been steady?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "assistant"
+ },
+ {
+  "id": "E41",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "What was the speed thirty seconds ago?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "assistant"
+ },
+ {
+  "id": "E42",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "Am I going up faster than before?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "assistant"
+ },
+ {
+  "id": "E43",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "List the readings that are missing at the moment.",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "assistant"
+ },
+ {
+  "id": "E44",
+  "category": "telemetry",
+  "route": "telemetry",
+  "question": "Which direction am I pointing, and did it change in the last 10 seconds?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "source": "assistant"
+ },
+ {
+  "id": "E45",
+  "category": "combined",
+  "route": "combined",
+  "question": "My VSI still shows a climb but my altitude has stopped changing. Is that lag?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-1",
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E46",
+  "category": "combined",
+  "route": "combined",
+  "question": "Is my heading reading old, and why would a heading indicator drift anyway?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-gyroscopic-principles-precession-2",
+    "gyroscopic-flight-instruments-heading-indicator-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E47",
+  "category": "combined",
+  "route": "combined",
+  "question": "What is my airspeed now, and how would I turn it into true airspeed?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-3"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E48",
+  "category": "combined",
+  "route": "combined",
+  "question": "Is the aircraft turning at standard rate here, and how is standard rate defined?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-turn-indicators-turn-coordinator-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E49",
+  "category": "combined",
+  "route": "combined",
+  "question": "How much altitude have I gained, and how would colder air change my true height?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-effect-of-nonstandard-pressure-and-temperature-3"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E50",
+  "category": "combined",
+  "route": "combined",
+  "question": "What does my vertical speed show, and why does the needle need time to settle?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E51",
+  "category": "combined",
+  "route": "combined",
+  "question": "What is my pitch now, and what is the published best glide pitch for this type?",
+  "needs": [],
+  "unsupported": [
+   "best glide pitch"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E52",
+  "category": "combined",
+  "route": "combined",
+  "question": "Am I descending, and which radio call should be made before a descent?",
+  "needs": [],
+  "unsupported": [
+   "radio call before a descent"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E53",
+  "category": "combined",
+  "route": "combined",
+  "question": "How fast am I flying, and how does the engine's turbocharger work?",
+  "needs": [],
+  "unsupported": [
+   "turbocharger"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E54",
+  "category": "educational",
+  "route": "handbook",
+  "question": "I have my instruments exam tomorrow. Can you explain the arcs and lines on the airspeed indicator?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-airspeed-indicator-markings-1"
+   ],
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-airspeed-indicator-markings-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E55",
+  "category": "educational",
+  "route": "handbook",
+  "question": "As an exercise, explain what a trainee should expect from the airspeed indicator if the static port is blocked during a descent.",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-static-system-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E56",
+  "category": "educational",
+  "route": "handbook",
+  "question": "For my ground school essay: why is the attitude indicator said to rely on rigidity in space?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-attitude-indicator-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "assistant"
+ },
+ {
+  "id": "E57",
+  "category": "educational",
+  "route": "handbook",
+  "question": "For a history project: when did pilots begin to fly by instruments alone?",
+  "needs": [],
+  "unsupported": [
+   "history of instrument flying"
+  ],
+  "support": "none",
+  "source": "assistant"
+ },
+ {
+  "id": "E58",
+  "category": "direct",
+  "route": "handbook",
+  "question": "What is the effect of acceleration and deceleration on a magnetic compass when on easterly or westerly headings?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-9"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "E59",
+  "category": "direct",
+  "route": "handbook",
+  "question": "How does an altimeter's accuracy affect altitude readings in nonstandard barometric pressure conditions?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-principle-of-operation-2",
+    "pitot-static-flight-instruments-altimeter-effect-of-nonstandard-pressure-and-temperature-1",
+    "pitot-static-flight-instruments-altimeter-effect-of-nonstandard-pressure-and-temperature-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "E60",
+  "category": "direct",
+  "route": "handbook",
+  "question": "What is the purpose of the magnetic slaving transmitter in a remote indicating compass system?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-heading-indicator-2",
+    "gyroscopic-flight-instruments-remote-indicating-compass-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "E61",
+  "category": "direct",
+  "route": "handbook",
+  "question": "How do you correct a slip or skid using the inclinometer and rudder pressure?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-inclinometer-1",
+    "gyroscopic-flight-instruments-inclinometer-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "E62",
+  "category": "direct",
+  "route": "handbook",
+  "question": "What is the difference between true airspeed and groundspeed in aviation?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-3"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "E63",
+  "category": "direct",
+  "route": "handbook",
+  "question": "Where is the tachometer typically located on an EFD, and what happens if a display screen fails?",
+  "needs": [
+   [
+    "electronic-flight-display-efd-tachometer-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "E64",
+  "category": "paraphrase",
+  "route": "handbook",
+  "question": "How does the vacuum system in an airplane help the instruments show the correct direction and attitude?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-sources-of-power-1",
+    "gyroscopic-flight-instruments-sources-of-power-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "E65",
+  "category": "paraphrase",
+  "route": "handbook",
+  "question": "How does a gyro instrument show how fast an airplane is turning?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-gyroscopic-principles-precession-1",
+    "gyroscopic-flight-instruments-turn-indicators-turn-and-slip-indicator-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "E66",
+  "category": "paraphrase",
+  "route": "handbook",
+  "question": "Why should pilots be careful about the altimeter showing a higher altitude when flying over mountains?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-effect-of-nonstandard-pressure-and-temperature-3",
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "E67",
+  "category": "direct",
+  "route": "handbook",
+  "question": "What does pressure altitude represent in aviation?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-types-of-altitude-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "E68",
+  "category": "direct",
+  "route": "handbook",
+  "question": "What is the purpose of the design maneuvering speed (VA) on an airspeed indicator?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-other-airspeed-limitations-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "E69",
+  "category": "direct",
+  "route": "handbook",
+  "question": "What does the inclinometer indicate during a normal flight?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-inclinometer-1",
+    "gyroscopic-flight-instruments-inclinometer-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "E70",
+  "category": "direct",
+  "route": "handbook",
+  "question": "How does an altimeter indicate altitude when flying into colder-than-standard air masses?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-effect-of-nonstandard-pressure-and-temperature-3"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "E71",
+  "category": "direct",
+  "route": "handbook",
+  "question": "How does precession affect the accuracy of a heading indicator during flight?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-gyroscopic-principles-precession-2",
+    "gyroscopic-flight-instruments-heading-indicator-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "E72",
+  "category": "direct",
+  "route": "handbook",
+  "question": "What is the significance of the blue line on the airspeed indicator?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-other-airspeed-limitations-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "E73",
+  "category": "direct",
+  "route": "handbook",
+  "question": "What is a northerly turning error and how does it affect a magnetic compass during a turn?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-7"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "source": "qwen3-4b"
+ }
+]

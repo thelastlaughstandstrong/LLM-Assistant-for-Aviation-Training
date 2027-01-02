@@ -101,6 +101,17 @@ export interface InferenceInfo {
   total_time_s: number;
 }
 
+export interface DiagnosticsView {
+  route: "telemetry" | "handbook" | "combined" | "outside" | null;
+  search_method: "hybrid" | "bm25" | "none";
+  search_problem: string | null;
+  evidence: "supported" | "partial" | "conflicting" | "related_only" | "missing" | null;
+  evidence_method: "search" | "rules" | "model" | null;
+  evidence_problem: string | null;
+  evidence_time_s: number;
+}
+
+// Answers that an earlier version saved have no diagnostics.
 export interface AskResponse {
   answer: string;
   model: string;
@@ -114,6 +125,7 @@ export interface AskResponse {
   notices: NoticeView[];
   reading_notes: string[];
   retrieval_time_s: number;
+  diagnostics: DiagnosticsView;
   inference: InferenceInfo;
 }
 

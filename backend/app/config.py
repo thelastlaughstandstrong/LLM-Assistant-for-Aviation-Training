@@ -8,6 +8,7 @@ of these values.
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Literal
 from urllib.parse import urlsplit
 
 from pydantic import Field, ValidationError, field_validator, model_validator
@@ -15,8 +16,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from backend.app.llm.client import GenerationSettings
 from backend.app.services.copilot import TelemetryContext
+from backend.app.services.evidence import EvidenceCheck
 
 ROOT = Path(__file__).resolve().parents[2]
+EMBEDDING_INDEX = ROOT / "data" / "embeddings" / "phak_ch8.bge-small-q8.json"  # not in Git
 LOOPBACK_HOSTS = ("127.0.0.1", "localhost")
 
 
@@ -44,11 +47,17 @@ class Settings(BaseSettings):
     retrieval_enabled: bool = True
     telemetry_context: TelemetryContext = TelemetryContext.HISTORY
     passage_limit: int = Field(3, ge=1, le=10)
+    # "hybrid" uses BM25 alone while the embedding server does not answer.
+    retrieval_method: Literal["hybrid", "bm25"] = "hybrid"
+    embedding_url: str = "http://127.0.0.1:8082"
+    # Whether the passages are checked before the model answers: not at all, by rules, or by the
+    # base model. See docs/EVIDENCE.md.
+    evidence_check: EvidenceCheck = EvidenceCheck.OFF
 
     backend_host: str = "127.0.0.1"
     backend_port: int = Field(8000, ge=1, le=65535)
 
-    @field_validator("inference_url")
+    @field_validator("inference_url", "embedding_url")
     @classmethod
     def _local_http_address(cls, value: str) -> str:
         """Trainee text must not leave this computer, so only local servers are allowed."""
@@ -72,6 +81,10 @@ class Settings(BaseSettings):
     @property
     def inference_port(self) -> int:
         return urlsplit(self.inference_url).port or 0
+
+    @property
+    def embedding_port(self) -> int:
+        return urlsplit(self.embedding_url).port or 0
 
     def generation(self) -> GenerationSettings:
         return GenerationSettings(
