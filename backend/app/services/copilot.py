@@ -142,7 +142,7 @@ def evidence_notices(assessment: Assessment | None, missing: Sequence[str]) -> l
     notices = []
     if missing:
         notices.append(Notice("evidence_partial", "The handbook passages that were found do not "
-                              f"answer this part: {'; '.join(missing)}. Do not rely on what the "
+                              f"answer this part: \"{'; '.join(missing)}\" Do not rely on what the "
                               "answer says about it."))
     if assessment and assessment.support is Support.CONFLICTING:
         notices.append(Notice("evidence_conflicting",
