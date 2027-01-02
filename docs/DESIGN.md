@@ -52,7 +52,7 @@ npm --prefix frontend run build
 
 Every control works with the keyboard, focus is visible, and a link skips to the question. Targets grow on touch screens.
 
-**Settings, Display & Accessibility** offers night, day or system theme, colourblind-friendly colours, high contrast with solid backgrounds, three text sizes, and the background if the [optional photograph](ARCHITECTURE.md#frontend) exists. The choices are kept in the browser.
+**Settings, Display & Accessibility** offers night, day or system theme, colourblind-friendly colours, high contrast with solid backgrounds, three text sizes and three levels of motion. The choices are kept in the browser.
 
 | Motion | What moves |
 | --- | --- |

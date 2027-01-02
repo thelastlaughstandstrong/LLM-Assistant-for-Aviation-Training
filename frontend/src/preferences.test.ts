@@ -5,12 +5,11 @@ import { runInNewContext } from "node:vm";
 
 import {
   ALLOWED, DEFAULTS, STORAGE_KEY, loadPreferences, parsePreferences, resolve,
-  resolveBackground, savePreferences, type Preferences, type SystemSettings,
+  savePreferences, type Preferences, type SystemSettings,
 } from "./preferences.ts";
 
 const changed: Preferences =
-  { theme: "light", palette: "colourblind", contrast: "high", motion: "off", fontSize: "large",
-    background: "illustrated" };
+  { theme: "light", palette: "colourblind", contrast: "high", motion: "off", fontSize: "large" };
 
 function memory(start: Record<string, string> = {}) {
   const items = new Map(Object.entries(start));
@@ -65,12 +64,16 @@ test("the system can reduce motion but never add it", () => {
   assert.equal(motion("off", true), "off");
 });
 
-test("the photograph is used only if it exists, and the choice is kept", () => {
-  assert.equal(resolveBackground(DEFAULTS, true), "photo");
-  assert.equal(resolveBackground(DEFAULTS, false), "illustrated");
-  assert.equal(resolveBackground(changed, true), "illustrated");
-  const older = JSON.stringify({ theme: "light" }); // saved before this setting existed
-  assert.deepEqual(parsePreferences(older), { ...DEFAULTS, theme: "light" });
+test("a background saved by an earlier version is dropped, and everything else is kept", () => {
+  for (const background of ["photo", "illustrated"]) {
+    const storage = memory({ [STORAGE_KEY]: JSON.stringify({ ...changed, background }),
+      "aerotutor.conversations.v1": "chats" });
+    const loaded = loadPreferences(() => storage);
+    assert.deepEqual(loaded, changed);
+    savePreferences(() => storage, loaded);
+    assert.deepEqual(JSON.parse(storage.items.get(STORAGE_KEY)!), changed);
+    assert.equal(storage.items.get("aerotutor.conversations.v1"), "chats");
+  }
 });
 
 test("the early script in index.html gives the same result as preferences.ts", () => {

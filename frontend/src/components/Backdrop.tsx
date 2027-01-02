@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 
-import { cockpitPhoto } from "../photo.ts";
 import { AIRCRAFT } from "./Aircraft.tsx";
 
 const style = (values: Record<string, string | number>) => values as CSSProperties;
@@ -24,18 +23,11 @@ const CLOUDS = [ // place and width in vw, height in %, seconds for one crossing
   { x: 72, top: 7, width: 28, time: 130 }, { x: 88, top: 40, width: 15, time: 210 },
 ];
 
-/** Behind the whole page: an illustrated sky, or the photograph if it exists and is chosen.
-    backdrop.css shows one of them. Moving parts are layers of their own, so that the browser
+/** Behind the whole page: an illustrated sky, by night or by day. Moving parts are layers of their own, so that the browser
     only shifts or fades them and does not draw them again. */
 export function Backdrop() {
   return (
     <div className="backdrop decoration" aria-hidden="true">
-      {cockpitPhoto && (
-        <div className="cockpit">
-          <div className="photo" style={style({ "--photo": `url("${cockpitPhoto}")` })} />
-          <div className="ambient" />
-        </div>
-      )}
       <div className="sky">
         <div className="ambient" />
         {STARS.map((stars, group) => (

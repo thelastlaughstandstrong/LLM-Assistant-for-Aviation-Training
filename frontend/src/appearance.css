@@ -7,7 +7,6 @@
      data-contrast   standard | high
      data-motion     standard | reduced | off
      data-font-size  small | default | large
-     data-background photo | illustrated   (see backdrop.css)
 
    So that the modes combine: contrast changes text, surfaces and borders, and the palette
    changes the colours with a meaning. The palette comes later and wins where both set a
@@ -44,7 +43,6 @@
   --button-text: #000000;
   --button-text-muted: #000000;
 
-  --overlay: #000000;
   --panel: #000000;
   --chat-panel: #000000;
   --header-panel: #000000;
@@ -70,7 +68,6 @@
   --button-text: #FFFFFF;
   --button-text-muted: #FFFFFF;
 
-  --overlay: #FFFFFF;
   --panel: #FFFFFF;
   --chat-panel: #FFFFFF;
   --header-panel: #FFFFFF;

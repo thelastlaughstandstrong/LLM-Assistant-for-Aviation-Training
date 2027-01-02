@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
 
-import { cockpitPhoto } from "./photo.ts";
 import {
-  DEFAULTS, STORAGE_KEY, loadPreferences, parsePreferences, resolve, resolveBackground,
+  DEFAULTS, STORAGE_KEY, loadPreferences, parsePreferences, resolve,
   savePreferences, type Preferences,
 } from "./preferences.ts";
 
@@ -28,8 +27,7 @@ export function usePreferences() {
   // Before the browser draws, so that the first picture is already the chosen one.
   useLayoutEffect(() => {
     // dataset.fontSize becomes the attribute data-font-size, and so on.
-    Object.assign(document.documentElement.dataset, resolve(preferences, { dark, reducedMotion }),
-      { background: resolveBackground(preferences, cockpitPhoto !== undefined) });
+    Object.assign(document.documentElement.dataset, resolve(preferences, { dark, reducedMotion }));
   }, [preferences, dark, reducedMotion]);
 
   // Another tab changed the preferences. A null key means that all storage was cleared.

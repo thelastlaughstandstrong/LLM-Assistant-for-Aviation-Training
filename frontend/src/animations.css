@@ -163,7 +163,6 @@ button.danger:hover:not(:disabled) .icon { color: var(--error); }
 /* ---------- Background: slow, and only parts that are layers of their own ---------- */
 
 :root[data-motion="standard"] .ambient { animation: ambient 9s ease-in-out infinite alternate; }
-:root[data-motion="standard"] .cockpit .ambient { animation-name: ambient, sway; }
 :root[data-motion="standard"] .twinkle {
   animation: twinkle calc(4s + 1.6s * var(--group)) ease-in-out calc(-1.8s * var(--group)) infinite alternate;
 }
@@ -176,10 +175,6 @@ button.danger:hover:not(:disabled) .icon { color: var(--error); }
 @keyframes ambient {
   from { opacity: 0.3; }
   to { opacity: 1; }
-}
-@keyframes sway { /* with the photograph, the light also moves from side to side */
-  from { transform: translateX(-18%); }
-  to { transform: translateX(18%); }
 }
 @keyframes twinkle {
   from { opacity: 0.25; }

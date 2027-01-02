@@ -37,9 +37,8 @@
 
   --motion-distance: 1; /* 0 when motion is reduced or off */
 
-  --overlay: rgba(3, 10, 22, 0.45);
-  --panel: rgba(8, 18, 33, 0.75);
-  --chat-panel: rgba(8, 18, 33, 0.68);
+  --panel: rgba(8, 18, 33, 0.66);
+  --chat-panel: rgba(8, 18, 33, 0.6);
   --header-panel: rgba(5, 13, 26, 0.88);
 
   --glass-border: rgba(255, 255, 255, 0.10);
@@ -78,9 +77,8 @@
 
   --ok: #15803D;
 
-  --overlay: rgba(222, 237, 255, 0.50);
-  --panel: rgba(245, 249, 255, 0.88);
-  --chat-panel: rgba(255, 255, 255, 0.85);
+  --panel: rgba(245, 249, 255, 0.8);
+  --chat-panel: rgba(255, 255, 255, 0.76);
   --header-panel: rgba(255, 255, 255, 0.92);
 
   --glass-border: rgba(50, 80, 120, 0.10);

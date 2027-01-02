@@ -1,4 +1,3 @@
-import { cockpitPhoto } from "../photo.ts";
 import { resolve, type Preferences, type Setting } from "../preferences.ts";
 import type { usePreferences } from "../usePreferences.ts";
 
@@ -21,10 +20,6 @@ const GROUPS: { [Key in Setting]: { title: string; options: [Preferences[Key], s
     title: "Motion",
     options: [["standard", "Standard"], ["reduced", "Reduced"], ["off", "Off"]],
   },
-  background: {
-    title: "Background",
-    options: [["photo", "Cockpit photograph"], ["illustrated", "Illustrated sky"]],
-  },
   fontSize: {
     title: "Font size",
     options: [["small", "Small"], ["default", "Default"], ["large", "Large"]],
@@ -42,11 +37,9 @@ export function DisplaySettings(
   { preferences, update, reset, saved, reducedMotion }: ReturnType<typeof usePreferences>,
 ) {
   const { motion } = resolve(preferences, { dark: false, reducedMotion }); // what really applies
-  const settings = (Object.keys(GROUPS) as Setting[])
-    .filter((setting) => setting !== "background" || cockpitPhoto);
   return (
     <>
-      {settings.map((setting) => (
+      {(Object.keys(GROUPS) as Setting[]).map((setting) => (
         <fieldset key={setting}>
           <legend>{GROUPS[setting].title}</legend>
           <div className="choices">

@@ -246,7 +246,7 @@ No notice does not mean that an answer is right.
 
 | Endpoint | Purpose |
 | --- | --- |
-| `GET /health` | Model status and the models that can be chosen |
+| `GET /health` | Model status, the models that can be chosen, and a code that tells two copies of AeroTutor apart |
 | `GET /scenarios` | Scenarios and variables |
 | `GET /scenarios/{id}/state?position=70` | Readings, history, changes and events at one observation |
 | `POST /ask` | Answer a question about one observation: `scenario_id`, `position`, `question`, optional `model` (`"E3"` or `"E8"`) |
@@ -277,7 +277,7 @@ A small React application that asks the server for each state and calculates not
 - **Chats:** [`conversations.ts`](../frontend/src/conversations.ts) and [`conversationStore.ts`](../frontend/src/conversationStore.ts) save, check, export and delete them. A chat is a record for the reader: every question goes to the model alone, without earlier ones.
 - **Display settings:** [`preferences.ts`](../frontend/src/preferences.ts) checks them. They become `data-` attributes of `<html>`, which the style sheets read. A short script in `index.html` sets them before the first drawing.
 
-**Background.** [`Backdrop.tsx`](../frontend/src/components/Backdrop.tsx) draws a sky in SVG and CSS. If `frontend/src/assets/cockpit.jpg` exists when the page is built, the page shows that photograph instead, and the settings offer both. The file is optional and ignored by Git, because its licence is not verified. [`photo.ts`](../frontend/src/photo.ts) finds it with `import.meta.glob`, which returns an empty list for a missing file, so a fresh clone builds without it. A build made with the photograph contains a copy in `frontend/dist`, which Git also ignores: do not publish that folder.
+**Background.** [`Backdrop.tsx`](../frontend/src/components/Backdrop.tsx) draws a sky in SVG and CSS, by night or by day. High contrast replaces it with a solid colour.
 
 **Animations** are in [`animations.css`](../frontend/src/animations.css), without a library. They change only transform and opacity, so the layout stays still. [`animationRate.ts`](../frontend/src/animationRate.ts) lets everything that repeats advance 25 times a second instead of at the full rate of the screen. On the test laptop, the idle page then used about 7 to 9% of one processor core instead of 18 to 21%, and 0.3% with motion off. In a hidden tab, the browser draws nothing.
 

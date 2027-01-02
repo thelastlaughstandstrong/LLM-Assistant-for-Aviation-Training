@@ -51,10 +51,9 @@ export function AboutSettings() {
       <section>
         <h3>Appearance</h3>
         <p>
-          The sky behind the page is drawn, and is not flight data. A cockpit photograph can
-          replace it if the person who installed AeroTutor added one. Display &amp; Accessibility
-          has themes, colours, contrast, text size and motion. If your system asks for reduced
-          motion, AeroTutor follows it.
+          The sky behind the page is drawn, and is not flight data. Display &amp;
+          Accessibility has themes, colours, contrast, text size and motion. If your system asks
+          for reduced motion, AeroTutor follows it.
         </p>
       </section>
       <section>
