@@ -169,25 +169,33 @@ npm --prefix frontend test
 
 ## Repository
 
-```text
-Setup.bat, Start.bat           Installation and launch on Windows
-backend/app/                   FastAPI application: simulation, search, checks, prompts, model client
-frontend/                      React and TypeScript web page
-data/                          Seven flight scenarios, and 98 handbook passages
-experiments/                   Comparisons of searches and evidence checks, and pinned model files
-scripts/                       Setup, launcher, inference and embedding servers, recorded examples
-tests/                         Automated tests
-docs/                          Documentation
-```
+### Project structure
 
-| Document | Content |
-| --- | --- |
-| [Setup](docs/SETUP.md) | Installation by hand, settings, troubleshooting |
-| [Architecture](docs/ARCHITECTURE.md) | Programs, steps, safeguards, API, decisions |
-| [Interface design](docs/DESIGN.md) | Reasons for the design, accessibility |
-| [Retrieval](docs/RETRIEVAL.md), [Evidence checks](docs/EVIDENCE.md) | How the search and the checks were chosen and measured |
-| [Evaluation](docs/EVALUATION.md) | The final application, and fine-tuning |
-| [Data](docs/DATA.md), [Fine-tuning](docs/FINE_TUNING.md) | Sources, training examples, training |
+| File / Directory | Description |
+| :--- | :--- |
+| [`Setup.bat`](Setup.bat) | Windows installation and dependency setup |
+| [`Start.bat`](Start.bat) | Application launcher |
+| [`backend/app/`](backend/app/) | FastAPI backend, telemetry processing, retrieval, safeguards and model inference |
+| [`frontend/`](frontend/) | React and TypeScript dashboard |
+| [`data/`](data/) | Seven flight scenarios and 98 indexed FAA handbook passages |
+| [`experiments/`](experiments/) | Retrieval and evidence verification experiments, evaluation configurations and model references |
+| [`scripts/`](scripts/) | Installation, inference servers, embedding servers and recorded examples |
+| [`tests/`](tests/) | Automated regression tests |
+| [`docs/`](docs/) | Technical documentation and visual demonstrations |
+
+### Technical documentation
+
+| Document | Description |
+| :--- | :--- |
+| [Setup](docs/SETUP.md) | Installation, configuration and troubleshooting |
+| [Architecture](docs/ARCHITECTURE.md) | System architecture, API endpoints, safeguards and engineering decisions |
+| [Interface Design](docs/DESIGN.md) | Dashboard design, accessibility and user interaction |
+| [Data](docs/DATA.md) | Data sources, preparation, provenance and licensing |
+| [Fine-tuning](docs/FINE_TUNING.md) | Training methodology, QLoRA configuration and model adaptation |
+| [Retrieval](docs/RETRIEVAL.md) | Lexical, semantic and hybrid retrieval experiments |
+| [Evidence Verification](docs/EVIDENCE.md) | Evidence sufficiency assessment and abstention mechanisms |
+| [Evaluation](docs/EVALUATION.md) | Model comparisons, experimental results and limitations |
+
 
 ## Data and licences
 
