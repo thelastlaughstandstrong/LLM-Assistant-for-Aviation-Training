@@ -13,6 +13,7 @@ from backend.app.llm.client import GenerationResult, LLMUnavailableError, Prompt
 from backend.app.main import CORPUS_FILE, SCENARIO_DIR, create_app
 from backend.app.rag.bm25 import BM25Retriever, stem, tokenise
 from backend.app.rag.corpus import CorpusError, Passage, load_corpus
+from backend.app.rag.search import HandbookSearch
 from backend.app.services.copilot import CONFIGURATIONS, Configuration, ask
 from backend.app.services.validation import check_answer, cited_labels, quantities
 from backend.app.simulation.scenario import load_scenarios, parse_scenario
@@ -121,7 +122,7 @@ class CopilotTests(unittest.TestCase):
     def run_ask(self, configuration, client=None, scenario=None, position=70):
         client = client or FakeClient()
         answer = ask(self.question, scenario or parse_scenario(climb()), position, configuration,
-                     BM25Retriever(PASSAGES, min_coverage=0.05), 3, client, make_settings().generation())
+                     HandbookSearch(PASSAGES, bm25=BM25Retriever(PASSAGES, min_coverage=0.05)), 3, client, make_settings().generation())
         return answer, client.calls[-1][0]
 
     def test_each_configuration_sees_only_its_permitted_inputs(self):
@@ -171,7 +172,7 @@ class ReplayApiTests(ApiTestCase):
 
     def make_api(self, client, **settings):
         app = create_app(make_settings(**settings), client, load_scenarios(SCENARIO_DIR),
-                         BM25Retriever(PASSAGES))
+                         HandbookSearch(PASSAGES))
         return TestClient(app, raise_server_exceptions=False)
 
     def ask(self, api=None, **changes):
@@ -182,7 +183,7 @@ class ReplayApiTests(ApiTestCase):
     def test_built_page_is_served_and_a_missing_build_is_explained(self):
         with tempfile.TemporaryDirectory() as folder:
             dist = Path(folder) / "dist"
-            app = create_app(make_settings(), FakeClient(), {}, BM25Retriever(PASSAGES), dist)
+            app = create_app(make_settings(), FakeClient(), {}, HandbookSearch(PASSAGES), dist)
             api = TestClient(app)
             missing = api.get("/")
             self.assertEqual(missing.status_code, 503)

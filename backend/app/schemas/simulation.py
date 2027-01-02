@@ -98,6 +98,19 @@ class NoticeView(BaseModel):
     message: str
 
 
+class DiagnosticsView(BaseModel):
+    """How the handbook was used. Nothing here is a probability that the answer is right."""
+
+    route: Literal["telemetry", "handbook", "combined", "outside"] | None
+    search_method: Literal["hybrid", "bm25", "none"]
+    search_problem: str | None = Field(description="Why the preferred search was not used.")
+    evidence: Literal["supported", "partial", "conflicting", "related_only", "missing"] | None = (
+        Field(description="Null if the passages were not checked."))
+    evidence_method: Literal["search", "rules", "model"] | None
+    evidence_problem: str | None = Field(description="Why the preferred check was not used.")
+    evidence_time_s: float
+
+
 class AskResponse(BaseModel):
     answer: str
     model: str = Field(description="Technical name of the model that wrote this answer.")
@@ -112,4 +125,5 @@ class AskResponse(BaseModel):
     reading_notes: list[str] = Field(
         description="Missing, old or opposing readings, found by code. The model is not told.")
     retrieval_time_s: float
+    diagnostics: DiagnosticsView
     inference: InferenceInfo

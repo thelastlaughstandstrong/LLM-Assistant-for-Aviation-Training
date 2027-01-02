@@ -4,6 +4,9 @@ import { ApiError, askQuestion, askVanilla, messageOf } from "./api.ts";
 import { createStore, type ChatState, type ConversationStore } from "./conversationStore.ts";
 import type { Answerer, Entry, Run } from "./conversations.ts";
 
+/** Questions that the server answers with a fixed text, without asking a model. */
+const STOPPED = ["out_of_scope", "procedure_not_covered"];
+
 /** Each request holds one question. Earlier questions and answers are never sent. */
 async function answer(request: Entry["request"], answerer: Answerer): Promise<Omit<Run, "answerer">> {
   try {
@@ -12,7 +15,7 @@ async function answer(request: Entry["request"], answerer: Answerer): Promise<Om
       : { tutor: await askQuestion({ ...request, model: answerer.model }) };
   } catch (problem) {
     return { error: { message: messageOf(problem),
-      stopped: problem instanceof ApiError && problem.code === "out_of_scope" } };
+      stopped: problem instanceof ApiError && STOPPED.includes(problem.code ?? "") } };
   }
 }
 

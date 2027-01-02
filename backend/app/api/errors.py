@@ -14,6 +14,7 @@ from backend.app.llm.client import (
     AdapterNotAvailableError, LLMError, LLMResponseError, LLMTimeoutError, LLMUnavailableError, ModelNotAvailableError,
     PromptTooLongError,
 )
+from backend.app.services import procedures
 from backend.app.services.scope import MESSAGE, OutOfScopeError
 
 logger = logging.getLogger(__name__)
@@ -67,6 +68,11 @@ def add_error_handlers(app: FastAPI) -> None:
     def out_of_scope(_: Request, error: OutOfScopeError) -> JSONResponse:
         logger.info("question stopped: out of scope")  # the question itself is never logged
         return error_response(422, "out_of_scope", MESSAGE)
+
+    @app.exception_handler(procedures.ProcedureError)
+    def procedure(_: Request, error: procedures.ProcedureError) -> JSONResponse:
+        logger.info("question stopped: asks for a flying procedure")
+        return error_response(422, "procedure_not_covered", procedures.MESSAGE)
 
     @app.exception_handler(LLMError)
     def llm_error(_: Request, error: LLMError) -> JSONResponse:

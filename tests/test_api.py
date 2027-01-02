@@ -27,7 +27,9 @@ E8 = "e8-main-20261228-1236"
 
 
 def make_settings(**values):
-    """Settings that ignore the developer's own .env file and environment."""
+    """Settings that ignore the developer's own .env file and environment. Most tests expect one
+    request to the model for each question, so the evidence check is off unless a test sets it."""
+    values.setdefault("evidence_check", "off")
     with mock.patch.dict(os.environ, clear=True):
         return Settings(_env_file=None, **values)
 

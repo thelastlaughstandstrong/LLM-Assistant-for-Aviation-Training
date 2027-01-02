@@ -2,7 +2,7 @@ import { useRef, type ReactNode } from "react";
 
 import { cautionsOf, runKey, type Run } from "../conversations.ts";
 import { splitCitations } from "../format.ts";
-import type { AskResponse, ChatResponse, VariableInfo } from "../types.ts";
+import type { AskResponse, ChatResponse, DiagnosticsView, VariableInfo } from "../types.ts";
 import { AircraftIcon } from "./Aircraft.tsx";
 import { Icon } from "./Icons.tsx";
 import { RadarIndicator } from "./RadarIndicator.tsx";
@@ -127,7 +127,10 @@ function TutorResult({ result, variables }: { result: AskResponse; variables: Va
       )}
       {sources.length === 0 && (
         <p className="small">
-          {result.retrieval_enabled
+          {result.finish_reason === "abstained" ? "This reply has no source."
+            : result.diagnostics?.route === "telemetry"
+            ? "This question is about the readings, so the handbook was not searched."
+            : result.retrieval_enabled
             ? "No matching handbook passage was found, so this answer has no source."
             : "Handbook search is off, so this answer has no source."}
         </p>
@@ -144,16 +147,31 @@ function TutorResult({ result, variables }: { result: AskResponse; variables: Va
             <p className="small">{source.document}, {source.chapter}, {source.pages}</p>
           </details>
         ))}
-        {result.telemetry_context !== "none" && (
+        {result.telemetry_context !== "none" && result.finish_reason !== "abstained" && (
           <details>
             <summary>Flight readings given to the model</summary>
             <ReadingsTable variables={variables} view={result.telemetry_context === "history"
               ? result.snapshot : { ...result.snapshot, history: [] }} />
           </details>
         )}
-        <Technical model={result.model} inference={result.inference} />
+        {result.diagnostics && <Search diagnostics={result.diagnostics} />}
+        {result.finish_reason !== "abstained"
+          && <Technical model={result.model} inference={result.inference} />}
       </details>
     </>
+  );
+}
+
+const METHODS = { hybrid: "words and meaning", bm25: "words only", none: "not searched" };
+
+function Search({ diagnostics: d }: { diagnostics: DiagnosticsView }) {
+  return (
+    <p className="small technical">
+      Handbook search (Chapter 8 only): {METHODS[d.search_method]}
+      {d.search_problem && ` because ${d.search_problem}`}
+      {d.evidence && `. Evidence: ${d.evidence.replace("_", " ")}, checked by ${d.evidence_method}`}
+      {d.evidence_problem && ` because ${d.evidence_problem}`}
+    </p>
   );
 }
 

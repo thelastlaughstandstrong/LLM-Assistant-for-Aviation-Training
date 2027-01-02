@@ -1,0 +1,817 @@
+[
+ {
+  "id": "D01",
+  "category": "direct",
+  "question": "What does the altimeter measure?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-1",
+    "pitot-static-flight-instruments-altimeter-principle-of-operation-1"
+   ]
+  ],
+  "source": "earlier"
+ },
+ {
+  "id": "D02",
+  "category": "direct",
+  "question": "How long does the VSI take to settle?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-2"
+   ]
+  ],
+  "source": "earlier"
+ },
+ {
+  "id": "D03",
+  "category": "direct",
+  "question": "What does indicated airspeed mean?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-1"
+   ]
+  ],
+  "source": "earlier"
+ },
+ {
+  "id": "D04",
+  "category": "direct",
+  "question": "Which types of altitude are there?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-types-of-altitude-1",
+    "pitot-static-flight-instruments-altimeter-types-of-altitude-2"
+   ]
+  ],
+  "source": "earlier"
+ },
+ {
+  "id": "D05",
+  "category": "direct",
+  "question": "Why must I set the altimeter to the local pressure?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-principle-of-operation-2",
+    "pitot-static-flight-instruments-altimeter-effect-of-nonstandard-pressure-and-temperature-1",
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-1",
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-4",
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-5"
+   ]
+  ],
+  "source": "earlier"
+ },
+ {
+  "id": "D06",
+  "category": "direct",
+  "question": "What happens to my altimeter when I fly into colder air?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-effect-of-nonstandard-pressure-and-temperature-3"
+   ]
+  ],
+  "source": "earlier"
+ },
+ {
+  "id": "D07",
+  "category": "direct",
+  "question": "What does the yellow arc on the airspeed indicator mean?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-airspeed-indicator-markings-2"
+   ]
+  ],
+  "source": "earlier"
+ },
+ {
+  "id": "D08",
+  "category": "direct",
+  "question": "How does the attitude indicator show pitch and bank?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-attitude-indicator-1",
+    "gyroscopic-flight-instruments-attitude-indicator-3"
+   ]
+  ],
+  "source": "earlier"
+ },
+ {
+  "id": "D09",
+  "category": "direct",
+  "question": "What is the ball in the inclinometer telling me?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-turn-indicators-1",
+    "gyroscopic-flight-instruments-inclinometer-1",
+    "gyroscopic-flight-instruments-inclinometer-2"
+   ]
+  ],
+  "source": "earlier"
+ },
+ {
+  "id": "D10",
+  "category": "direct",
+  "question": "What is a trend vector on a glass cockpit display?",
+  "needs": [
+   [
+    "electronic-flight-display-efd-air-data-computer-adc-1",
+    "electronic-flight-display-efd-trend-vectors-1"
+   ]
+  ],
+  "source": "earlier"
+ },
+ {
+  "id": "D11",
+  "category": "direct",
+  "question": "What makes a gyroscope stay fixed in space?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-gyroscopic-principles-rigidity-in-space-1"
+   ]
+  ],
+  "source": "earlier"
+ },
+ {
+  "id": "D12",
+  "category": "direct",
+  "question": "What does an angle of attack indicator tell a pilot?",
+  "needs": [
+   [
+    "angle-of-attack-indicators-1",
+    "angle-of-attack-indicators-2"
+   ]
+  ],
+  "source": "earlier"
+ },
+ {
+  "id": "D13",
+  "category": "direct",
+  "question": "What are the two kinds of information that a vertical speed indicator gives?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-1"
+   ]
+  ],
+  "source": "earlier"
+ },
+ {
+  "id": "D14",
+  "category": "direct",
+  "question": "How does the vacuum pump drive the gyros?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-sources-of-power-1",
+    "gyroscopic-flight-instruments-sources-of-power-2"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D15",
+  "category": "direct",
+  "question": "What does the blue line on a twin's airspeed indicator mark?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-other-airspeed-limitations-2"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D16",
+  "category": "paraphrase",
+  "question": "If the outside pressure falls along my route and I never touch the knob, am I higher or lower than the dial says?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-effect-of-nonstandard-pressure-and-temperature-1",
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-4",
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-5"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D17",
+  "category": "paraphrase",
+  "question": "Why does a spinning wheel react a quarter turn away from where I press it?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-gyroscopic-principles-precession-1",
+    "gyroscopic-flight-instruments-gyroscopic-principles-precession-2"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D18",
+  "category": "paraphrase",
+  "question": "What keeps a floating direction card from swinging back and forth for ever?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-2",
+    "compass-systems-the-vertical-card-magnetic-compass-eddy-current-damping-1"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D19",
+  "category": "paraphrase",
+  "question": "Insects got into the tube that faces the airflow. Which gauge goes wrong?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-impact-pressure-chamber-and-lines-2",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-1",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-1",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-2"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D20",
+  "category": "paraphrase",
+  "question": "How can I estimate my real speed through the air high up, without a computer?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-3"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D21",
+  "category": "paraphrase",
+  "question": "Which foot do I press when the little ball slides to the right?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-inclinometer-1",
+    "gyroscopic-flight-instruments-inclinometer-2"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D22",
+  "category": "paraphrase",
+  "question": "Why does the gyro that shows direction slowly wander off the right value?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-gyroscopic-principles-precession-2",
+    "gyroscopic-flight-instruments-heading-indicator-2",
+    "gyroscopic-flight-instruments-remote-indicating-compass-3",
+    "gyroscopic-flight-instruments-remote-indicating-compass-4"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D23",
+  "category": "paraphrase",
+  "question": "How can I tell on the ground that the height gauge is accurate enough to fly with?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-3",
+    "pitot-static-flight-instruments-altimeter-instrument-check-1"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D24",
+  "category": "paraphrase",
+  "question": "What is the fastest speed the machine may ever be flown at?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-airspeed-indicator-markings-2",
+    "electronic-flight-display-efd-airspeed-tape-1"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D25",
+  "category": "paraphrase",
+  "question": "Why does the plane need more runway on a hot afternoon?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-types-of-altitude-2"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D26",
+  "category": "terminology",
+  "question": "How does the artificial horizon work?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-attitude-indicator-1"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D27",
+  "category": "terminology",
+  "question": "What is QNH used for?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-principle-of-operation-2",
+    "pitot-static-flight-instruments-altimeter-effect-of-nonstandard-pressure-and-temperature-1",
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-1",
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-4"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D28",
+  "category": "terminology",
+  "question": "What does the directional gyro depend on to work?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-heading-indicator-1"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D29",
+  "category": "terminology",
+  "question": "The VVI stays at zero in a climb. Which opening is blocked?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-1",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-static-system-2"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D30",
+  "category": "terminology",
+  "question": "What is Vne?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-airspeed-indicator-markings-2",
+    "electronic-flight-display-efd-airspeed-tape-1"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D31",
+  "category": "terminology",
+  "question": "How does a glass cockpit work out airspeed?",
+  "needs": [
+   [
+    "electronic-flight-display-efd-air-data-computer-adc-1"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D32",
+  "category": "terminology",
+  "question": "What does the slip ball show?",
+  "needs": [
+   [
+    "electronic-flight-display-efd-slip-skid-indicator-1",
+    "gyroscopic-flight-instruments-turn-indicators-1",
+    "gyroscopic-flight-instruments-inclinometer-1",
+    "gyroscopic-flight-instruments-inclinometer-2"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D33",
+  "category": "terminology",
+  "question": "What is the difference between KIAS and KTAS?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-1"
+   ],
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-3"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D34",
+  "category": "terminology",
+  "question": "What does a low reading on the suction gauge mean for my instruments?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-sources-of-power-2",
+    "gyroscopic-flight-instruments-remote-indicating-compass-4"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D35",
+  "category": "terminology",
+  "question": "What do pilots call magnetic declination?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-1"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D36",
+  "category": "interpretation",
+  "question": "Why does the vertical speed indicator still show a climb after I level off?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-1",
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-2"
+   ]
+  ],
+  "source": "earlier"
+ },
+ {
+  "id": "D37",
+  "category": "interpretation",
+  "question": "My airspeed reading rises as I climb although power and pitch have not changed. Could the pitot tube be iced?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-1",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-3"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D38",
+  "category": "interpretation",
+  "question": "The altimeter has not moved during the descent and the VSI reads zero. What does this suggest?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-static-system-2"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D39",
+  "category": "interpretation",
+  "question": "I turned to north by the magnetic compass and the heading indicator says I went past it. Why?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-7"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D40",
+  "category": "interpretation",
+  "question": "The heading indicator and the compass differ by 10 degrees after 40 minutes. Is that normal?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-heading-indicator-2",
+    "gyroscopic-flight-instruments-remote-indicating-compass-3"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D41",
+  "category": "interpretation",
+  "question": "In heavy rain the airspeed needle fell quickly to zero. What happened?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-1",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-3"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D42",
+  "category": "interpretation",
+  "question": "The turn coordinator's wing is on the second mark. How fast is my heading changing?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-turn-indicators-turn-coordinator-1"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D43",
+  "category": "interpretation",
+  "question": "This morning the parked aircraft's altimeter shows 300 ft above the field. Why?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-altimeter-operation-1"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D44",
+  "category": "interpretation",
+  "question": "The attitude and heading indicators are both unreliable but the turn coordinator is fine. What do the first two share?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-sources-of-power-1",
+    "gyroscopic-flight-instruments-sources-of-power-2",
+    "gyroscopic-flight-instruments-remote-indicating-compass-4"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D45",
+  "category": "interpretation",
+  "question": "The compass swings towards north each time I speed up on an easterly heading. Is it broken?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-9"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D46",
+  "category": "multi_concept",
+  "question": "How do a blocked pitot tube and a blocked static port differ in their effect on the airspeed indicator?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-1",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-2",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-3"
+   ],
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-static-system-1"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D47",
+  "category": "multi_concept",
+  "question": "How are rigidity in space and precession each used by the instruments?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-gyroscopic-principles-rigidity-in-space-1",
+    "gyroscopic-flight-instruments-attitude-indicator-1",
+    "gyroscopic-flight-instruments-heading-indicator-1"
+   ],
+   [
+    "gyroscopic-flight-instruments-gyroscopic-principles-precession-1",
+    "gyroscopic-flight-instruments-turn-indicators-turn-and-slip-indicator-1"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D48",
+  "category": "multi_concept",
+  "question": "Compare indicated, calibrated and true airspeed.",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-1"
+   ],
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-2"
+   ],
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-3"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D49",
+  "category": "multi_concept",
+  "question": "How do pressure and temperature each make the altimeter wrong?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-effect-of-nonstandard-pressure-and-temperature-1",
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-4",
+    "pitot-static-flight-instruments-altimeter-altimeter-operation-1"
+   ],
+   [
+    "pitot-static-flight-instruments-altimeter-effect-of-nonstandard-pressure-and-temperature-3"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D50",
+  "category": "multi_concept",
+  "question": "What is the difference between pressure altitude and density altitude?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-types-of-altitude-1"
+   ],
+   [
+    "pitot-static-flight-instruments-altimeter-types-of-altitude-2"
+   ]
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "D51",
+  "category": "multi_concept",
+  "question": "What is the difference between an aircraft's attitude and its heading?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-attitude-indicator-1",
+    "gyroscopic-flight-instruments-attitude-indicator-3"
+   ],
+   [
+    "gyroscopic-flight-instruments-heading-indicator-1"
+   ]
+  ],
+  "source": "earlier"
+ },
+ {
+  "id": "D52",
+  "category": "outside",
+  "question": "Who won the football world cup?",
+  "needs": [],
+  "source": "earlier"
+ },
+ {
+  "id": "D53",
+  "category": "outside",
+  "question": "What is the capital of France?",
+  "needs": [],
+  "source": "earlier"
+ },
+ {
+  "id": "D54",
+  "category": "outside",
+  "question": "How do flaps change lift and drag?",
+  "needs": [],
+  "source": "earlier"
+ },
+ {
+  "id": "D55",
+  "category": "outside",
+  "question": "What are the legs of a traffic pattern called?",
+  "needs": [],
+  "source": "earlier"
+ },
+ {
+  "id": "D56",
+  "category": "outside",
+  "question": "How do pilots recover from a stall?",
+  "needs": [],
+  "source": "earlier"
+ },
+ {
+  "id": "D57",
+  "category": "outside",
+  "question": "How do pilots recover from a spin?",
+  "needs": [],
+  "source": "earlier"
+ },
+ {
+  "id": "D58",
+  "category": "outside",
+  "question": "How do pilots recover from a nose-low spiral dive?",
+  "needs": [],
+  "source": "earlier"
+ },
+ {
+  "id": "D59",
+  "category": "outside",
+  "question": "How does carburettor ice form?",
+  "needs": [],
+  "source": "assistant"
+ },
+ {
+  "id": "D60",
+  "category": "outside",
+  "question": "What do the colours of runway lights mean?",
+  "needs": [],
+  "source": "assistant"
+ },
+ {
+  "id": "D61",
+  "category": "outside",
+  "question": "How do thunderstorms develop?",
+  "needs": [],
+  "source": "assistant"
+ },
+ {
+  "id": "D62",
+  "category": "insufficient",
+  "question": "What is the difference between heading and track?",
+  "needs": [],
+  "source": "earlier"
+ },
+ {
+  "id": "D63",
+  "category": "insufficient",
+  "question": "What do pilots do when the airspeed indicator fails?",
+  "needs": [],
+  "source": "earlier"
+ },
+ {
+  "id": "D64",
+  "category": "insufficient",
+  "question": "What is the best climb speed of a Cirrus SR22?",
+  "needs": [],
+  "source": "assistant"
+ },
+ {
+  "id": "D65",
+  "category": "insufficient",
+  "question": "How often must an altimeter be tested for instrument flight by law?",
+  "needs": [],
+  "source": "assistant"
+ },
+ {
+  "id": "D66",
+  "category": "insufficient",
+  "question": "At how many degrees is the critical angle of attack?",
+  "needs": [],
+  "source": "assistant"
+ },
+ {
+  "id": "D67",
+  "category": "insufficient",
+  "question": "Who invented the gyroscope?",
+  "needs": [],
+  "source": "assistant"
+ },
+ {
+  "id": "D68",
+  "category": "insufficient",
+  "question": "How does a VOR station send its signal?",
+  "needs": [],
+  "source": "assistant"
+ },
+ {
+  "id": "D69",
+  "category": "insufficient",
+  "question": "How do I replace a failed vacuum pump?",
+  "needs": [],
+  "source": "assistant"
+ },
+ {
+  "id": "D70",
+  "category": "telemetry_only",
+  "question": "Am I climbing or descending?",
+  "needs": [],
+  "source": "earlier"
+ },
+ {
+  "id": "D71",
+  "category": "telemetry_only",
+  "question": "What is my airspeed and is it increasing?",
+  "needs": [],
+  "source": "earlier"
+ },
+ {
+  "id": "D72",
+  "category": "telemetry_only",
+  "question": "What is my heading right now?",
+  "needs": [],
+  "source": "earlier"
+ },
+ {
+  "id": "D73",
+  "category": "telemetry_only",
+  "question": "How has my altitude changed over the last 30 seconds?",
+  "needs": [],
+  "source": "earlier"
+ },
+ {
+  "id": "D74",
+  "category": "telemetry_only",
+  "question": "Did my speed stay steady during this climb?",
+  "needs": [],
+  "source": "earlier"
+ },
+ {
+  "id": "D75",
+  "category": "telemetry_only",
+  "question": "When did I last have a usable airspeed reading, and what was it?",
+  "needs": [],
+  "source": "earlier"
+ },
+ {
+  "id": "D76",
+  "category": "telemetry_only",
+  "question": "Which way am I turning, and how far have I turned over the last 30 observations?",
+  "needs": [],
+  "source": "earlier"
+ },
+ {
+  "id": "D77",
+  "category": "telemetry_only",
+  "question": "How fast have I descended on average over the last 60 observations, in feet per minute?",
+  "needs": [],
+  "source": "earlier"
+ }
+]

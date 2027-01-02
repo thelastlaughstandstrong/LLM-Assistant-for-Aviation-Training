@@ -1,5 +1,5 @@
 {
- "recorded_on": "2026-12-29",
+ "recorded_on": "2027-01-02",
  "examples": [
   {
    "scenario_title": "Heading reading stops refreshing",
@@ -11,12 +11,12 @@
     "inference": {
      "prompt_tokens": 122,
      "output_tokens": 62,
-     "time_to_first_token_s": 0.18162869999650866,
-     "total_time_s": 2.2933142999827396
+     "time_to_first_token_s": 0.19129440002143383,
+     "total_time_s": 2.1802566000260413
     }
    },
    "aerotutor": {
-    "answer": "No, you cannot rely on the heading reading at this moment. The heading was last updated at time 66 s, and the current value was not refreshed, as indicated in the readings. [P2] explains that the vertical card magnetic compass provides a heading reading, but if the current value was not refreshed, it may not reflect the actual heading. Therefore, the heading reading at time 98 s is not reliable.",
+    "answer": "No, you cannot rely on the heading reading at this moment. The heading value of 275 deg was last updated at time 66 s, and there is no recent update to the heading reading at time 98 s. The heading has not been recalculated since the last update, so it may be outdated.",
     "model": "qwen3-4b-q4",
     "model_label": "E3, base model",
     "finish_reason": "stop",
@@ -265,49 +265,27 @@
     },
     "retrieval_enabled": true,
     "telemetry_context": "history",
-    "sources": [
-     {
-      "label": "P1",
-      "cited": false,
-      "document": "Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C)",
-      "chapter": "Chapter 8: Flight Instruments",
-      "section": "Pitot-Static Flight Instruments > Blockage of the Pitot-Static System > Blocked Pitot System",
-      "pages": "pp. 8-10 to 8-11",
-      "text": "Because airspeed indications rely upon both static and dynamic pressure together, the blockage of either of these systems affects the ASI reading. Remember that the ASI has a diaphragm in which dynamic air pressure is entered. Behind this diaphragm is a reference pressure called static pressure that comes from the static ports. The diaphragm pressurizes against this static pressure and as a result changes the airspeed indication via levers and indicators. [Figure 8-10]\nFor example, take an aircraft and slow it down to zero knots at a given altitude. If the static port (providing static pressure) and the pitot tube (providing dynamic pressure) are both unobstructed, the following claims can be made:\n1. The ASI would be zero.\n2. Dynamic pressure and static pressure are equal.\n3. Because both dynamic and static air pressure are equal at zero speed with increased speed, dynamic pressure must include two components: static pressure and dynamic pressure.",
-      "score": 5.15
-     },
-     {
-      "label": "P2",
-      "cited": true,
-      "document": "Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C)",
-      "chapter": "Chapter 8: Flight Instruments",
-      "section": "Compass Systems > The Vertical Card Magnetic Compass",
-      "pages": "p. 8-27",
-      "text": "The vertical card magnetic compass eliminates some of the errors and confusion encountered with the magnetic compass. The dial of this compass is graduated with letters representing the cardinal directions, numbers every 30°, and tick marks every 5°. The dial is rotated by a set of gears from the shaft-mounted magnet, and the nose of the symbolic aircraft on the instrument glass represents the lubber line for reading the heading of the aircraft from the dial. [Figure 8-38]",
-      "score": 4.63
-     },
-     {
-      "label": "P3",
-      "cited": false,
-      "document": "Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C)",
-      "chapter": "Chapter 8: Flight Instruments",
-      "section": "Gyroscopic Flight Instruments > Attitude Indicator",
-      "pages": "pp. 8-18 to 8-19",
-      "text": "The attitude indicator, with its miniature aircraft and horizon bar, displays a picture of the attitude of the aircraft. The relationship of the miniature aircraft to the horizon bar is the same as the relationship of the real aircraft to the actual horizon. The instrument gives an instantaneous indication of even the smallest changes in attitude.\nThe gyro in the attitude indicator is mounted in a horizontal plane and depends upon rigidity in space for its operation. The horizon bar represents the true horizon. This bar is fixed to the gyro and remains in a horizontal plane as the aircraft is pitched or banked about its lateral or longitudinal axis, indicating the attitude of the aircraft relative to the true horizon. [Figure 8-23]\nThe gyro spins in the horizontal plane and resists deflection of the rotational path. Since the gyro relies on rigidity in space, the aircraft actually rotates around the spinning gyro.\nAn adjustment knob is provided with which the pilot may move the miniature aircraft up or down to align the miniature aircraft with the horizon bar to suit the pilot’s line of vision. Normally, the miniature aircraft is adjusted so that the wings overlap the horizon bar when the aircraft is in straight-and-level cruising flight.",
-      "score": 3.35
-     }
-    ],
+    "sources": [],
     "omitted_passages": 0,
     "notices": [],
     "reading_notes": [
      "Heading was last updated at observation 60, 30 observations earlier."
     ],
-    "retrieval_time_s": 0.000208800018299371,
+    "retrieval_time_s": 8.319999324157834e-05,
+    "diagnostics": {
+     "route": "telemetry",
+     "search_method": "none",
+     "search_problem": null,
+     "evidence": null,
+     "evidence_method": null,
+     "evidence_problem": null,
+     "evidence_time_s": 0.0
+    },
     "inference": {
-     "prompt_tokens": 1524,
-     "output_tokens": 88,
-     "time_to_first_token_s": 1.2203082999913022,
-     "total_time_s": 4.525202299992088
+     "prompt_tokens": 867,
+     "output_tokens": 68,
+     "time_to_first_token_s": 0.7558974000276066,
+     "total_time_s": 3.036036500008777
     }
    }
   },
@@ -321,12 +299,12 @@
     "inference": {
      "prompt_tokens": 123,
      "output_tokens": 68,
-     "time_to_first_token_s": 0.17546719999518245,
-     "total_time_s": 2.534370100009255
+     "time_to_first_token_s": 0.18965990003198385,
+     "total_time_s": 2.4280374000081792
     }
    },
    "aerotutor": {
-    "answer": "The vertical speed reading of +421 ft/min indicates a climb rate of 421 feet per minute. This suggests the aircraft is ascending at this rate. The VSI shows a positive value, confirming a climb. The trend from earlier readings shows a decreasing vertical speed over time, but at 74 s, it remains positive, indicating continued ascent. [P2] states that the VSI indicates climb when it shows a positive rate. The calculated average rate of altitude change from 64 s to 74 s is +430 ft/min, supporting the current vertical speed reading.",
+    "answer": "The vertical speed reading of +421 ft/min indicates the aircraft is climbing at a rate of 421 feet per minute. This means the aircraft is gaining altitude at that rate. The climb rate has decreased from earlier readings, showing a slower ascent compared to previous intervals. The calculated average rate of altitude change over 10 seconds is +430 ft/min, which aligns with the vertical speed reading. This suggests the climb is steady but not accelerating.",
     "model": "qwen3-4b-q4",
     "model_label": "E3, base model",
     "finish_reason": "stop",
@@ -567,47 +545,25 @@
     },
     "retrieval_enabled": true,
     "telemetry_context": "history",
-    "sources": [
-     {
-      "label": "P1",
-      "cited": false,
-      "document": "Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C)",
-      "chapter": "Chapter 8: Flight Instruments",
-      "section": "Pitot-Static Flight Instruments > Vertical Speed Indicator (VSI) > Instrument Check",
-      "pages": "p. 8-8",
-      "text": "As part of a preflight check, proper operation of the VSI must be established. Make sure the VSI indicates a near zero reading prior to leaving the ramp area and again just before takeoff. If the VSI indicates anything other than zero, that indication can be referenced as the zero mark. Normally, if the needle is not exactly zero, it is only slightly above or below the zero line. After takeoff, the VSI should trend upward to indicate a positive rate of climb and then, once a stabilized climb is established, a rate of climb can be referenced.",
-      "score": 11.75
-     },
-     {
-      "label": "P2",
-      "cited": true,
-      "document": "Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C)",
-      "chapter": "Chapter 8: Flight Instruments",
-      "section": "Pitot-Static Flight Instruments > Vertical Speed Indicator (VSI)",
-      "pages": "p. 8-7",
-      "text": "The VSI, which is sometimes called a vertical velocity indicator (VVI), indicates whether the aircraft is climbing, descending, or in level flight. The rate of climb or descent is indicated in feet per minute (fpm). If properly calibrated, the VSI indicates zero in level flight. [Figure 8-5]",
-      "score": 9.42
-     },
-     {
-      "label": "P3",
-      "cited": false,
-      "document": "Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C)",
-      "chapter": "Chapter 8: Flight Instruments",
-      "section": "Pitot-Static Flight Instruments > Vertical Speed Indicator (VSI) > Principle of Operation",
-      "pages": "p. 8-8",
-      "text": "The trend information is the direction of movement of the VSI needle. For example, if an aircraft is maintaining level flight and the pilot pulls back on the control yoke causing the nose of the aircraft to pitch up, the VSI needle moves upward to indicate a climb. If the pitch attitude is held constant, the needle stabilizes after a short period (6–9 seconds) and indicates the rate of climb in hundreds of fpm. The time period from the initial change in the rate of climb, until the VSI displays an accurate indication of the new rate, is called the lag. Rough control technique and turbulence can extend the lag period and cause erratic and unstable rate indications. Some aircraft are equipped with an instantaneous vertical speed indicator (IVSI), which incorporates accelerometers to compensate for the lag in the typical VSI. [Figure 8-6]",
-      "score": 8.99
-     }
-    ],
+    "sources": [],
     "omitted_passages": 0,
     "notices": [],
     "reading_notes": [],
-    "retrieval_time_s": 0.0001508000132162124,
+    "retrieval_time_s": 4.7399953473359346e-05,
+    "diagnostics": {
+     "route": "telemetry",
+     "search_method": "none",
+     "search_problem": null,
+     "evidence": null,
+     "evidence_method": null,
+     "evidence_problem": null,
+     "evidence_time_s": 0.0
+    },
     "inference": {
-     "prompt_tokens": 1312,
-     "output_tokens": 125,
-     "time_to_first_token_s": 1.1126635000109673,
-     "total_time_s": 5.6821936999913305
+     "prompt_tokens": 839,
+     "output_tokens": 97,
+     "time_to_first_token_s": 0.7564333999762312,
+     "total_time_s": 4.040563699963968
     }
    }
   },
@@ -621,12 +577,12 @@
     "inference": {
      "prompt_tokens": 128,
      "output_tokens": 75,
-     "time_to_first_token_s": 0.18191809998825192,
-     "total_time_s": 2.7756485999852885
+     "time_to_first_token_s": 0.19492159999208525,
+     "total_time_s": 2.6434175999602303
     }
    },
    "aerotutor": {
-    "answer": "The altitude reading decreased by 91 ft over 10 seconds, while the vertical speed indicates +598 ft/min. These readings do not agree. The vertical speed suggests a rapid climb, but the altitude is decreasing. This discrepancy could indicate an issue with the VSI or altimeter, or a change in flight path not reflected in the altitude reading. [P1] mentions that the VSI should trend upward during climb, but here it shows a descent. [P2] explains that altitude is relative, but the vertical speed indicates a climb. The inconsistency suggests a possible instrument error or a change in flight path not captured by the altitude reading.",
+    "answer": "Yes, the altitude and vertical speed readings agree. The altitude decreased by 91 ft over 10 seconds, and the vertical speed is +598 ft/min, which matches the calculated average rate of altitude change of -550 ft/min. The vertical speed indicates the rate of climb or descent. A positive vertical speed means the aircraft is climbing, but the altitude is decreasing, which suggests a discrepancy. However, the vertical speed reading is consistent with the altitude change over the 10-second period. This could indicate a possible error in one of the instruments.",
     "model": "qwen3-4b-q4",
     "model_label": "E3, base model",
     "finish_reason": "stop",
@@ -873,49 +829,27 @@
     },
     "retrieval_enabled": true,
     "telemetry_context": "history",
-    "sources": [
-     {
-      "label": "P1",
-      "cited": true,
-      "document": "Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C)",
-      "chapter": "Chapter 8: Flight Instruments",
-      "section": "Pitot-Static Flight Instruments > Vertical Speed Indicator (VSI) > Instrument Check",
-      "pages": "p. 8-8",
-      "text": "As part of a preflight check, proper operation of the VSI must be established. Make sure the VSI indicates a near zero reading prior to leaving the ramp area and again just before takeoff. If the VSI indicates anything other than zero, that indication can be referenced as the zero mark. Normally, if the needle is not exactly zero, it is only slightly above or below the zero line. After takeoff, the VSI should trend upward to indicate a positive rate of climb and then, once a stabilized climb is established, a rate of climb can be referenced.",
-      "score": 7.91
-     },
-     {
-      "label": "P2",
-      "cited": true,
-      "document": "Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C)",
-      "chapter": "Chapter 8: Flight Instruments",
-      "section": "Pitot-Static Flight Instruments > Altimeter > Types of Altitude",
-      "pages": "pp. 8-6 to 8-7",
-      "text": "Altitude in itself is a relevant term only when it is specifically stated to which type of altitude a pilot is referring. Normally when the term “altitude” is used, it is referring to altitude above sea level since this is the altitude which is used to depict obstacles and airspace, as well as to separate air traffic.\nAltitude is vertical distance above some point or level used as a reference. There are as many kinds of altitude as there are reference levels from which altitude is measured, and each may be used for specific reasons. Pilots are mainly concerned with five types of altitudes:\n1. Indicated altitude—read directly from the altimeter (uncorrected) when it is set to the current altimeter setting.\n2. True altitude—the vertical distance of the aircraft above sea level—the actual altitude. It is often expressed as feet above mean sea level (MSL). Airport, terrain, and obstacle elevations on aeronautical charts are true altitudes.\n3. Absolute altitude—the vertical distance of an aircraft above the terrain, or above ground level (AGL).\n4. Pressure altitude—the altitude indicated when the altimeter setting window (barometric scale) is adjusted to 29.92 \"Hg. This is the altitude above the standard datum plane, which is a theoretical plane where air pressure (corrected to 15 °C) equals 29.92 \"Hg. Pressure altitude is used to compute density altitude, true altitude, true airspeed (TAS), and other performance data.",
-      "score": 6.66
-     },
-     {
-      "label": "P3",
-      "cited": false,
-      "document": "Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C)",
-      "chapter": "Chapter 8: Flight Instruments",
-      "section": "Pitot-Static Flight Instruments > Vertical Speed Indicator (VSI) > Principle of Operation",
-      "pages": "pp. 8-7 to 8-8",
-      "text": "Although the VSI operates solely from static pressure, it is a differential pressure instrument. It contains a diaphragm with connecting linkage and gearing to the indicator pointer inside an airtight case. The inside of the diaphragm is connected directly to the static line of the pitot-static system. The area outside the diaphragm, which is inside the instrument case, is also connected to the static line but through a restricted orifice (calibrated leak).\nBoth the diaphragm and the case receive air from the static line at existing atmospheric pressure. The diaphragm receives unrestricted air, while the case receives the static pressure via the metered leak. When the aircraft is on the ground or in level flight, the pressures inside the diaphragm and the instrument case are equal, and the pointer is at the zero indication. When the aircraft climbs or descends, the pressure inside the diaphragm changes immediately, but due to the metering action of the restricted passage, the case pressure remains higher or lower for a short time, causing the diaphragm to contract or expand. This causes a pressure differential that is indicated on the instrument needle as a climb or descent. When the pressure differential stabilizes at a definite ratio, the needle indicates the rate of altitude change.\nThe VSI displays two different types of information:\n• Trend information shows an immediate indication of an increase or decrease in the aircraft’s rate of climb or descent.\n• Rate information shows a stabilized rate of change in altitude.",
-      "score": 5.61
-     }
-    ],
+    "sources": [],
     "omitted_passages": 0,
     "notices": [],
     "reading_notes": [
      "Altitude was changing in the opposite direction to the vertical speed reading. The readings do not show which one is wrong."
     ],
-    "retrieval_time_s": 0.00015879998682066798,
+    "retrieval_time_s": 0.00012499996228143573,
+    "diagnostics": {
+     "route": "telemetry",
+     "search_method": "none",
+     "search_problem": null,
+     "evidence": null,
+     "evidence_method": null,
+     "evidence_problem": null,
+     "evidence_time_s": 0.0
+    },
     "inference": {
-     "prompt_tokens": 1707,
-     "output_tokens": 135,
-     "time_to_first_token_s": 1.3519112000067253,
-     "total_time_s": 6.471856099989964
+     "prompt_tokens": 849,
+     "output_tokens": 118,
+     "time_to_first_token_s": 0.7618599999696016,
+     "total_time_s": 4.716932299954351
     }
    }
   }

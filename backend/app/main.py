@@ -20,10 +20,11 @@ from fastapi.staticfiles import StaticFiles
 from backend.app.api.errors import add_error_handlers
 from backend.app.api.routes import router
 from backend.app.api.simulation import router as simulation_router
-from backend.app.config import ROOT, Settings
+from backend.app.config import EMBEDDING_INDEX, ROOT, Settings
 from backend.app.llm.client import LlamaCppClient, LLMClient, LLMError
-from backend.app.rag.bm25 import BM25Retriever
 from backend.app.rag.corpus import CorpusError, load_corpus
+from backend.app.rag.embeddings import Embedder
+from backend.app.rag.search import HandbookSearch
 from backend.app.simulation.scenario import Scenario, load_scenarios
 
 logger = logging.getLogger(__name__)
@@ -34,9 +35,11 @@ CORPUS_FILE = ROOT / "data/indexes/phak_ch8.json"
 FRONTEND_DIR = ROOT / "frontend/dist"  # created by: npm run build
 
 
-def load_retriever() -> BM25Retriever | None:
+def load_retriever(settings: Settings) -> HandbookSearch | None:
+    embedder = (Embedder(settings.embedding_port) if settings.retrieval_method == "hybrid"
+                else None)
     try:
-        return BM25Retriever(load_corpus(CORPUS_FILE))
+        return HandbookSearch(load_corpus(CORPUS_FILE), embedder, EMBEDDING_INDEX)
     except CorpusError as error:
         logger.warning("Handbook search is off: %s", error)
         logger.warning("Restore data/indexes/phak_ch8.json from the repository.")
@@ -45,7 +48,7 @@ def load_retriever() -> BM25Retriever | None:
 
 def create_app(
     settings: Settings | None = None, client: LLMClient | None = None,
-    scenarios: dict[str, Scenario] | None = None, retriever: BM25Retriever | None = None,
+    scenarios: dict[str, Scenario] | None = None, retriever: HandbookSearch | None = None,
     frontend_dir: Path = FRONTEND_DIR,
 ) -> FastAPI:
     """Tests pass their own settings, client, scenarios, retriever and page."""
@@ -71,7 +74,7 @@ def create_app(
 
     app = FastAPI(
         title="AeroTutor",
-        version="0.1.0",
+        version="1.0.0",
         description="Educational assistant for simulated flight training. "
                     "Not for real-world flight decisions.",
         lifespan=lifespan,
@@ -79,7 +82,7 @@ def create_app(
     app.state.settings = settings
     app.state.client = client
     app.state.scenarios = load_scenarios(SCENARIO_DIR) if scenarios is None else scenarios
-    app.state.retriever = load_retriever() if retriever is None else retriever
+    app.state.retriever = load_retriever(settings) if retriever is None else retriever
     add_error_handlers(app)
     app.include_router(router)
     app.include_router(simulation_router)

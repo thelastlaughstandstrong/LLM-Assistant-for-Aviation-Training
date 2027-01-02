@@ -122,7 +122,8 @@ export function ChatPanel({
               {comparing
                 ? "The same base model answers twice: from the question alone, and as AeroTutor "
                   + "with flight readings and handbook passages."
-                : "AeroTutor explains the readings on the screen and shows its sources. Chats are "
+                : "AeroTutor explains the readings on the screen and shows its sources. Its theory "
+                  + "comes from one FAA handbook chapter, Flight Instruments. Chats are "
                   + (state.saving ? "saved in this browser" : "not saved at the moment")
                   + ", and the model does not see earlier questions."}
             </p>

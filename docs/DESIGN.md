@@ -41,7 +41,7 @@ The page has one idea: **a trainee should always see what was measured, what a m
 
 **E3 and E8** can be added to any question, beside each other, with the same evidence.
 
-**Live and recorded.** Answers from the running model are marked *Live*. Three comparisons are stored in [`recorded.json`](../frontend/src/recorded.json), appear in comparison mode and are marked *Recorded* with their date. Their questions were chosen first, each was asked once, and the answers are unedited. The order on the page was chosen afterwards. To record them again with both programs running:
+**Live and recorded.** Answers from the running model are marked *Live*. Three comparisons are stored in [`recorded.json`](../frontend/src/recorded.json), appear in comparison mode and are marked *Recorded* with their date. None of the three needs the handbook, so they show no citations. Their questions were chosen first, each was asked once, and the answers are unedited. The order on the page was chosen afterwards. They include a failure: in the third, AeroTutor first says that two contradicting readings agree, and the note by code shows that they do not. To record them again with both programs running:
 
 ```powershell
 python -m scripts.record_examples

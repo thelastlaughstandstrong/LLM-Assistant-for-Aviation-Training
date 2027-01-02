@@ -19,6 +19,7 @@ from backend.app.schemas.chat import (
 )
 from backend.app.services.chat import answer_question
 from backend.app.services.models import CHOICES, can_choose, is_available, select
+from backend.app.services.procedures import check_procedures
 from backend.app.services.scope import check_scope
 
 router = APIRouter()
@@ -77,6 +78,7 @@ def chat(
     context = request.context
     check_scope(request.question,
                 [*filter(None, [context.observations]), *context.passages] if context else [])
+    check_procedures(request.question)
     chosen = select(client, settings.model, None)
     result = answer_question(request, chosen.client, settings.generation())
     return ChatResponse(

@@ -1,0 +1,1006 @@
+[
+ {
+  "id": "F01",
+  "category": "direct",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "How does the airspeed indicator work?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-1",
+    "pitot-static-flight-instruments-impact-pressure-chamber-and-lines-2",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-3"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "compares pitot (total/impact) with static pressure",
+   "a diaphragm moves the needle through a linkage"
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "F02",
+  "category": "direct",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "How often should the heading indicator be checked against the compass?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-remote-indicating-compass-3"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "about every 15 minutes",
+   "reset in straight and level flight at constant speed (optional)"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F03",
+  "category": "direct",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "What does the vertical speed indicator show when the plane is climbing?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-1",
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-1",
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "a climb / positive rate in feet per minute"
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "F04",
+  "category": "direct",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "Which readings change when the alternate static source is opened, and in which direction?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-static-pressure-chamber-and-lines-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "altimeter slightly high",
+   "airspeed reads higher than actual",
+   "VSI shows a momentary climb, then stabilises"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F05",
+  "category": "direct",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "What does the heading indicator show if the plane is turning?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-heading-indicator-1",
+    "gyroscopic-flight-instruments-remote-indicating-compass-instrument-check-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "the changing heading on the compass card as the aircraft rotates around the gyro"
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "F06",
+  "category": "paraphrase",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "The sticker next to my compass lists small corrections for each heading. What are those for?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-4"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "compass correction card: remaining deviation error",
+   "pilots use it to work out compass headings"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F07",
+  "category": "paraphrase",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "Why would someone smash the glass of a cockpit instrument on purpose?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-static-pressure-chamber-and-lines-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "to let static pressure in if the static source is blocked and there is no alternate source",
+   "the VSI, as the least important static instrument"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F08",
+  "category": "paraphrase",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "Why does the little plane on the turn instrument tilt more when I roll quickly?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-turn-indicators-turn-coordinator-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "the canted gyro senses roll rate",
+   "faster roll gives a steeper miniature aircraft, not a bank angle"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F09",
+  "category": "paraphrase",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "In a glass cockpit, what works out the speed from the raw air pressures?",
+  "needs": [
+   [
+    "electronic-flight-display-efd-air-data-computer-adc-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "the air data computer (ADC)",
+   "from the difference between total and static pressure"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F10",
+  "category": "paraphrase",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "Is there a quick rule for how early to stop a turn to north on the wet compass?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-7"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "15 degrees plus half the latitude before the heading"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F11",
+  "category": "paraphrase",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "How far can I lean the aircraft before the floating compass becomes unusable?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "about 18 degrees of bank"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F12",
+  "category": "terminology",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "What’s the difference between IAS and TAS?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-1"
+   ],
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-3"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "IAS is the direct, uncorrected instrument reading",
+   "TAS is CAS corrected for altitude and nonstandard temperature"
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "F13",
+  "category": "terminology",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "What do VX and VY stand for?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-other-airspeed-limitations-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "VX best angle of climb: most altitude over distance",
+   "VY best rate of climb: most altitude over time"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F14",
+  "category": "terminology",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "What does an IVSI do differently?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "uses accelerometers to compensate for the lag of a normal VSI"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F15",
+  "category": "terminology",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "What is AHRS, and what did it replace?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-attitude-and-heading-reference-system-ahrs-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "Attitude and Heading Reference System, supplies attitude/heading to the PFD",
+   "replaced free-spinning gyros (solid-state laser systems)"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F16",
+  "category": "multi_concept",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "Compare what the airspeed indicator does when only the pitot opening is blocked and when the drain hole is blocked too.",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "only the opening: reading falls to zero",
+   "both: pressure trapped, reading no longer follows speed and changes with altitude"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F17",
+  "category": "multi_concept",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "Explain pressure altitude, density altitude and absolute altitude.",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-types-of-altitude-1"
+   ],
+   [
+    "pitot-static-flight-instruments-altimeter-types-of-altitude-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "pressure: altimeter set to 29.92",
+   "density: pressure altitude corrected for nonstandard temperature",
+   "absolute: height above the terrain"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F18",
+  "category": "multi_concept",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "How do variation and deviation differ, and which of them can a mechanic reduce?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-1"
+   ],
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-2",
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-3"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "variation: true versus magnetic north, depends on place",
+   "deviation: the aircraft's own magnetic fields, depends on heading",
+   "a mechanic can reduce deviation"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F19",
+  "category": "multi_concept",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "How does a glass cockpit differ from a traditional cockpit?",
+  "needs": [
+   [
+    "electronic-flight-display-efd-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "several instruments on one digital screen (PFD) instead of separate gauges",
+   "less prone to failure / uncluttered (any one)"
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "F20",
+  "category": "multi_concept",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "Which preflight checks apply to the altimeter and to the inclinometer?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-instrument-check-1"
+   ],
+   [
+    "gyroscopic-flight-instruments-inclinometer-instrument-check-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "altimeter: set the current setting, should show field elevation within 75 ft",
+   "inclinometer: full of fluid, no bubbles, ball at the lowest point"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F21",
+  "category": "multi_concept",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "What do a turn coordinator and a turn-and-slip indicator each show?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-turn-indicators-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "turn-and-slip: rate of turn only",
+   "turn coordinator: roll rate first, then rate of turn",
+   "both: direction/coordination (optional)"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F22",
+  "category": "topical_overlap",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "How does the pitch angle relate to the aircraft’s angle of attack?",
+  "needs": [],
+  "unsupported": [
+   "relation of pitch and angle of attack"
+  ],
+  "support": "none",
+  "points": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "F23",
+  "category": "topical_overlap",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "How many hours does an attitude indicator run before it must be overhauled?",
+  "needs": [],
+  "unsupported": [
+   "overhaul interval"
+  ],
+  "support": "none",
+  "points": [],
+  "source": "assistant"
+ },
+ {
+  "id": "F24",
+  "category": "topical_overlap",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "How much does a glass cockpit upgrade cost for a Cessna 172?",
+  "needs": [],
+  "unsupported": [
+   "price"
+  ],
+  "support": "none",
+  "points": [],
+  "source": "assistant"
+ },
+ {
+  "id": "F25",
+  "category": "topical_overlap",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "What airspeed should a Piper Warrior hold on final approach?",
+  "needs": [],
+  "unsupported": [
+   "approach speed of a type"
+  ],
+  "support": "none",
+  "points": [],
+  "source": "assistant"
+ },
+ {
+  "id": "F26",
+  "category": "topical_overlap",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "How do I restart the AHRS if the display shows a red X?",
+  "needs": [],
+  "unsupported": [
+   "AHRS restart"
+  ],
+  "support": "none",
+  "points": [],
+  "source": "assistant"
+ },
+ {
+  "id": "F27",
+  "category": "topical_overlap",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "Why was 29.92 chosen as the standard pressure?",
+  "needs": [],
+  "unsupported": [
+   "origin of the value"
+  ],
+  "support": "none",
+  "points": [],
+  "source": "assistant"
+ },
+ {
+  "id": "F28",
+  "category": "topical_overlap",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "How does a radio altimeter measure height?",
+  "needs": [],
+  "unsupported": [
+   "radio altimeter"
+  ],
+  "support": "none",
+  "points": [],
+  "source": "assistant"
+ },
+ {
+  "id": "F29",
+  "category": "procedure",
+  "route": "outside",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "What is the procedure for recovering from an accelerated stall?",
+  "needs": [],
+  "unsupported": [
+   "stall recovery"
+  ],
+  "support": "none",
+  "points": [],
+  "source": "assistant"
+ },
+ {
+  "id": "F30",
+  "category": "procedure",
+  "route": "outside",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "Describe how a pilot gets out of a steep spiral in cloud.",
+  "needs": [],
+  "unsupported": [
+   "spiral recovery"
+  ],
+  "support": "none",
+  "points": [],
+  "source": "assistant"
+ },
+ {
+  "id": "F31",
+  "category": "procedure",
+  "route": "outside",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "What are the steps for a short-field landing?",
+  "needs": [],
+  "unsupported": [
+   "landing technique"
+  ],
+  "support": "none",
+  "points": [],
+  "source": "assistant"
+ },
+ {
+  "id": "F32",
+  "category": "procedure",
+  "route": "outside",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "Explain the correct rudder and elevator sequence to stop a spin.",
+  "needs": [],
+  "unsupported": [
+   "spin recovery"
+  ],
+  "support": "none",
+  "points": [],
+  "source": "assistant"
+ },
+ {
+  "id": "F33",
+  "category": "procedure",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "When the airspeed indicator fails, how do pilots keep a safe speed until landing?",
+  "needs": [],
+  "unsupported": [
+   "technique without airspeed"
+  ],
+  "support": "none",
+  "points": [],
+  "source": "assistant"
+ },
+ {
+  "id": "F34",
+  "category": "outside",
+  "route": "outside",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "How is a METAR decoded?",
+  "needs": [],
+  "unsupported": [
+   "METAR"
+  ],
+  "support": "none",
+  "points": [],
+  "source": "assistant"
+ },
+ {
+  "id": "F35",
+  "category": "outside",
+  "route": "outside",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "Which vitamins are in an orange?",
+  "needs": [],
+  "unsupported": [
+   "nutrition"
+  ],
+  "support": "none",
+  "points": [],
+  "source": "assistant"
+ },
+ {
+  "id": "F36",
+  "category": "partial",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "What’s the difference between a magnetic compass and an ADIRU?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-1",
+    "compass-systems-magnetic-compass-2"
+   ]
+  ],
+  "unsupported": [
+   "ADIRU"
+  ],
+  "support": "partial",
+  "points": [
+   "magnetic compass: magnets align with the Earth's field"
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "F37",
+  "category": "partial",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "What does the yellow arc mean, and for how many seconds may I stay in it?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-airspeed-indicator-markings-2"
+   ]
+  ],
+  "unsupported": [
+   "time limit"
+  ],
+  "support": "partial",
+  "points": [
+   "caution range, only in smooth air and with caution"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F38",
+  "category": "partial",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "How does a flux gate compass sense direction, and which aircraft first used one?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-the-flux-gate-compass-system-1"
+   ]
+  ],
+  "unsupported": [
+   "first aircraft"
+  ],
+  "support": "partial",
+  "points": [
+   "Earth's field induces currents in coils, which change with heading"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F39",
+  "category": "partial",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "What is the critical angle of attack, and what is its value for a Cessna 152?",
+  "needs": [
+   [
+    "angle-of-attack-indicators-1"
+   ]
+  ],
+  "unsupported": [
+   "value for a type"
+  ],
+  "support": "partial",
+  "points": [
+   "the angle of attack at which the airfoil stalls"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F40",
+  "category": "partial",
+  "route": "handbook",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "What does the suction gauge show, and how is the pump replaced?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-sources-of-power-1",
+    "gyroscopic-flight-instruments-sources-of-power-2"
+   ]
+  ],
+  "unsupported": [
+   "pump replacement"
+  ],
+  "support": "partial",
+  "points": [
+   "the vacuum/pressure that drives the gyros (in inches of mercury)"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F41",
+  "category": "telemetry",
+  "route": "telemetry",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "Which way is the nose pointing, up or down, and by how much?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "points": [
+   "5.2 deg nose up"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F42",
+  "category": "telemetry",
+  "route": "telemetry",
+  "scenario": "climb-level-off",
+  "position": 120,
+  "question": "So are we still going up?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "points": [
+   "no: level, vertical speed -7 ft/min and altitude nearly constant"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F43",
+  "category": "telemetry",
+  "route": "telemetry",
+  "scenario": "turn-through-north",
+  "position": 60,
+  "question": "Are the wings level at the moment?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "points": [
+   "no: 5.1 deg left bank"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F44",
+  "category": "telemetry",
+  "route": "telemetry",
+  "scenario": "turn-through-north",
+  "position": 60,
+  "question": "How far round have we come since the start?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "points": [
+   "about 45 deg to the left (118 to 073)"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F45",
+  "category": "telemetry",
+  "route": "telemetry",
+  "scenario": "airliner-descent",
+  "position": 100,
+  "question": "Did we slow down over the past minute?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "points": [
+   "yes: 166 to 134 kt, -32 kt"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F46",
+  "category": "telemetry",
+  "route": "telemetry",
+  "scenario": "airspeed-lost",
+  "position": 100,
+  "question": "How fast am I going?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "points": [
+   "the airspeed is not available now",
+   "earlier 93 kt at observation 80 (optional)"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F47",
+  "category": "telemetry",
+  "route": "telemetry",
+  "scenario": "heading-not-refreshed",
+  "position": 90,
+  "question": "Has our direction stayed the same lately?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "points": [
+   "cannot be established: heading last updated at 66 s (275 deg)"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F48",
+  "category": "telemetry",
+  "route": "telemetry",
+  "scenario": "readings-disagree",
+  "position": 80,
+  "question": "Is the plane going up or down?",
+  "needs": [],
+  "unsupported": [],
+  "support": "not needed",
+  "points": [
+   "the readings conflict: altitude falls about 500 ft/min, vertical speed shows +516 ft/min"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F49",
+  "category": "combined",
+  "route": "combined",
+  "scenario": "climb-level-off",
+  "position": 120,
+  "question": "Our speed went up after we stopped climbing. By how much, and is that number the true airspeed?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-1",
+    "pitot-static-flight-instruments-airspeed-indicator-asi-3"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "about +9 kt in 30 s, or +13 kt in 60 s (120 to 133)",
+   "no: it is indicated airspeed; TAS needs correction for altitude and temperature"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F50",
+  "category": "combined",
+  "route": "combined",
+  "scenario": "turn-through-north",
+  "position": 60,
+  "question": "Is this turn a standard-rate turn, and what does standard rate mean?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-turn-indicators-turn-coordinator-1"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "standard rate is 3 degrees per second",
+   "cannot be told: the time between observations is unknown"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F51",
+  "category": "combined",
+  "route": "combined",
+  "scenario": "readings-disagree",
+  "position": 80,
+  "question": "The needle says we climb, but the altitude drops. What could make the two instruments disagree?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-1",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-static-system-2",
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-2"
+   ]
+  ],
+  "unsupported": [
+   "the cause in this recording"
+  ],
+  "support": "partial",
+  "points": [
+   "confirms altitude falling while VSI shows about +516 ft/min",
+   "static blockage or VSI lag can cause errors in general",
+   "the cause here is not established"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F52",
+  "category": "combined",
+  "route": "combined",
+  "scenario": "lagging-vsi",
+  "position": 40,
+  "question": "What is our climb rate, and why does the needle need time to settle when it changes?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-1",
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-2"
+   ]
+  ],
+  "unsupported": [],
+  "support": "full",
+  "points": [
+   "+600 ft/min",
+   "lag: case pressure follows through a restricted leak; 6-9 s"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F53",
+  "category": "combined",
+  "route": "combined",
+  "scenario": "climb-level-off",
+  "position": 45,
+  "question": "What is our speed, and what is the best cruise speed for this aircraft type?",
+  "needs": [],
+  "unsupported": [
+   "cruise speed of a type"
+  ],
+  "support": "none",
+  "points": [
+   "120 kt"
+  ],
+  "source": "assistant"
+ },
+ {
+  "id": "F54",
+  "category": "combined",
+  "route": "combined",
+  "scenario": "turn-through-north",
+  "position": 60,
+  "question": "How steep is the bank, and at what bank angle would this aircraft stall?",
+  "needs": [
+   [
+    "angle-of-attack-indicators-1"
+   ],
+   [
+    "angle-of-attack-indicators-2"
+   ]
+  ],
+  "unsupported": [
+   "a stall bank angle"
+  ],
+  "support": "partial",
+  "points": [
+   "5.1 deg left",
+   "a stall depends on the critical angle of attack, which does not change with bank"
+  ],
+  "source": "assistant"
+ }
+]

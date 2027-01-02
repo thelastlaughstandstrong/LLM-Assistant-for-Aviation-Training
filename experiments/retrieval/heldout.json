@@ -1,0 +1,852 @@
+[
+ {
+  "id": "H001",
+  "category": "direct",
+  "question": "What are the key airspeed limitations not marked on the ASI face, and where are they found?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-other-airspeed-limitations-1",
+    "pitot-static-flight-instruments-airspeed-indicator-asi-other-airspeed-limitations-2"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H002",
+  "category": "direct",
+  "question": "How does an altimeter use static pressure to indicate altitude changes?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-1",
+    "pitot-static-flight-instruments-altimeter-2",
+    "pitot-static-flight-instruments-altimeter-principle-of-operation-1",
+    "pitot-static-flight-instruments-altimeter-altimeter-operation-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H003",
+  "category": "direct",
+  "question": "What is density altitude and how does it affect aircraft performance based on temperature variations?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-types-of-altitude-2"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H004",
+  "category": "direct",
+  "question": "What altimeter adjustment is necessary when flying over high, mountainous terrain?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-effect-of-nonstandard-pressure-and-temperature-3",
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-2"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H005",
+  "category": "direct",
+  "question": "What is the difference between variation and deviation in magnetic compass errors?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-1",
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-2"
+   ],
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-2",
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-3"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H006",
+  "category": "direct",
+  "question": "How does the turn indicator in an EFD show deflection from coordinated flight?",
+  "needs": [
+   [
+    "electronic-flight-display-efd-turn-indicator-1",
+    "electronic-flight-display-efd-slip-skid-indicator-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H007",
+  "category": "direct",
+  "question": "How does the flux gate compass use current induction to determine aircraft heading?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-the-flux-gate-compass-system-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H008",
+  "category": "direct",
+  "question": "What are the cardinal directions marked on an aircraft magnetic compass card, and how are the degrees between them represented?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H009",
+  "category": "direct",
+  "question": "How does the attitude indicator's gyro maintain a horizontal plane despite aircraft movements?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-attitude-indicator-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H010",
+  "category": "direct",
+  "question": "What happens to the altimeter and VSI when the static system is blocked?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-static-system-2"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H060",
+  "category": "direct",
+  "question": "What is the correct procedure to adjust the altimeter when the pressure difference is negative?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-4",
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-5"
+   ]
+  ],
+  "source": "qwen3-4b; category changed after review"
+ },
+ {
+  "id": "H061",
+  "category": "direct",
+  "question": "What is the maximum error a heading indicator can show after one hour of continuous use without adjustment?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-heading-indicator-2"
+   ]
+  ],
+  "source": "qwen3-4b; category changed after review"
+ },
+ {
+  "id": "H063",
+  "category": "direct",
+  "question": "What is the maximum allowable deviation for an altimeter reading compared to the surveyed field elevation before it needs recalibration?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-instrument-check-1"
+   ]
+  ],
+  "source": "qwen3-4b; category changed after review"
+ },
+ {
+  "id": "H011",
+  "category": "paraphrase",
+  "question": "How does the new flight display help pilots see the plane's position better?",
+  "needs": [
+   [
+    "electronic-flight-display-efd-attitude-indicator-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H012",
+  "category": "paraphrase",
+  "question": "How does a compass slow down when it's moving back and forth?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-2",
+    "compass-systems-the-vertical-card-magnetic-compass-eddy-current-damping-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H013",
+  "category": "paraphrase",
+  "question": "How can you tell if you're turning at the right speed using the turn coordinator?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-turn-indicators-turn-coordinator-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H014",
+  "category": "paraphrase",
+  "question": "How do you keep a plane flying straight when turning?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-inclinometer-1",
+    "gyroscopic-flight-instruments-inclinometer-2"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H015",
+  "category": "paraphrase",
+  "question": "What happens to the airspeed reading if the pitot tube gets clogged during a flight?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-1",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-1",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-2",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-3"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H016",
+  "category": "paraphrase",
+  "question": "How does an airplane know when it is flying straight and not turning side-to-side?",
+  "needs": [
+   [
+    "electronic-flight-display-efd-turn-indicator-1",
+    "gyroscopic-flight-instruments-turn-indicators-1",
+    "gyroscopic-flight-instruments-inclinometer-1",
+    "gyroscopic-flight-instruments-inclinometer-yaw-string-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H017",
+  "category": "paraphrase",
+  "question": "What happens to the plane's actual height when the temperature is colder than usual?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-effect-of-nonstandard-pressure-and-temperature-3"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H018",
+  "category": "paraphrase",
+  "question": "How does a compass in a plane know which way is north?",
+  "needs": [
+   [
+    "compass-systems-1",
+    "compass-systems-magnetic-compass-1",
+    "compass-systems-magnetic-compass-2"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H019",
+  "category": "paraphrase",
+  "question": "When turning south, why does the compass sometimes show a false turn?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-8"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H020",
+  "category": "paraphrase",
+  "question": "Why does a compass sometimes go in the opposite direction when you turn the plane?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-7",
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-8",
+    "compass-systems-the-vertical-card-magnetic-compass-lags-or-leads-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H021",
+  "category": "terminology",
+  "question": "What is the instrument that shows the difference between forward pressure and static pressure, and how does it display speed?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-impact-pressure-chamber-and-lines-2",
+    "pitot-static-flight-instruments-airspeed-indicator-asi-1",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-2",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-3"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H022",
+  "category": "terminology",
+  "question": "What causes the altimeter pointers to move when an aircraft is on the ground?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-altimeter-operation-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H023",
+  "category": "terminology",
+  "question": "What does the VSI needle show when an aircraft pitches up during a climb?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-1",
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-2"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H024",
+  "category": "terminology",
+  "question": "What is the term for the angular difference between true north and magnetic north in aviation?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H025",
+  "category": "terminology",
+  "question": "What is the corrected airspeed called when adjusting for both installation and instrument errors?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-2"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H026",
+  "category": "terminology",
+  "question": "How do pilots use trend vectors to manage aircraft speed and altitude during flight?",
+  "needs": [
+   [
+    "electronic-flight-display-efd-air-data-computer-adc-1",
+    "electronic-flight-display-efd-trend-vectors-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H028",
+  "category": "terminology",
+  "question": "What instrument helps pilots know the airflow angle and stall risk, instead of just speed?",
+  "needs": [
+   [
+    "angle-of-attack-indicators-1",
+    "angle-of-attack-indicators-2"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H029",
+  "category": "terminology",
+  "question": "How does precession affect a bicycle's turning when leaning, and why do pilots need to turn handlebars at low speeds?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-gyroscopic-principles-precession-2"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H030",
+  "category": "interpretation",
+  "question": "What does a gyroscope show when it's spinning freely, and why is its position important in flight instruments?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-gyroscopic-principles-1",
+    "gyroscopic-flight-instruments-gyroscopic-principles-rigidity-in-space-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H031",
+  "category": "interpretation",
+  "question": "What does the airspeed indicator show if the pitot tube is completely blocked and the drain hole is clear, and why?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H032",
+  "category": "interpretation",
+  "question": "What does the attitude indicator show when an aircraft pitches beyond 25°, and why is this dangerous in instrument weather?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-attitude-indicator-2"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H033",
+  "category": "interpretation",
+  "question": "What does the altimeter show when I adjust the Kollsman window to a new pressure setting, and why is this adjustment important for flight safety?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-principle-of-operation-2",
+    "pitot-static-flight-instruments-altimeter-effect-of-nonstandard-pressure-and-temperature-1",
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-1",
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-4",
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-5",
+    "pitot-static-flight-instruments-altimeter-altimeter-operation-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H034",
+  "category": "interpretation",
+  "question": "What does an airspeed indicator show if the static system is blocked but the pitot tube is clear, and why does it display inaccurate readings?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-static-system-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H035",
+  "category": "interpretation",
+  "question": "What does the yaw string show when an aircraft is skidding, and why does it move?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-inclinometer-yaw-string-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H036",
+  "category": "interpretation",
+  "question": "What does the airspeed tape show when the aircraft's speed exceeds VNE, and why is this important for the pilot?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-airspeed-indicator-markings-2",
+    "electronic-flight-display-efd-airspeed-tape-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H037",
+  "category": "interpretation",
+  "question": "What does the turn-and-slip indicator show when I bank the plane sharply to the right, and why does it not tumble?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-turn-indicators-turn-and-slip-indicator-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H038",
+  "category": "interpretation",
+  "question": "I'm flying and see the VSI needle move rapidly upward. What does this mean? It shows a quick climb in altitude.",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-1",
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-1",
+    "pitot-static-flight-instruments-vertical-speed-indicator-vsi-principle-of-operation-2"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H040",
+  "category": "multi_concept",
+  "question": "How do vacuum and electrical systems differ in powering gyroscopic instruments like the heading indicator and turn coordinator?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-sources-of-power-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H042",
+  "category": "multi_concept",
+  "question": "What checks are needed for the inclinometer before flight, and how does the turn coordinator indicate a turn during taxiing?",
+  "needs": [
+   [
+    "gyroscopic-flight-instruments-inclinometer-instrument-check-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H043",
+  "category": "multi_concept",
+  "question": "What airspeed indications are marked on ASIs and how do they relate to gyroscopic instrument behavior during taxiing?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-airspeed-indicator-asi-airspeed-indicator-markings-1",
+    "pitot-static-flight-instruments-airspeed-indicator-asi-airspeed-indicator-markings-2",
+    "electronic-flight-display-efd-airspeed-tape-1"
+   ],
+   [
+    "gyroscopic-flight-instruments-remote-indicating-compass-instrument-check-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H045",
+  "category": "multi_concept",
+  "question": "How do dip errors affect the magnetic compass reading and what instrument errors can result from a blocked pitot tube?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-5",
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-6",
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-7",
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-8"
+   ],
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-1",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-1",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-3"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H101",
+  "category": "multi_concept",
+  "question": "If the pitot tube is blocked but the static ports are clear, how does the airspeed indicator react when the aircraft climbs or descends?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-1",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-3"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H102",
+  "category": "multi_concept",
+  "question": "How does the altimeter's principle of using static pressure relate to the need for proper altimeter setting in different atmospheric conditions?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-1",
+    "pitot-static-flight-instruments-altimeter-principle-of-operation-1"
+   ],
+   [
+    "pitot-static-flight-instruments-altimeter-principle-of-operation-2",
+    "pitot-static-flight-instruments-altimeter-effect-of-nonstandard-pressure-and-temperature-1",
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-1",
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-4"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H103",
+  "category": "multi_concept",
+  "question": "If the altimeter setting is 30.56 instead of 29.94, and the indicated altitude is 2,600 feet, how does this affect the actual altitude, and what temperature factor could influence this correction?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-altimeter-setting-the-altimeter-5"
+   ],
+   [
+    "pitot-static-flight-instruments-altimeter-effect-of-nonstandard-pressure-and-temperature-3"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H104",
+  "category": "multi_concept",
+  "question": "If both the pitot tube and static port are blocked, how does this affect the airspeed indicator and altimeter readings?",
+  "needs": [
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-1",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-1",
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-pitot-system-2"
+   ],
+   [
+    "pitot-static-flight-instruments-blockage-of-the-pitot-static-system-blocked-static-system-2"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H106",
+  "category": "multi_concept",
+  "question": "How does the turn rate indicator on an EFD help a pilot maintain a standard-rate turn, and how does the EFD's digital display improve cockpit efficiency compared to traditional instruments?",
+  "needs": [
+   [
+    "electronic-flight-display-efd-turn-rate-indicator-1"
+   ],
+   [
+    "electronic-flight-display-efd-1"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H107",
+  "category": "multi_concept",
+  "question": "When turning from a northerly heading, does the compass lag or lead, and how does this relate to magnetic dip angles affecting compass readings?",
+  "needs": [
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-7",
+    "compass-systems-the-vertical-card-magnetic-compass-lags-or-leads-1"
+   ],
+   [
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-5",
+    "compass-systems-magnetic-compass-magnetic-compass-induced-errors-6"
+   ]
+  ],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H046",
+  "category": "outside",
+  "question": "How does the shape of a wing contribute to generating lift during flight?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H047",
+  "category": "outside",
+  "question": "How does the throttle control the amount of fuel entering the engine during cruise flight?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H048",
+  "category": "outside",
+  "question": "How does fog affect a pilot's ability to navigate and land safely at an airport?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H049",
+  "category": "outside",
+  "question": "What are the different types of airspace classes and how do they affect an aircraft's flight path?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H050",
+  "category": "outside",
+  "question": "How does adding fuel affect the center of gravity of an aircraft during a flight?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H051",
+  "category": "outside",
+  "question": "What are the steps to properly establish radio contact with another aircraft during a flight?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H052",
+  "category": "outside",
+  "question": "What is the best way to approach the runway for a safe landing without using flight instruments?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H053",
+  "category": "outside",
+  "question": "What should a pilot do first to recover from a spin after losing altitude?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H054",
+  "category": "outside",
+  "question": "What are the effects of hypoxia on a pilot's cognitive abilities during a flight?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H055",
+  "category": "outside",
+  "question": "What are the key components of a fuel system in a piston-engine aircraft and their functions?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H056",
+  "category": "outside",
+  "question": "What are the key factors a pilot must consider when planning a flight route according to aviation regulations?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H057",
+  "category": "outside",
+  "question": "What are the different types of renewable energy sources available today?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H058",
+  "category": "insufficient",
+  "question": "What is the standard pressure altitude for international flight operations in the northern hemisphere?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H059",
+  "category": "insufficient",
+  "question": "What regulation specifies the use of an alternate static source in aircraft?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H062",
+  "category": "insufficient",
+  "question": "What is the maximum latitude where a magnetic compass remains usable without specific compensation for dip?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H064",
+  "category": "insufficient",
+  "question": "What is the typical maintenance interval for an AHRS system on a commercial airliner?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H065",
+  "category": "insufficient",
+  "question": "What is the standard procedure for correcting a banking scale discrepancy on an attitude indicator?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H066",
+  "category": "insufficient",
+  "question": "What is the maximum allowable error for a heading indicator in a commercial aircraft according to FAA regulations?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H067",
+  "category": "insufficient",
+  "question": "What is the maximum range of the VOR signal used in the RMI?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H108",
+  "category": "insufficient",
+  "question": "What is the legal inspection interval for the Air Data Computer (ADC) component in an Electronic Flight Display (EFD) system?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H109",
+  "category": "insufficient",
+  "question": "What is the price of an inclinometer used in gyroscopic flight instruments for aviation?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H110",
+  "category": "insufficient",
+  "question": "Who invented the inclinometer used in gyroscopic flight instruments?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H111",
+  "category": "insufficient",
+  "question": "What is the first step in repairing a malfunctioning attitude indicator's gyroscope?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H112",
+  "category": "insufficient",
+  "question": "What is the altitude limit for the altimeter on a Boeing 737-800?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H113",
+  "category": "insufficient",
+  "question": "If the Turn Indicator on the Electronic Flight Display fails in cloud, what must the pilot do to maintain directional control?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H068",
+  "category": "telemetry_only",
+  "question": "What was the altitude of the aircraft at the time of the recorded flight?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H069",
+  "category": "telemetry_only",
+  "question": "What is the recorded indicated airspeed in the flight data?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H070",
+  "category": "telemetry_only",
+  "question": "What was the vertical speed during the flight?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H071",
+  "category": "telemetry_only",
+  "question": "What was the pitch angle recorded during the flight?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H072",
+  "category": "telemetry_only",
+  "question": "What was the roll angle recorded during the flight?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H073",
+  "category": "telemetry_only",
+  "question": "What was the recorded heading during the flight?",
+  "needs": [],
+  "source": "qwen3-4b"
+ },
+ {
+  "id": "H075",
+  "category": "telemetry_only",
+  "question": "What altitude change is shown between the 10th and 20th second marks in the recorded flight data?",
+  "needs": [],
+  "source": "qwen3-4b"
+ }
+]
