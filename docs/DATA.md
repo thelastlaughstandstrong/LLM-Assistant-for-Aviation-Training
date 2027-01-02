@@ -41,4 +41,4 @@ The wordings of the aviation examples are ChatGPT-assisted and were reviewed by 
 | E8 adapter | Distributed separately on [Hugging Face](https://huggingface.co/lastlaugh/AeroTutor-Qwen3-4B-E8-GGUF) under the licence stated there. Whether an adapter counts as adapted CC BY-SA material is not settled |
 | ChatGPT-assisted wordings | OpenAI's terms forbid use for competing models. A small aviation adapter does not look like one, but this is a reading of the terms, not a clearance |
 | Eight FAA questions | Dataset-level attribution. The authors are unknown, and the text may be AI-written |
-| AI-assisted code | Claude helped to write the code and documentation. No written clearance from Anthropic exists for its help with the training pipeline |
+| AI-assisted development | Claude Code assisted with software implementation, testing and documentation. |
