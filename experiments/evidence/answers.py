@@ -67,12 +67,15 @@ def main() -> None:
     questions = load_questions(arguments.set)[:arguments.first]
     scenarios = load_scenarios(SCENARIO_DIR)
     corpus = load_corpus(ROOT / "data" / "indexes" / "phak_ch8.json")
-    rows = []
+    rows = json.loads(arguments.save.read_text("utf-8")) if arguments.save.exists() else []
+    done = {row["id"] for row in rows}  # saved after each question, so a run can be continued
     with embeddings.server():
         embeddings.load_vectors(corpus)
         hybrid = HandbookSearch(corpus, embeddings.EMBEDDER, EMBEDDING_INDEX, required=True)
         bm25 = HandbookSearch(corpus)
         for item in questions:
+            if item["id"] in done:
+                continue
             check_scope(item["question"])  # none of them is stopped by the operational safeguard
             for model in ("E3", "E8"):
                 chosen = select(client, settings.model, model)

@@ -10,7 +10,7 @@ from unittest import mock
 
 from fastapi.testclient import TestClient
 
-from backend.app.config import ROOT
+from backend.app.config import ROOT, Settings
 from backend.app.llm.client import (
     GenerationResult, LLMResponseError, LLMTimeoutError, LLMUnavailableError,
 )
@@ -261,6 +261,14 @@ class AnswerTests(unittest.TestCase):
                               body["diagnostics"]["evidence"], body["answer"]),
                              ([], "telemetry", None, "Descending."))
             self.assertEqual(client.assessed, 0)
+
+    def test_checking_by_the_model_is_the_default_and_survives_its_failure(self):
+        self.assertIs(Settings.model_fields["evidence_check"].default, EvidenceCheck.MODEL)
+        client = AssessmentClient(LLMTimeoutError("x"))
+        body = self.ask("Who invented the gyroscope?", "model", client)[0].json()
+        self.assertEqual((body["answer"], body["diagnostics"]["evidence_method"]),
+                         (ABSTENTION, "rules"))  # also without embeddings
+        self.assertIn("in time", body["diagnostics"]["evidence_problem"])
 
     def test_without_a_check_the_model_still_answers(self):
         body = self.ask("Who invented the gyroscope?")[0].json()

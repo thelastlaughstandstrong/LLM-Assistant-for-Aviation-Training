@@ -50,9 +50,9 @@ class Settings(BaseSettings):
     # "hybrid" uses BM25 alone while the embedding server does not answer.
     retrieval_method: Literal["hybrid", "bm25"] = "hybrid"
     embedding_url: str = "http://127.0.0.1:8082"
-    # Whether the passages are checked before the model answers: not at all, by rules, or by the
-    # base model. See docs/EVIDENCE.md.
-    evidence_check: EvidenceCheck = EvidenceCheck.OFF
+    # Whether the passages are checked before the model answers: by the base model (rules take over
+    # if it fails), by rules, or not at all. See docs/EVIDENCE.md.
+    evidence_check: EvidenceCheck = EvidenceCheck.MODEL
 
     backend_host: str = "127.0.0.1"
     backend_port: int = Field(8000, ge=1, le=65535)
