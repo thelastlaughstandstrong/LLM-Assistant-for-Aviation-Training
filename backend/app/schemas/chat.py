@@ -6,6 +6,8 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
+from backend.app.config import INSTALLATION
+
 # Generous limits that stop abuse. Whether a prompt really fits is decided by
 # counting its tokens, because characters are only a rough guide.
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=20_000)]
@@ -67,6 +69,7 @@ class HealthResponse(BaseModel):
     context_size: int | None = Field(None, description="Context length of the running model.")
     problem: str | None = Field(None, description="Error code, if the model cannot answer.")
     message: str | None = None
+    installation: str = Field(INSTALLATION, description="Differs between copies of AeroTutor.")
     models: list[ModelOption] = Field(
         description="Models that /ask accepts, the default first. Empty if the model is fixed.")
 

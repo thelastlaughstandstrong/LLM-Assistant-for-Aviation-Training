@@ -6,7 +6,8 @@ Used by Start.bat.
 
 The programs are the ones that can also be started by hand (scripts.run_inference_server,
 scripts.run_embedding_server and backend.app), with the same AEROTUTOR_ settings. A program that already runs is used, not
-started again, and it is left running at the end. Ctrl+C stops what was started here.
+started again, and it is left running at the end. A backend of another folder is never used.
+Ctrl+C stops what was started here.
 AeroTutor also works without the embedding server: the handbook is then searched by words only.
 """
 
@@ -25,7 +26,7 @@ from contextlib import suppress
 from pathlib import Path
 from typing import IO, Any
 
-from backend.app.config import ROOT, Settings, load_settings
+from backend.app.config import INSTALLATION, ROOT, Settings, load_settings
 from backend.app.llm.client import LlamaCppClient, LLMError, ModelNotAvailableError
 from backend.app.llm.server import LOCAL_ADDRESS, port_in_use
 from backend.app.main import FRONTEND_DIR
@@ -76,11 +77,18 @@ def occupied(port: int, setting: str) -> StartError:
 
 
 def backend_running(port: int) -> bool:
+    """Only a backend of this folder is used. Another copy would show its own page and answers."""
     if not port_in_use(port):
         return False
     _, body = health(port)
     if isinstance(body, dict) and {"status", "model", "models"} <= body.keys():
-        return True
+        if body.get("installation") == INSTALLATION:  # older versions do not send it
+            return True
+        raise StartError(
+            f"Another copy of AeroTutor already runs on port {port}: from a different folder, or an "
+            "older version.\nIt was not stopped, and it is not used.\n"
+            "Close its window and run Start.bat again. To run both, set AEROTUTOR_BACKEND_PORT in "
+            ".env, for example to 8010.")
     raise occupied(port, "AEROTUTOR_BACKEND_PORT")
 
 

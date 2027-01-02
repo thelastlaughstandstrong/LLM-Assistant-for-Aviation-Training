@@ -158,5 +158,6 @@ export interface HealthResponse {
   context_size: number | null;
   problem: string | null;
   message: string | null;
+  installation: string;
   models: ModelOption[];
 }

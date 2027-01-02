@@ -12,12 +12,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+from backend.app.config import INSTALLATION
 from backend.app.llm.server import free_port
 from scripts import setup_local_inference as setup
 from scripts import start_app
 from tests.test_api import make_settings
 
-AEROTUTOR = {"status": "unavailable", "model": "qwen3-4b-q4", "models": []}
+AEROTUTOR = {"status": "unavailable", "model": "qwen3-4b-q4", "models": [],
+             "installation": INSTALLATION}
 
 
 class LocalServer:
@@ -60,6 +62,13 @@ class PortTests(unittest.TestCase):
     def test_running_backend_is_recognised_even_without_a_model(self):
         with LocalServer({"/health": AEROTUTOR}) as server:
             self.assertTrue(start_app.backend_running(server.port))
+
+    def test_backend_of_another_folder_is_never_used(self):
+        older = {key: value for key, value in AEROTUTOR.items() if key != "installation"}
+        for body in (older, {**AEROTUTOR, "installation": "0" * 12}):
+            with self.subTest(body), LocalServer({"/health": body}) as server:
+                with self.assertRaisesRegex(start_app.StartError, "Another copy of AeroTutor"):
+                    start_app.backend_running(server.port)
 
     def test_another_program_on_the_backend_port_is_an_error(self):
         for answers in ({}, {"/health": {"status": "ok"}}, {"/health": ["status"]}):

@@ -7,6 +7,7 @@ of these values.
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
@@ -19,6 +20,8 @@ from backend.app.services.copilot import TelemetryContext
 from backend.app.services.evidence import EvidenceCheck
 
 ROOT = Path(__file__).resolve().parents[2]
+# Tells two copies of AeroTutor on one computer apart, without showing where they are.
+INSTALLATION = hashlib.sha256(str(ROOT).lower().encode()).hexdigest()[:12]
 EMBEDDING_INDEX = ROOT / "data" / "embeddings" / "phak_ch8.bge-small-q8.json"  # not in Git
 LOOPBACK_HOSTS = ("127.0.0.1", "localhost")
 

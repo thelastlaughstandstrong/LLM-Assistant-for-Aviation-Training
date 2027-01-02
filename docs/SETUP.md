@@ -15,7 +15,7 @@
 **`Start.bat`** starts the inference server, the handbook search and the backend, waits until they are ready and opens the browser. After setup, no internet is needed. It uses the [settings](#settings) below.
 
 - **To stop:** close the window, or press Ctrl+C and then Y.
-- **If a program already runs,** it is used, not started again. If another program has the port, nothing starts and the message says how to find it.
+- **If a program already runs,** it is used, not started again. The exception is a backend from another AeroTutor folder: nothing starts, nothing is stopped, and a message explains the conflict. If another program has the port, nothing starts and the message says how to find it.
 - **Logs** are in `logs/`: `start-inference.log`, `start-embedding.log` and `start-backend.log`.
 
 **What was tested:** both files were tested on one Windows 11 laptop that already had Python, Node.js and the finished model file. Setup installed everything else from scratch. Two cases have not been tested with these files: the full 4.3 GB model download with its conversion, and installation on a PC that never had AeroTutor.
