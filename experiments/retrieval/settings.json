@@ -1,0 +1,23 @@
+{
+ "R1": {
+  "k1": 1.2,
+  "b": 0.3,
+  "title": 3,
+  "related": 0.5,
+  "min_coverage": 0.55
+ },
+ "R2": {
+  "min_cosine": 0.65
+ },
+ "R2n": {
+  "min_cosine": 0.65,
+  "names": true
+ },
+ "R3": {
+  "k": 60,
+  "gate": "both",
+  "names": true,
+  "min_cosine": 0.66,
+  "min_coverage": 0.25
+ }
+}
