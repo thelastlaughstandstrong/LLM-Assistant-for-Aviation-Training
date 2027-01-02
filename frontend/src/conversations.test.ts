@@ -9,9 +9,21 @@ import {
 } from "./conversations.ts";
 import { STORAGE_KEY as PREFERENCES_KEY } from "./preferences.ts";
 
-// Real answers, recorded by scripts/record_examples.py.
+// Real answers, recorded by scripts/record_examples.py. A recording may have no passages,
+// so these tests add two, whatever was recorded last.
 const { examples } = JSON.parse(readFileSync(new URL("./recorded.json", import.meta.url), "utf8"));
-const { vanilla, aerotutor } = examples[0];
+const { vanilla } = examples[0];
+const passage = (label: string, cited: boolean, section: string, text: string) => ({
+  label, cited, section, text, pages: "p. 8-22", score: 5.1,
+  document: "Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C)",
+  chapter: "Chapter 8: Flight Instruments",
+});
+const aerotutor = { ...examples[0].aerotutor, sources: [
+  passage("P1", true, "Gyroscopic Flight Instruments > Remote Indicating Compass",
+    "Heading indicators that do not have this automatic northseeking capability are called “free” gyros."),
+  passage("P2", false, "Compass Systems > The Vertical Card Magnetic Compass",
+    "The vertical card magnetic compass eliminates some of the errors of the magnetic compass."),
+] };
 const VANILLA: Answerer = { kind: "vanilla" };
 const E3: Answerer = { kind: "tutor", model: "E3", label: "E3, base model" };
 const E8: Answerer = { kind: "tutor", model: "E8", label: "E8, aviation fine-tuned" };
