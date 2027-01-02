@@ -19,8 +19,6 @@ Which search finds the right handbook passage, and can it tell when there is non
 
 So irrelevant passages come from the weak limit, missed passages from different words, unsupported citations from both together with a check of labels only, and unsupported answers from the missing step between search and model.
 
-Earlier, search was checked with 14 questions whose labels were not kept. That was too little to compare methods.
-
 ## Questions
 
 | | Development, 77 | Held-out, 82 |
@@ -108,7 +106,7 @@ Measured on one laptop with an Intel Core Ultra 7 258V. An answer takes several 
 - The same AI assistant wrote the methods, most development questions and all labels. No person has checked the labels.
 - Qwen saw the passage when it wrote a held-out question and often reused its words, even when told not to. This favours word search and makes the questions easier than those of real trainees.
 - 50 and 25 questions are few. One question moves Recall@3 by up to 0.02, and one category by 0.1 or more.
-- Good retrieval does not prove a good answer. That is the next evaluation.
+- Good retrieval does not prove a good answer. Answers are measured in the [evaluation](EVALUATION.md).
 - The held-out set has now been used. Another decision based on it, such as the check for missing evidence, needs new questions, which the [evidence experiment](EVIDENCE.md) has.
 
 ## Repeat it

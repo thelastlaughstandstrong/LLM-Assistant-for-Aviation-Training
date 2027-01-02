@@ -63,5 +63,3 @@ Every control works with the keyboard, focus is visible, and a link skips to the
 If the system asks for reduced motion, Standard becomes Reduced, and the settings say so. In Windows this is *Settings, Accessibility, Visual effects, Animation effects*.
 
 The first redesign was checked as follows. At widths of 320, 390, 768, 1024, 1280, 1440 and 1920 pixels, the page had no sideways scrolling and the automatic axe-core check found no violations, with comparison off, on and with every section open. Such a check finds only some problems, and no test with a screen reader or with trainees was done.
-
-No package or web font was added.

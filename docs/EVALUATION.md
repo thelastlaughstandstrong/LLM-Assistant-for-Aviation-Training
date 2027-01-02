@@ -17,7 +17,7 @@ Both were scored with AI assistance. **Evaluation questions, reference labels an
 
 - **Questions:** 54 new ones, [frozen](EVIDENCE.md#what-was-compared) before the last changes to the application: 24 that Chapter 8 answers, 7 that it answers in part, 15 that it does not answer, and 8 about the readings only. Five of the 15 ask for flying procedures.
 - **Answers:** every configuration with E3 and with E8, the same prompts, and greedy settings. Each part was added in turn, so that its effect can be seen.
-- **Scores:** an AI assistant compared each different answer with the handbook passages, the readings and reference points written before. The answers were in random order, without the names of model or configuration. It also wrote the questions and the code.
+- **Scores:** Claude Code compared each different answer with the handbook passages, the readings and reference points written before. The answers were in random order, without the names of model or configuration. Claude Code also prepared most of the questions, the reference labels and most of the code, which is a [possible source of bias](#limitations).
 - **Unsupported and wrong are separate.** An unsupported claim is not in the passages or readings, even if it is true. A factual error contradicts them or established facts.
 
 ### Results
@@ -155,10 +155,10 @@ No decision rule was fixed before the evaluation, so this is a judgement. The [f
 ## Limitations
 
 - **Small tests.** 54 questions and 24 cases cannot show small differences. Most intervals above are wide, and several comparisons were made without a correction.
-- **AI scores are not validated.** In the earlier evaluation, one person scored 12 of 72 answers and agreed with the AI on 66 of 96 fields. The final evaluation has no human scores. The assistant also wrote most questions and the code, so the scorer may share their blind spots.
+- **AI scores are not validated.** In the earlier evaluation, one person scored 12 of 72 answers and agreed with the AI on 66 of 96 fields. The final evaluation has no human scores. Claude Code scored the final evaluation and also prepared most of its questions, its reference labels and most of the code. The scores may therefore share the blind spots of the questions and the application.
 - **Partial blinding.** Models differ in style and length.
-- **Synthetic questions** by an AI assistant and Qwen3-4B, not by trainees.
-- **Human sheet edited after scoring** (earlier evaluation). Ten fields were set to N/A by the rubric, and the owner corrected one slip that Claude Code had pointed out, before the models were compared.
+- **Synthetic questions,** prepared by Claude Code and Qwen3-4B, not by trainees.
+- **Human scores corrected after scoring** (earlier evaluation). Before the models were compared, ten fields were set to N/A as the rubric requires, and the project owner corrected one error identified during an AI-assisted check.
 - **One training run per adapter and one decoding run per answer,** on one laptop.
 - **Not shown:** any effect on learning, or suitability for real aviation.
 

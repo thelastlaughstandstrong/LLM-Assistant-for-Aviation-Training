@@ -196,7 +196,8 @@ npm --prefix frontend test
 | [Evidence Verification](docs/EVIDENCE.md) | Evidence sufficiency assessment and abstention mechanisms |
 | [Evaluation](docs/EVALUATION.md) | Model comparisons, experimental results and limitations |
 
-
 ## Data and licences
 
-Telemetry extracts come from [Captain](https://github.com/captainkw/captain-dataset) (MIT), [GATS/NGAFID](https://huggingface.co/datasets/NGAFID2025ANON/NGAFID-LOCI-GATS-Anonymous) (CC BY 4.0) and [X-Plane recordings](https://doi.org/10.5281/zenodo.11126713) by Emy Arts, German Aerospace Center (CC BY 4.0). Handbook text is by the FAA, which does not endorse this project. Text passages of one handbook chapter are included. Full datasets, the handbook PDF and base model weights are not redistributed here. E8 is available separately on [Hugging Face](https://huggingface.co/lastlaugh/AeroTutor-Qwen3-4B-E8-GGUF) ([details](docs/DATA.md#licences-and-rights)). The [usage notice](USAGE_NOTICE.md) allows installing, deploying and evaluating AeroTutor; other rights to the original work are reserved, and [third-party material](THIRD_PARTY_NOTICES.md) keeps its own licences. AI assistants helped to write the code, documentation and training examples ([details](docs/DATA.md#licences-and-rights)).
+Telemetry extracts come from [Captain](https://github.com/captainkw/captain-dataset) (MIT), [GATS/NGAFID](https://huggingface.co/datasets/NGAFID2025ANON/NGAFID-LOCI-GATS-Anonymous) (CC BY 4.0) and [X-Plane recordings](https://doi.org/10.5281/zenodo.11126713) by Emy Arts, German Aerospace Center (CC BY 4.0). The text passages from one handbook chapter are by the FAA, which does not endorse this project. Full datasets, the handbook PDF and base model weights are not redistributed here.
+
+The E8 adapter is available separately on [Hugging Face](https://huggingface.co/lastlaugh/AeroTutor-Qwen3-4B-E8-GGUF). The [usage notice](USAGE_NOTICE.md) allows installing, deploying and evaluating AeroTutor; other rights to the original work are reserved, and [third-party material](THIRD_PARTY_NOTICES.md) keeps its own licences. Sources, training data and the development acknowledgement are in [Data](docs/DATA.md).

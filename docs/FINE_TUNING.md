@@ -71,4 +71,4 @@ The two runs use different validation examples, so their losses cannot be compar
 
 - One run for each adapter, without a hyperparameter search.
 - The training inputs have no system prompt, unlike the application.
-- E7 is not published. Licence duties for sharing adapters are [not settled](DATA.md#licences-and-rights).
+- E7 is not published.
